@@ -1,2 +1,26 @@
-# Casio_Ex-word
-Fiddling with Casio Ex-word electronic dictionaries.
+# Casio Ex-word
+Fiddling with Japanese Casio Ex-word electronic dictionaries.<br>
+
+## [libexword](https://github.com/BrettHallen/libexword)
+Library that implements low-level OBEX commands to communicate with Casio Ex-word dictionaries.<br>
+
+This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe 26.7.3.<br>
+
+[Brian Johnson's](https://github.com/brijohn) original repo can be found [here](https://github.com/brijohn/libexword).<br>
+
+## Casio Ex-word Models
+These are the models that I currently have:
+- Dataplus 2 XD-LP4700
+- Dataplus 4 XD-SF4800
+- Dataplus 4 XD-SP4850
+- Dataplus 5 XD-A4800
+- Dataplus 6 XD-B6800
+- Dataplus 6 XD-D4850
+- Dataplus 6 XD-D5900 MED
+- Dataplus 6 XD-D6100
+- Dataplus 7 XD-N4800
+- XD-20
+- XD-400
+- XD-80A
+- XD-E15
+
