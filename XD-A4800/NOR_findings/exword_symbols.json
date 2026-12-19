@@ -1,0 +1,413 @@
+{
+ "schema": "exword-nor-annotations/1",
+ "generated": "2026-12-19",
+ "image": {
+  "model": "XD-A4800",
+  "code": "C104",
+  "size": 33554432,
+  "sha256": "cb4be1829f6c770cd2206a0adda033edd29718657c37e4def643f68e571b67c2",
+  "arch": "SuperH SH-4",
+  "endian": "big",
+  "base_vaddr": 2147483648,
+  "mapping": "NOR offset = vaddr - 0x80000000"
+ },
+ "regions": [
+  {
+   "nor_start": 0,
+   "nor_end": 7491,
+   "vaddr": 2147483648,
+   "name": "boot_vectors",
+   "desc": "SH-4 reset/boot vectors + early boot (maps 0x80000000)",
+   "src": "B"
+  },
+  {
+   "nor_start": 12288,
+   "nor_end": 87808,
+   "vaddr": 2147495936,
+   "name": "bios_code",
+   "desc": "BIOS / boot ROM code block - SD+FAT driver, raw block I/O live here",
+   "src": "B"
+  },
+  {
+   "nor_start": 130944,
+   "nor_end": 131072,
+   "vaddr": 2147614592,
+   "name": "hdr_R_container",
+   "desc": "Container descriptor 'CASIODICS04R C104' magic 0x55aaaa55, image size 0x02000000",
+   "src": "S"
+  },
+  {
+   "nor_start": 131072,
+   "nor_end": 1277952,
+   "vaddr": 2147614720,
+   "name": "region_B_bios_pkg",
+   "desc": "'CASIODICS04B C104' BIOS package: OS ptr 0x260000, BIOS date 2009/12/21",
+   "src": "S"
+  },
+  {
+   "nor_start": 1277952,
+   "nor_end": 2490368,
+   "vaddr": 2148761600,
+   "name": "region_patch_plugin",
+   "desc": "PATCH01 @0x1380ec, first PLUGIN10 @0x138ce4, PVOS600 @0x13dc34, 2nd ADDIN-loader stub @0x13db54",
+   "src": "S"
+  },
+  {
+   "nor_start": 2490368,
+   "nor_end": 3798718,
+   "vaddr": 2149974016,
+   "name": "region_A_os",
+   "desc": "'CASIODICS04A C104 SH-NEW' v2.2.0 - MAIN OS: all FUN_802xxxxx code + tables",
+   "src": "S"
+  },
+  {
+   "nor_start": 3492864,
+   "nor_end": 3506176,
+   "vaddr": 2150976512,
+   "name": "os_string_tables",
+   "desc": "OS keyword/attribute/path string tables (.ter, .inf, kaiso/song .d01, kw tables)",
+   "src": "S"
+  },
+  {
+   "nor_start": 3567360,
+   "nor_end": 3568896,
+   "vaddr": 2151051008,
+   "name": "os_filename_tables",
+   "desc": "Filename tables: info*.htm list (infodp5/infogt5 @0x3672ed/0x3672f9), auth .inf list",
+   "src": "S"
+  },
+  {
+   "nor_start": 3735552,
+   "nor_end": 3742720,
+   "vaddr": 2151219200,
+   "name": "os_worldclock_tbl",
+   "desc": "World-clock city/country name table (Dublin, Kabul, ... )",
+   "src": "S"
+  },
+  {
+   "nor_start": 4587392,
+   "nor_end": 4620288,
+   "vaddr": 2152071040,
+   "name": "hdr_A_L100",
+   "desc": "'CASIODICS04A L100 SH' secondary SH blob header",
+   "src": "S"
+  },
+  {
+   "nor_start": 4620288,
+   "nor_end": 15368192,
+   "vaddr": 2152103936,
+   "name": "region_dic_plugins",
+   "desc": "CASIODICPLUGIN10 blocks (cjNNNm) - dictionary engine / font / content plugin modules",
+   "src": "S"
+  },
+  {
+   "nor_start": 11426064,
+   "nor_end": 11427840,
+   "vaddr": 2158909712,
+   "name": "updadn_loader_area",
+   "desc": "Test-Menu OS-UPDATE / UPDADN loader: 'CASIO CY10x ADDIN...' + load 0x8c18ff80 / entry 0x8c190000",
+   "src": "S"
+  },
+  {
+   "nor_start": 11703644,
+   "nor_end": 11706368,
+   "vaddr": 2159187292,
+   "name": "pvos600_module",
+   "desc": "Second CASIOPVOS600 module",
+   "src": "S"
+  },
+  {
+   "nor_start": 18292704,
+   "nor_end": 18292736,
+   "vaddr": 2165776352,
+   "name": "ui_msg_resource",
+   "desc": "SJIS UI message resource blob; 0x1171FE0 = 'yomikomi-chuu desu' loading banner",
+   "src": "S"
+  }
+ ],
+ "symbols": [
+  {
+   "vaddr": 2147522972,
+   "nor_off": 39324,
+   "kind": "func",
+   "name": "bios_fat_open",
+   "src": "R",
+   "comment": "BIOS FAT open(path, mode=4, 0x80). Used by the on-device NOR dumper bypass path."
+  },
+  {
+   "vaddr": 2147528980,
+   "nor_off": 45332,
+   "kind": "func",
+   "name": "bios_sd_mount",
+   "src": "R",
+   "comment": "BIOS SD mount(slot). Call with 0 for internal SD before FAT open (A4800 SD CD bit never sets)."
+  },
+  {
+   "vaddr": 2147533728,
+   "nor_off": 50080,
+   "kind": "func",
+   "name": "bios_sd_fat_init",
+   "src": "B",
+   "comment": "BIOS: init SD host + mount FAT volume. Entry: sts.l pr; clears state ptrs."
+  },
+  {
+   "vaddr": 2147533808,
+   "nor_off": 50160,
+   "kind": "func",
+   "name": "bios_file_open_ro",
+   "src": "B",
+   "comment": "BIOS: open file read-only. r4=path, r5=? . Returns handle / <0 on error."
+  },
+  {
+   "vaddr": 2147533890,
+   "nor_off": 50242,
+   "kind": "func",
+   "name": "bios_file_close",
+   "src": "B",
+   "comment": "BIOS: close file handle in r4 (guards r4>=0)."
+  },
+  {
+   "vaddr": 2147533942,
+   "nor_off": 50294,
+   "kind": "func",
+   "name": "bios_file_read",
+   "src": "B",
+   "comment": "BIOS: read(handle, buf, len). Saves r8-r13."
+  },
+  {
+   "vaddr": 2147534496,
+   "nor_off": 50848,
+   "kind": "func",
+   "name": "bios_sd_read_raw",
+   "src": "B",
+   "comment": "BIOS: raw SD block read(lba, nblocks, buf). SDHI1 @0xa4cf0000 hardware."
+  },
+  {
+   "vaddr": 2147534900,
+   "nor_off": 51252,
+   "kind": "func",
+   "name": "bios_sd_write_raw",
+   "src": "B",
+   "comment": "BIOS: raw SD block write(lba, nblocks, buf). Present but UNUSED by stock BIOS."
+  },
+  {
+   "vaddr": 2150042490,
+   "nor_off": 2558842,
+   "kind": "func",
+   "name": "htm_line_reader",
+   "src": "B",
+   "comment": "OS: reads info*.htm one 0x80-byte line at a time; stops at '#'. Feeds the two attribute dispatchers."
+  },
+  {
+   "vaddr": 2150045372,
+   "nor_off": 2561724,
+   "kind": "func",
+   "name": "htm_attr_dispatch1",
+   "src": "B",
+   "comment": "OS: attribute dispatcher #1. Keyword table @0x803552fc (gaiji,reference,title,id,dicapl,history,kjump,...)."
+  },
+  {
+   "vaddr": 2150047684,
+   "nor_off": 2564036,
+   "kind": "func",
+   "name": "htm_attr_dispatch2",
+   "src": "B",
+   "comment": "OS: attribute dispatcher #2. Keyword table @0x8035534c. case 8 = 'addin' handler (the whitelist check)."
+  },
+  {
+   "vaddr": 2150049340,
+   "nor_off": 2565692,
+   "kind": "func",
+   "name": "addin_default_handler",
+   "src": "R",
+   "comment": "OS: default/unrecognised-attribute handler, called FUN_8027263c(0x194) when an add-in id is not in the official whitelist."
+  },
+  {
+   "vaddr": 2150024708,
+   "nor_off": 2541060,
+   "kind": "func",
+   "name": "build_auth_presence_bitmask",
+   "src": "B",
+   "comment": "OS: builds flags word (+0x1000 per file present) probing authinfo.inf, admini.inf, user.inf, cdauth.inf, SOUND\\sound.inf on \\drv0."
+  },
+  {
+   "vaddr": 2150030602,
+   "nor_off": 2546954,
+   "kind": "func",
+   "name": "build_library_list",
+   "src": "R",
+   "comment": "OS: Library LIST builder (100 x 0xe4 entries, reads analys8.cjs). Only OTHER reader of content_type@0x8c1060f8 - classifies for display, not launch."
+  },
+  {
+   "vaddr": 2150978300,
+   "nor_off": 3494652,
+   "kind": "data",
+   "name": "kw_table_attr1",
+   "src": "R",
+   "comment": "Keyword table for htm_attr_dispatch1 (id, dicapl, history, kjump, ...)."
+  },
+  {
+   "vaddr": 2150978380,
+   "nor_off": 3494732,
+   "kind": "data",
+   "name": "kw_table_attr2",
+   "src": "R",
+   "comment": "Keyword table for htm_attr_dispatch2; 'addin' is index 8."
+  },
+  {
+   "vaddr": 2150977648,
+   "nor_off": 3494000,
+   "kind": "data",
+   "name": "str_attr_key_casio",
+   "src": "S",
+   "comment": "'casio192837465tu' attribute obfuscation key string."
+  },
+  {
+   "vaddr": 2150977740,
+   "nor_off": 3494092,
+   "kind": "data",
+   "name": "str_path_kaiso_d01",
+   "src": "S",
+   "comment": "'\\\\drv0\\KAISO\\_CONTENT\\kaiso.d01' - one of only two hardcoded app .d01 paths."
+  },
+  {
+   "vaddr": 2150977816,
+   "nor_off": 3494168,
+   "kind": "data",
+   "name": "str_path_song_d01",
+   "src": "S",
+   "comment": "'\\\\drv0\\SONG\\_CONTENT\\song.d01' - the other hardcoded app .d01 path."
+  },
+  {
+   "vaddr": 2151051892,
+   "nor_off": 3568244,
+   "kind": "data",
+   "name": "htm_filename_ptr_table",
+   "src": "S",
+   "comment": "Table of info*.htm names the firmware will read: infodic/infoapl/.../infodp5.htm(0x3672ed)/infogt5.htm(0x3672f9)."
+  },
+  {
+   "vaddr": 2151051297,
+   "nor_off": 3567649,
+   "kind": "data",
+   "name": "auth_inf_filename_table",
+   "src": "S",
+   "comment": "Auth/content filenames: authinfo.inf, admini.inf, user.inf, work.inf, cdauth.inf, lngfile.inf, linecd.inf, ..."
+  },
+  {
+   "vaddr": 2151219556,
+   "nor_off": 3735908,
+   "kind": "data",
+   "name": "worldclock_name_table",
+   "src": "S",
+   "comment": "World-clock city/country name table (Dublin, Kabul, Anchorage, ...)."
+  },
+  {
+   "vaddr": 2165776352,
+   "nor_off": 18292704,
+   "kind": "data",
+   "name": "str_loading_banner_sjis",
+   "src": "S",
+   "comment": "SJIS 'yomikomi-chuu desu' (reading...) banner shown then dismissed when an unrecognised add-in bounces."
+  },
+  {
+   "vaddr": 2158909712,
+   "nor_off": 11426064,
+   "kind": "data",
+   "name": "str_updadn_addin_magic",
+   "src": "S",
+   "comment": "'CASIO CY10x ADDIN MODULE FOR RELEASE ROM' expected header for Test-Menu SD OS-UPDATE (UPDADN2/3.BIN)."
+  },
+  {
+   "vaddr": 2158909760,
+   "nor_off": 11426112,
+   "kind": "data",
+   "name": "const_updadn_load",
+   "src": "B",
+   "comment": "Literal pool: UPDADN load addr 0x8c18ff80."
+  },
+  {
+   "vaddr": 2158909764,
+   "nor_off": 11426116,
+   "kind": "data",
+   "name": "const_updadn_entry",
+   "src": "B",
+   "comment": "Literal pool: UPDADN entry addr 0x8c190000."
+  },
+  {
+   "vaddr": 2349883510,
+   "nor_off": null,
+   "kind": "label",
+   "name": "ram_addin_id",
+   "src": "R",
+   "comment": "RAM: parsed add-in 'id' field. Compared against the official-product whitelist in htm_attr_dispatch2 case 8. (13 code xrefs)."
+  },
+  {
+   "vaddr": 2349883640,
+   "nor_off": null,
+   "kind": "label",
+   "name": "ram_addin_content_type",
+   "src": "R",
+   "comment": "RAM: add-in content-type, set by the addin handler; read only by build_library_list. Left unrecognised for homebrew ids. (5 code xrefs)."
+  },
+  {
+   "vaddr": 2350448512,
+   "nor_off": null,
+   "kind": "label",
+   "name": "ram_updadn_load",
+   "src": "R",
+   "comment": "RAM: UPDADN module load address (Test-Menu OS-UPDATE)."
+  },
+  {
+   "vaddr": 2350448640,
+   "nor_off": null,
+   "kind": "label",
+   "name": "ram_updadn_entry",
+   "src": "R",
+   "comment": "RAM: UPDADN module entry point."
+  },
+  {
+   "vaddr": 1946157056,
+   "nor_off": -201326592,
+   "kind": "label",
+   "name": "addin_exec_window",
+   "src": "R",
+   "comment": "Add-in / MMU execution window base (reading it with no mapped add-in faults -> reset)."
+  }
+ ],
+ "addin_id_whitelist": [
+  "TS006",
+  "TS007",
+  "TS008",
+  "TS009",
+  "TS010",
+  "TS011",
+  "TS012",
+  "TS013",
+  "TS015",
+  "CF002",
+  "CF003",
+  "CF004",
+  "CF005",
+  "CF006",
+  "CF007",
+  "CF008",
+  "CF009",
+  "CF010",
+  "SG005",
+  "SG013",
+  "SG019",
+  "IW001",
+  "IW002",
+  "JT015",
+  "CI001",
+  "CI002",
+  "CI003",
+  "OB020"
+ ],
+ "src_legend": {
+  "B": "SH-4 prologue disassembled at address",
+  "S": "string/table matched at address",
+  "R": "from Ghidra decompile (addin_loader_RE.md), cross-checked"
+ }
+}

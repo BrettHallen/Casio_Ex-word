@@ -1,0 +1,32 @@
+vaddr,kind,name,src,comment
+0x74000000,label,addin_exec_window,R,Add-in / MMU execution window base (reading it with no mapped add-in faults -> reset).
+0x8000999c,func,bios_fat_open,R,"BIOS FAT open(path, mode=4, 0x80). Used by the on-device NOR dumper bypass path."
+0x8000b114,func,bios_sd_mount,R,BIOS SD mount(slot). Call with 0 for internal SD before FAT open (A4800 SD CD bit never sets).
+0x8000c3a0,func,bios_sd_fat_init,B,BIOS: init SD host + mount FAT volume. Entry: sts.l pr; clears state ptrs.
+0x8000c3f0,func,bios_file_open_ro,B,"BIOS: open file read-only. r4=path, r5=? . Returns handle / <0 on error."
+0x8000c442,func,bios_file_close,B,BIOS: close file handle in r4 (guards r4>=0).
+0x8000c476,func,bios_file_read,B,"BIOS: read(handle, buf, len). Saves r8-r13."
+0x8000c6a0,func,bios_sd_read_raw,B,"BIOS: raw SD block read(lba, nblocks, buf). SDHI1 @0xa4cf0000 hardware."
+0x8000c834,func,bios_sd_write_raw,B,"BIOS: raw SD block write(lba, nblocks, buf). Present but UNUSED by stock BIOS."
+0x8026c604,func,build_auth_presence_bitmask,B,"OS: builds flags word (+0x1000 per file present) probing authinfo.inf, admini.inf, user.inf, cdauth.inf, SOUND\sound.inf on \drv0."
+0x8026dd0a,func,build_library_list,R,"OS: Library LIST builder (100 x 0xe4 entries, reads analys8.cjs). Only OTHER reader of content_type@0x8c1060f8 - classifies for display, not launch."
+0x80270b7a,func,htm_line_reader,B,OS: reads info*.htm one 0x80-byte line at a time; stops at '#'. Feeds the two attribute dispatchers.
+0x802716bc,func,htm_attr_dispatch1,B,"OS: attribute dispatcher #1. Keyword table @0x803552fc (gaiji,reference,title,id,dicapl,history,kjump,...)."
+0x80271fc4,func,htm_attr_dispatch2,B,OS: attribute dispatcher #2. Keyword table @0x8035534c. case 8 = 'addin' handler (the whitelist check).
+0x8027263c,func,addin_default_handler,R,"OS: default/unrecognised-attribute handler, called FUN_8027263c(0x194) when an add-in id is not in the official whitelist."
+0x80355070,data,str_attr_key_casio,S,'casio192837465tu' attribute obfuscation key string.
+0x803550cc,data,str_path_kaiso_d01,S,'\\drv0\KAISO\_CONTENT\kaiso.d01' - one of only two hardcoded app .d01 paths.
+0x80355118,data,str_path_song_d01,S,'\\drv0\SONG\_CONTENT\song.d01' - the other hardcoded app .d01 path.
+0x803552fc,data,kw_table_attr1,R,"Keyword table for htm_attr_dispatch1 (id, dicapl, history, kjump, ...)."
+0x8035534c,data,kw_table_attr2,R,Keyword table for htm_attr_dispatch2; 'addin' is index 8.
+0x80367021,data,auth_inf_filename_table,S,"Auth/content filenames: authinfo.inf, admini.inf, user.inf, work.inf, cdauth.inf, lngfile.inf, linecd.inf, ..."
+0x80367274,data,htm_filename_ptr_table,S,Table of info*.htm names the firmware will read: infodic/infoapl/.../infodp5.htm(0x3672ed)/infogt5.htm(0x3672f9).
+0x80390164,data,worldclock_name_table,S,"World-clock city/country name table (Dublin, Kabul, Anchorage, ...)."
+0x80ae5910,data,str_updadn_addin_magic,S,'CASIO CY10x ADDIN MODULE FOR RELEASE ROM' expected header for Test-Menu SD OS-UPDATE (UPDADN2/3.BIN).
+0x80ae5940,data,const_updadn_load,B,Literal pool: UPDADN load addr 0x8c18ff80.
+0x80ae5944,data,const_updadn_entry,B,Literal pool: UPDADN entry addr 0x8c190000.
+0x81171fe0,data,str_loading_banner_sjis,S,SJIS 'yomikomi-chuu desu' (reading...) banner shown then dismissed when an unrecognised add-in bounces.
+0x8c106076,label,ram_addin_id,R,RAM: parsed add-in 'id' field. Compared against the official-product whitelist in htm_attr_dispatch2 case 8. (13 code xrefs).
+0x8c1060f8,label,ram_addin_content_type,R,"RAM: add-in content-type, set by the addin handler; read only by build_library_list. Left unrecognised for homebrew ids. (5 code xrefs)."
+0x8c18ff80,label,ram_updadn_load,R,RAM: UPDADN module load address (Test-Menu OS-UPDATE).
+0x8c190000,label,ram_updadn_entry,R,RAM: UPDADN module entry point.
