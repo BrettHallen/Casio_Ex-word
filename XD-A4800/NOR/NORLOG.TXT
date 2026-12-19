@@ -1,0 +1,32 @@
+NOR SD Dump v2.6 (UPDADN) - NOR is read only
+Loader r4=0x0000F000 r5=0x80000000 SR=0x40000101
+BIOS CRC32 0-1F000: B4E2DDED  matches CY102 BIOS, routine addresses are valid
+R header: CASIODICS04R C104 size 0x02000000
+Initialising SD card with the BIOS driver...
+  powered=1 SD_INFO1=0x0780
+  BIOS open -> -37  SD_INFO1=0x0780 (DAT3: card present)
+  CD bit clear: mounting directly -> 1  card type 2
+  open NORDUMP.BIN -> 0  card type 2 (SDHC)
+  read first sector -> 512
+  placeholder: 65552 sectors, nonce 9365B94FA3AA8814
+  NORDUMP.BIN starts at SD sector 1159232
+Will write 32 MB of NOR (C104) + log into NORDUMP.BIN only.
+Writing NOR image...
+  file continues at sector 1222464 (index 2688)
+  file continues at sector 1248320 (index 5632)
+  file continues at sector 1277696 (index 7168)
+  file continues at sector 1291968 (index 9088)
+  file continues at sector 1335680 (index 10432)
+  file continues at sector 1369728 (index 11328)
+  file continues at sector 1377472 (index 12160)
+  file continues at sector 1399808 (index 12224)
+  file continues at sector 1401984 (index 14336)
+  file continues at sector 1477696 (index 15168)
+  file continues at sector 1483072 (index 20480)
+  file continues at sector 1519680 (index 32320)
+  file continues at sector 1552576 (index 51328)
+  file continues at sector 1831744 (index 53248)
+  file continues at sector 1848960 (index 54016)
+CRC32 written: B051B0A4  NOR re-read: B051B0A4
+Model C104, 33554432 bytes
+Writing log...

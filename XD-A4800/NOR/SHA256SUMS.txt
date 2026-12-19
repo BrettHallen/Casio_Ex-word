@@ -1,0 +1,3 @@
+# XD-A4800 (CY104) NOR dump, 2026-12-19, NOR SD Dump v2.6 via Test Menu 8 OS UPDATE
+# CRC32 B051B0A4 (on-screen written = NOR re-read = split_dump.py)
+cb4be1829f6c770cd2206a0adda033edd29718657c37e4def643f68e571b67c2  C104_NOR.BIN
