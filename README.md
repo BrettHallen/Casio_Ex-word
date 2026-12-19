@@ -8,6 +8,9 @@ This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe
 
 [Brian Johnson's](https://github.com/brijohn) original repo can be found [here](https://github.com/brijohn/libexword).<br>
 
+## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
+Some information about loading compressed music files.
+
 ## Casio Ex-word Models
 These are the models that I currently have:
 - Dataplus 2 XD-LP4700
