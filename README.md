@@ -11,6 +11,9 @@ This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe
 ## [Library Decryptor](/Library_Decryptor)
 An open-source/portable version of Casio's ```MDSR2.dll``` library decryptor.
 
+## [Electronic Dictionary Firmware Tools](https://github.com/dictscript/dictscript)
+Tools for dumping firmware & loading home brew.  I couldn't get NDUMP to work on my models and so went the OS UPDATE via SD card route.
+
 ## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
 Some information about loading compressed music files.
 
