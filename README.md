@@ -19,7 +19,7 @@ These are the models that I currently have:
 - Dataplus 2 XD-LP4700
 - Dataplus 4 XD-SF4800
 - Dataplus 4 XD-SP4850
-- Dataplus 5 XD-A4800
+- [Dataplus 5 XD-A4800](/XD-A4800)
 - Dataplus 6 XD-B6800
 - [Dataplus 6 XD-D4850](/XD-D4850)
 - Dataplus 6 XD-D5900 MED
