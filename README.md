@@ -1,4 +1,4 @@
-# Casio Ex-word
+# Casio EX-word
 Fiddling with Japanese Casio Ex-word electronic dictionaries.<br>
 
 ## [libexword](https://github.com/BrettHallen/libexword)
