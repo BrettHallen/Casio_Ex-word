@@ -22,7 +22,7 @@ These are the models that I currently have:
 - [Dataplus 5 XD-A4800](/XD-A4800)
 - [Dataplus 6 XD-B6800](/XD-B6800)
 - [Dataplus 6 XD-D4850](/XD-D4850)
-- Dataplus 6 XD-D5900 MED
+- [Dataplus 6 XD-D5900MED](/XD-D5900MED)
 - Dataplus 6 XD-D6100
 - Dataplus 7 XD-N4800
 - XD-20
@@ -31,8 +31,9 @@ These are the models that I currently have:
 - XD-E15
 
 ## BIOS Version/Test Mode
-- [JP] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.
-- [EN] Hold [PAGE UP] + [BACK/LIST] + [POWER] for 5s when powering on.
+[1] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.  This will show the model & BIOS versions.
+[2] Now press [▶] [▶] [訳/決定].  There should be two short beeps.
+[3] The Test Menu will now appear.
 
 ## Casio Software Links
 - [EX-word CD Loader](https://support.casio.jp/storage/download_files/003/download/software_download/EX-wordCDLoader0140.EXE)
