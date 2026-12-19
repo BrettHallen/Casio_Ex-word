@@ -8,6 +8,9 @@ This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe
 
 [Brian Johnson's](https://github.com/brijohn) original repo can be found [here](https://github.com/brijohn/libexword).<br>
 
+## [Library Decryptor](/Library_Decryptor)
+An open-source/portable version of Casio's ```MDSR2.dll``` library decryptor.
+
 ## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
 Some information about loading compressed music files.
 
@@ -18,7 +21,7 @@ These are the models that I currently have:
 - Dataplus 4 XD-SP4850
 - Dataplus 5 XD-A4800
 - Dataplus 6 XD-B6800
-- Dataplus 6 XD-D4850
+- [Dataplus 6 XD-D4850](/XD-D4850)
 - Dataplus 6 XD-D5900 MED
 - Dataplus 6 XD-D6100
 - Dataplus 7 XD-N4800
@@ -27,3 +30,7 @@ These are the models that I currently have:
 - XD-80A
 - XD-E15
 
+## Casio Software Links
+- [EX-word CD Loader](https://support.casio.jp/storage/download_files/003/download/software_download/EX-wordCDLoader0140.EXE)
+- [EX-word Library](https://support.casio.jp/storage/download_files/003/download/software_download/EX-wordLibrary0330_0260.EXE)
+- [EX-word Text Loader](https://support.casio.com/storage/common/support/download_files/en/003/software/EX-wordTextLoaderIn0310.EXE)
