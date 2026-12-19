@@ -1,3 +1,13 @@
 .DS_Store
 /Contexts
 /Casio_Software
+NORDUMP.BIN
+# build outputs
+NOR_Dumper/updadn/*.o
+NOR_Dumper/updadn.elf
+NOR_Dumper/updadn.map
+NOR_Dumper/tests/harness
+/NOR_Dumper/archive
+NOR_Dumper/updadn2.elf
+NOR_Dumper/updadn2.map
+*.dist
