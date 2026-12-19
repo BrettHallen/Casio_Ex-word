@@ -22,7 +22,7 @@ These are the models that I currently have:
 - [Dataplus 5 XD-A4800](/XD-A4800)
 - [Dataplus 6 XD-B6800](/XD-B6800)
 - [Dataplus 6 XD-D4850](/XD-D4850)
-- Dataplus 6 XD-D5900 MED
+- [Dataplus 6 XD-D5900MED](/XD-D5900MED)
 - Dataplus 6 XD-D6100
 - Dataplus 7 XD-N4800
 - XD-20
