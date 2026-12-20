@@ -2,7 +2,7 @@
 Fiddling with Japanese Casio Ex-word electronic dictionaries.<br>
 
 ## [libexword](https://github.com/BrettHallen/libexword)
-Library that implements low-level OBEX commands to communicate with Casio Ex-word dictionaries.<br>
+Library that implements low-level OBEX commands to communicate with Casio EX-word dictionaries.<br>
 
 This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe 26.7.3.<br>
 
@@ -12,7 +12,7 @@ This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe
 An open-source/portable version of Casio's ```MDSR2.dll``` library decryptor.
 
 ## [Electronic Dictionary Firmware Tools](https://github.com/dictscript/dictscript)
-Tools for dumping firmware & loading home brew.  I couldn't get NDUMP to work on my models and so went the OS UPDATE via SD card route.
+Tools for dumping firmware & loading home brew.  I couldn't get the "transfer NDUMP via USB as an add-on" process to work on my models and so went the OS UPDATE via SD card route.
 
 ## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
 Some information about loading compressed music files.
@@ -29,7 +29,7 @@ that works is to NOR-patch one unused built-in plugin slot with an SD loader, th
 Full write-up and background: [`NOR_Patch/README.md`](/NOR_Patch) and [`XD-A4800/NOR_findings/`](/XD-A4800/NOR_findings)
 (add-in loader RE, the code-execution milestone, the owner-name password finding).
 
-## Casio Ex-word Models
+## Casio EX-word Models
 These are the models that I currently have:
 - Dataplus 2 XD-LP4700
 - Dataplus 4 XD-SF4800
