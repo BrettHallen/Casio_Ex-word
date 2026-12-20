@@ -29,6 +29,11 @@ that works is to NOR-patch one unused built-in plugin slot with an SD loader, th
 Full write-up and background: [`NOR_Patch/README.md`](/NOR_Patch) and [`XD-A4800/NOR_findings/`](/XD-A4800/NOR_findings)
 (add-in loader RE, the code-execution milestone, the owner-name password finding).
 
+## Patching Username & Passcode
+These home-brew tools can be used for modifying a device's username & passcode:
+- WHOAMI: show the current username & passcode
+- NAMESET: patch the username, including spaces and lower case
+
 ## Casio EX-word Models
 These are the models that I currently have:
 - Dataplus 2 XD-LP4700
@@ -46,8 +51,8 @@ These are the models that I currently have:
 - XD-E15
 
 ## BIOS Version/Test Mode
-[1] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.  This will show the model & BIOS versions.
-[2] Now press [▶] [▶] [訳/決定].  There should be two short beeps.
+[1] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.  This will show the model & BIOS versions.<br>
+[2] Now press [▶] [▶] [訳/決定].  There should be two short beeps.<br>
 [3] The Test Menu will now appear.
 
 ## Casio Software Links
