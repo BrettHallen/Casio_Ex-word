@@ -19,20 +19,20 @@ os.makedirs(OUT, exist_ok=True)
 # Memory map. (start,end are NOR offsets; end is exclusive / approximate.)
 # ---------------------------------------------------------------------------
 REGIONS = [
- (0x00000000,0x00001d43,"boot_vectors",     "SH-4 reset/boot vectors + early boot (maps 0x80000000)","B"),
- (0x00003000,0x00015700,"bios_code",         "BIOS / boot ROM code block - SD+FAT driver, raw block I/O live here","B"),
- (0x0001ff80,0x00020000,"hdr_R_container",   "Container descriptor 'CASIODICS04R C104' magic 0x55aaaa55, image size 0x02000000","S"),
- (0x00020000,0x00138000,"region_B_bios_pkg", "'CASIODICS04B C104' BIOS package: OS ptr 0x260000, BIOS date 2009/12/21","S"),
- (0x00138000,0x00260000,"region_patch_plugin","PATCH01 @0x1380ec, first PLUGIN10 @0x138ce4, PVOS600 @0x13dc34, 2nd ADDIN-loader stub @0x13db54","S"),
- (0x00260000,0x0039f6be,"region_A_os",       "'CASIODICS04A C104 SH-NEW' v2.2.0 - MAIN OS: all FUN_802xxxxx code + tables","S"),
- (0x00354c00,0x00358000,"os_string_tables",  "OS keyword/attribute/path string tables (.ter, .inf, kaiso/song .d01, kw tables)","S"),
- (0x00366f00,0x00367500,"os_filename_tables","Filename tables: info*.htm list (infodp5/infogt5 @0x3672ed/0x3672f9), auth .inf list","S"),
- (0x00390000,0x00391c00,"os_worldclock_tbl", "World-clock city/country name table (Dublin, Kabul, ... )","S"),
- (0x0045ff80,0x00468000,"hdr_A_L100",        "'CASIODICS04A L100 SH' secondary SH blob header","S"),
- (0x00468000,0x00ea8000,"region_dic_plugins","CASIODICPLUGIN10 blocks (cjNNNm) - dictionary engine / font / content plugin modules","S"),
- (0x00ae5910,0x00ae6000,"updadn_loader_area","Test-Menu OS-UPDATE / UPDADN loader: 'CASIO CY10x ADDIN...' + load 0x8c18ff80 / entry 0x8c190000","S"),
- (0x00b2955c,0x00b2a000,"pvos600_module",    "Second CASIOPVOS600 module","S"),
- (0x01171fe0,0x01172000,"ui_msg_resource",   "SJIS UI message resource blob; 0x1171FE0 = 'yomikomi-chuu desu' loading banner","S"),
+ (0x00000000,0x00020000,"bios",              "BIOS (never write): boot vectors, R-header check, boot decision, SD/USB OS-update mode, SD+FAT driver","B"),
+ (0x0001ff80,0x00020000,"hdr_R_container",   "'CASIODICS04R C104' root header, magic 0x55aaaa55, image size 0x02000000; BIOS checks it at boot","S"),
+ (0x00020000,0x0025a97c,"image_B_base",      "'CASIODICS04B C104' base system, runs at 0x80020080, size 0x23a8fc: PVOS 600 kernel, Test Menu, NOR flash driver","S"),
+ (0x00085d24,0x00086330,"flash_driver_blob", "Casio NOR (Spansion/AMD) driver, copied to RAM 0x8c003000 before use (Test Menu ROM ERASE/WRITE)","B"),
+ (0x0013dc34,0x0013dc60,"pvos600_marker",    "'CASIOPVOS600' / 'PVOS60-VALIDAREA' kernel marker","S"),
+ (0x00260000,0x0039f6be,"image_A_app",       "'CASIODICS04A C104 SH-NEW' v2.2.0 application layer: Library, info*.htm parser, plugin launcher","S"),
+ (0x00354c00,0x00358000,"app_string_tables", "Keyword/attribute tables, .ter/.inf names, kaiso/song .d01 paths, attr key string","S"),
+ (0x00366f00,0x00367700,"app_filename_tables","info*.htm name table, auth .inf names, \\sys0\\sys_bin\\ + .dca plugin path parts","S"),
+ (0x0036b880,0x0036bd7c,"app_plugin_tables", "Official product-ID table (82 x 8 B) then content-code -> plugin table (62 x 10 B, no 0x700)","S"),
+ (0x00390000,0x00391c00,"app_worldclock_tbl","World-clock city/country names","S"),
+ (0x0045ff80,0x00460000,"hdr_A_L100",        "'CASIODICS04A L100 SH' record header, directly before the sys0 file-system contents","S"),
+ (0x00460000,0x00ea8000,"sys0_filesystem",   "Internal sys0 file system: modelcfg.bin, fonts, 93 built-in plugins (cjNNNm/capNNN/dapNNN/ds1000 .dca)","S"),
+ (0x00e00000,0x00e20000,"sector_dap412",     "128 KB erase sector holding dap412.dca (0xe02000, 96 KB): the NOR Patch target slot","S"),
+ (0x01171fe0,0x01172000,"ui_msg_resource",   "SJIS UI message resource; 0x1171fe0 = 'yomikomi-chuu desu' loading banner","S"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -41,47 +41,80 @@ REGIONS = [
 #   source: B=prologue-verified, S=string/table-verified, R=from Ghidra decompile (addin_loader_RE.md)
 # ---------------------------------------------------------------------------
 SYM = [
- # --- BIOS / boot ROM (SD + FAT), verified identical to dictdump CY102 BIOS ---
- (0x8000999c,"func","bios_fat_open","R","BIOS FAT open(path, mode=4, 0x80). Used by the on-device NOR dumper bypass path."),
- (0x8000b114,"func","bios_sd_mount","R","BIOS SD mount(slot). Call with 0 for internal SD before FAT open (A4800 SD CD bit never sets)."),
- (0x8000c3a0,"func","bios_sd_fat_init","B","BIOS: init SD host + mount FAT volume. Entry: sts.l pr; clears state ptrs."),
- (0x8000c3f0,"func","bios_file_open_ro","B","BIOS: open file read-only. r4=path, r5=? . Returns handle / <0 on error."),
+ # --- BIOS (NOR 0x00000-0x1FFFF) ---
+ (0x80000186,"label","bios_check_R_header","R","BIOS: checks 'CASIODICS04'+'R' + 126-byte sum at 0x1FF80; failure -> OS-update mode."),
+ (0x800007f0,"label","bios_boot_decide","R","BIOS boot: enter OS-update mode if R header bad or retained flag 0xFD800420 == 0xCA04."),
+ (0x80006ae2,"func","bios_osupdate_mode","B","BIOS SD/USB OS-update mode ('SDCARD OSUPDATE ... PUSH YAKU-KEY'), loads UPDADN?.BIN. Recovery net."),
+ (0x8000999c,"func","bios_fat_open","R","BIOS FAT open(path, mode=4, 0x80). Used by the NOR dumper bypass path."),
+ (0x8000b114,"func","bios_sd_mount","R","BIOS SD mount(slot). Call with 0 before FAT open (A4800 SD CD bit never sets)."),
+ (0x8000c3a0,"func","bios_sd_fat_init","B","BIOS: init SD host + mount FAT volume."),
+ (0x8000c3f0,"func","bios_file_open_ro","B","BIOS: open file read-only. r4=path. Returns handle / <0 on error."),
  (0x8000c442,"func","bios_file_close","B","BIOS: close file handle in r4 (guards r4>=0)."),
- (0x8000c476,"func","bios_file_read","B","BIOS: read(handle, buf, len). Saves r8-r13."),
- (0x8000c6a0,"func","bios_sd_read_raw","B","BIOS: raw SD block read(lba, nblocks, buf). SDHI1 @0xa4cf0000 hardware."),
- (0x8000c834,"func","bios_sd_write_raw","B","BIOS: raw SD block write(lba, nblocks, buf). Present but UNUSED by stock BIOS."),
+ (0x8000c476,"func","bios_file_read","B","BIOS: read(handle, buf, len)."),
+ (0x8000c6a0,"func","bios_sd_read_raw","B","BIOS: raw SD block read(lba, nblocks, buf). SDHI1 @0xa4cf0000."),
+ (0x8000c834,"func","bios_sd_write_raw","B","BIOS: raw SD block write(lba, nblocks, buf). Present but unused by stock BIOS."),
 
- # --- OS: info*.htm metadata parser + attribute dispatchers ---
- (0x80270b7a,"func","htm_line_reader","B","OS: reads info*.htm one 0x80-byte line at a time; stops at '#'. Feeds the two attribute dispatchers."),
- (0x802716bc,"func","htm_attr_dispatch1","B","OS: attribute dispatcher #1. Keyword table @0x803552fc (gaiji,reference,title,id,dicapl,history,kjump,...)."),
- (0x80271fc4,"func","htm_attr_dispatch2","B","OS: attribute dispatcher #2. Keyword table @0x8035534c. case 8 = 'addin' handler (the whitelist check)."),
- (0x8027263c,"func","addin_default_handler","R","OS: default/unrecognised-attribute handler, called FUN_8027263c(0x194) when an add-in id is not in the official whitelist."),
- (0x8026c604,"func","build_auth_presence_bitmask","B","OS: builds flags word (+0x1000 per file present) probing authinfo.inf, admini.inf, user.inf, cdauth.inf, SOUND\\sound.inf on \\drv0."),
- (0x8026dd0a,"func","build_library_list","R","OS: Library LIST builder (100 x 0xe4 entries, reads analys8.cjs). Only OTHER reader of content_type@0x8c1060f8 - classifies for display, not launch."),
+ # --- Base system: NOR flash driver (S29GL256P, AMD command set, unlock base+0xAAA/0x554) ---
+ (0x80085d24,"data","flash_driver_blob","S","Start of NOR driver blob (0x60c bytes), copied to RAM 0x8c003000 before use."),
+ (0x80085d28,"func","flash_reset","B","Flash reset/unlock (F0)."),
+ (0x80085da0,"func","flash_status_poll","B","Flash status poll (DQ6 toggle / DQ5)."),
+ (0x80085e10,"func","flash_read_id","B","Flash autoselect read ID (AA/55/90)."),
+ (0x80085ede,"func","flash_chip_erase","B","Flash CHIP ERASE (80/10). NEVER CALL."),
+ (0x80085f5c,"func","flash_sector_erase","B","Flash sector erase (AA/55/80/AA/55/30), 128 KB sectors."),
+ (0x80085fca,"func","flash_program_wbuf","B","Flash program via 32-byte write buffer (mfr 0x01/0x04/0xC2)."),
+ (0x800860b6,"func","flash_program_generic","B","Flash program, generic fallback."),
+ (0x8008616c,"func","flash_program_toshiba","B","Flash program, Toshiba variant (mfr 0x98)."),
+ (0x800795ae,"func","testmenu_flash_write_dispatch","B","Test Menu ROM WRITE dispatcher: picks program routine by manufacturer ID."),
 
- # --- OS data: keyword tables, key string, filename/path tables ---
- (0x803552fc,"data","kw_table_attr1","R","Keyword table for htm_attr_dispatch1 (id, dicapl, history, kjump, ...)."),
+ # --- Application layer: info*.htm parser ---
+ (0x80270b7a,"func","htm_line_reader","B","Reads info*.htm one 0x80-byte line at a time; stops at '#'. Feeds both attribute dispatchers."),
+ (0x802716bc,"func","htm_attr_dispatch1","B","Attribute dispatcher #1, keyword table @0x803552fc (id, dicapl, history, kjump, ...). dicapl= sets the item's content code."),
+ (0x80271fc4,"func","htm_attr_dispatch2","B","Attribute dispatcher #2, keyword table @0x8035534c. Case 8 = 'addin'."),
+ (0x802721fa,"label","addin_on_handler","R","'addin=ON' case: for listed official IDs sets content codes 0x401...; never stores or opens the .d01 name."),
+ (0x8026c604,"func","build_auth_presence_bitmask","B","Probes authinfo/admini/user/cdauth/sound.inf (+0x1000 each). Free-space accounting, NOT a launch gate."),
+ (0x8026dd0a,"func","build_library_list","R","Library LIST builder (100 x 0xe4 entries, reads analys8.cjs). Classifies items for display."),
+
+ # --- Application layer: plugin launcher ---
+ (0x8026e3ec,"func","launch_select_plugin","B","Launch: uses the record's plugin name (built-ins via modelcfg), else looks up content code in content_code_plugin_table and opens \\\\sys0\\sys_bin\\<name>.dca; not found -> -1."),
+ (0x8036b880,"data","official_id_table","S","82 official product IDs, 8 bytes each (AS001 ... TS003)."),
+ (0x8036bb10,"data","content_code_plugin_table","S","62 entries {u16 code, char name[8]}: 0x412->dap412, 0x1000->ds1000 ... NO 0x700 entry."),
+ (0x80367678,"data","str_modelcfg_path","S","'\\\\sys0\\sys_bin\\modelcfg.bin' (built-in dictionary -> plugin list)."),
+ (0x80367694,"data","str_sys_bin_dir","S","'\\\\sys0\\sys_bin\\' plugin directory prefix."),
+ (0x803676a4,"data","str_dca_ext","S","'.dca' plugin file extension."),
+
+ # --- Application data ---
+ (0x803552fc,"data","kw_table_attr1","R","Keyword table for htm_attr_dispatch1."),
  (0x8035534c,"data","kw_table_attr2","R","Keyword table for htm_attr_dispatch2; 'addin' is index 8."),
- (0x80355070,"data","str_attr_key_casio","S","'casio192837465tu' attribute obfuscation key string."),
- (0x803550cc,"data","str_path_kaiso_d01","S","'\\\\drv0\\KAISO\\_CONTENT\\kaiso.d01' - one of only two hardcoded app .d01 paths."),
- (0x80355118,"data","str_path_song_d01","S","'\\\\drv0\\SONG\\_CONTENT\\song.d01' - the other hardcoded app .d01 path."),
- (0x80367274,"data","htm_filename_ptr_table","S","Table of info*.htm names the firmware will read: infodic/infoapl/.../infodp5.htm(0x3672ed)/infogt5.htm(0x3672f9)."),
- (0x80367021,"data","auth_inf_filename_table","S","Auth/content filenames: authinfo.inf, admini.inf, user.inf, work.inf, cdauth.inf, lngfile.inf, linecd.inf, ..."),
- (0x80390164,"data","worldclock_name_table","S","World-clock city/country name table (Dublin, Kabul, Anchorage, ...)."),
- (0x81171fe0,"data","str_loading_banner_sjis","S","SJIS 'yomikomi-chuu desu' (reading...) banner shown then dismissed when an unrecognised add-in bounces."),
- (0x80ae5910,"data","str_updadn_addin_magic","S","'CASIO CY10x ADDIN MODULE FOR RELEASE ROM' expected header for Test-Menu SD OS-UPDATE (UPDADN2/3.BIN)."),
- (0x80ae5940,"data","const_updadn_load","B","Literal pool: UPDADN load addr 0x8c18ff80."),
- (0x80ae5944,"data","const_updadn_entry","B","Literal pool: UPDADN entry addr 0x8c190000."),
+ (0x80355070,"data","str_attr_key_casio","S","'casio192837465tu' attribute key string."),
+ (0x803550cc,"data","str_path_kaiso_d01","S","'\\\\drv0\\KAISO\\_CONTENT\\kaiso.d01' built-in KAISO app."),
+ (0x80355118,"data","str_path_song_d01","S","'\\\\drv0\\SONG\\_CONTENT\\song.d01' built-in SONG app."),
+ (0x80367274,"data","htm_filename_ptr_table","S","info*.htm names the firmware reads, incl. infodp5.htm (0x3672ed) / infogt5.htm (0x3672f9)."),
+ (0x80367021,"data","auth_inf_filename_table","S","authinfo.inf, admini.inf, user.inf, work.inf, cdauth.inf, lngfile.inf, linecd.inf, ..."),
+ (0x80390164,"data","worldclock_name_table","S","World-clock city/country names."),
+ (0x8013dc34,"data","str_pvos600","S","'CASIOPVOS600' kernel marker (PVOS 600)."),
+ (0x81171fe0,"data","str_loading_banner_sjis","S","SJIS 'yomikomi-chuu desu' banner shown while a launch is attempted."),
+ (0x80ae5910,"data","str_updadn_addin_magic","S","'CASIO CY10x ADDIN MODULE FOR RELEASE ROM' header expected for Test-Menu OS UPDATE modules."),
+ (0x80ae5940,"data","const_updadn_load","B","Literal: UPDADN load 0x8c18ff80."),
+ (0x80ae5944,"data","const_updadn_entry","B","Literal: UPDADN entry 0x8c190000."),
 
- # --- RAM (runtime add-in descriptor; not in the image, labels for Ghidra RAM space) ---
- (0x8c106076,"label","ram_addin_id","R","RAM: parsed add-in 'id' field. Compared against the official-product whitelist in htm_attr_dispatch2 case 8. (13 code xrefs)."),
- (0x8c1060f8,"label","ram_addin_content_type","R","RAM: add-in content-type, set by the addin handler; read only by build_library_list. Left unrecognised for homebrew ids. (5 code xrefs)."),
- (0x8c18ff80,"label","ram_updadn_load","R","RAM: UPDADN module load address (Test-Menu OS-UPDATE)."),
- (0x8c190000,"label","ram_updadn_entry","R","RAM: UPDADN module entry point."),
- (0x74000000,"label","addin_exec_window","R","Add-in / MMU execution window base (reading it with no mapped add-in faults -> reset)."),
+ # --- sys0 file system contents ---
+ (0x80463000,"data","sys0_modelcfg_bin","S","modelcfg.bin ('CY104CY104...'): built-in dictionaries -> plugin names (e.g. cj010 -> cap004)."),
+ (0x80e02000,"data","sys0_dap412_dca","S","dap412.dca, CASIODICPLUGIN10, 96 KB, inside erase sector 0xE00000. Unused by built-in content: NOR Patch slot."),
+
+ # --- RAM / address windows (not in the image) ---
+ (0x8c003000,"label","ram_flash_driver","R","RAM copy of the NOR driver."),
+ (0x8c008824,"label","ram_flash_base_var","R","Flash base variable, set to 0xA0000000."),
+ (0x8c106076,"label","ram_addin_id","R","Parsed add-in 'id' (13 xrefs). Device test: official IDs TS008/CF002/SG005 still bounce."),
+ (0x8c1060f8,"label","ram_item_content_code","R","Item content code (from dicapl= or addin=ON), used to pick the plugin (5 xrefs)."),
+ (0x8c18ff80,"label","ram_updadn_load","R","UPDADN load address (Test-Menu OS UPDATE)."),
+ (0x8c190000,"label","ram_updadn_entry","R","UPDADN entry point."),
+ (0x70000000,"label","plugin_code_window","R","Plugin code window: the OS maps the plugin's NOR pages here."),
+ (0x74000000,"label","plugin_ram_window","R","Plugin RAM window (header load address). Reading it with nothing mapped faults -> reset."),
+ (0xfd800420,"label","retained_update_flag","R","Retained flag; 0xCA04 makes the BIOS boot into OS-update mode."),
 ]
 
-# Official-product-code whitelist (from htm_attr_dispatch2 case 8, per addin_loader_RE.md).
+# Official IDs for which addin=ON sets a content code (htm_attr_dispatch2 case 8). NOT the launch gate:
+# device test with TS008/CF002/SG005 still bounced.
 WHITELIST = ["TS006","TS007","TS008","TS009","TS010","TS011","TS012","TS013","TS015",
              "CF002","CF003","CF004","CF005","CF006","CF007","CF008","CF009","CF010",
              "SG005","SG013","SG019","IW001","IW002","JT015","CI001","CI002","CI003","OB020"]
@@ -92,10 +125,11 @@ def write_json():
         "generated": datetime.date.today().isoformat(),
         "image": {"model":"XD-A4800","code":"C104","size":0x2000000,
                   "sha256":SHA256,"arch":"SuperH SH-4","endian":"big","base_vaddr":BASE,
-                  "mapping":"NOR offset = vaddr - 0x80000000"},
+                  "mapping":"NOR offset = vaddr - 0x80000000",
+                  "os":"PVOS 600","flash":"Spansion S29GL256P, 256 x 128 KB uniform sectors, 32-byte write buffer"},
         "regions":[{"nor_start":s,"nor_end":e,"vaddr":BASE+s,"name":n,"desc":d,"src":src}
                    for (s,e,n,d,src) in REGIONS],
-        "symbols":[{"vaddr":v,"nor_off":v-BASE if v<0x82000000 else None,
+        "symbols":[{"vaddr":v,"nor_off":(v-BASE) if BASE<=v<BASE+0x2000000 else None,
                     "kind":k,"name":n,"src":src,"comment":c} for (v,k,n,src,c) in SYM],
         "addin_id_whitelist": WHITELIST,
         "src_legend":{"B":"SH-4 prologue disassembled at address",
@@ -202,12 +236,13 @@ def main():
         except Exception as e:
             print("sym %s @ %08x: %s" % (nm, s["vaddr"], e))
 
-    # --- add-in id whitelist as one comment at the dispatcher ---
+    # --- add-in summary on the dispatcher ---
     try:
         setPlateComment(addr(0x80271fc4),
-            "htm_attr_dispatch2 -- 'addin' case 8 whitelists official ids:\n  " +
+            "htm_attr_dispatch2 -- case 8 'addin=ON' sets content codes 0x401... only for:\n  " +
             ", ".join(d["addin_id_whitelist"]) +
-            "\nHomebrew ids match none -> addin_default_handler(0x194) -> item listed but no app loaded.")
+            "\nNot the launch gate (official IDs also bounced on device). Launch picks a plugin in "
+            "launch_select_plugin (0x8026e3ec) via content_code_plugin_table, which has no 0x700.")
     except Exception as e:
         print(e)
 

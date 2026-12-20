@@ -87,12 +87,13 @@ def main():
         except Exception as e:
             print("sym %s @ %08x: %s" % (nm, s["vaddr"], e))
 
-    # --- add-in id whitelist as one comment at the dispatcher ---
+    # --- add-in summary on the dispatcher ---
     try:
         setPlateComment(addr(0x80271fc4),
-            "htm_attr_dispatch2 -- 'addin' case 8 whitelists official ids:\n  " +
+            "htm_attr_dispatch2 -- case 8 'addin=ON' sets content codes 0x401... only for:\n  " +
             ", ".join(d["addin_id_whitelist"]) +
-            "\nHomebrew ids match none -> addin_default_handler(0x194) -> item listed but no app loaded.")
+            "\nNot the launch gate (official IDs also bounced on device). Launch picks a plugin in "
+            "launch_select_plugin (0x8026e3ec) via content_code_plugin_table, which has no 0x700.")
     except Exception as e:
         print(e)
 

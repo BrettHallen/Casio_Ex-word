@@ -1,0 +1,2983 @@
+EXWORD MAPPER v3 (XD-A4800)
+
+[\\data0\menu_jp]
+  illust06.bin  attr 00000001
+  illust07.bin  attr 00000001
+  illust04.bin  attr 00000001
+  illust05.bin  attr 00000001
+  illust10.bin  attr 00000001
+  illust11.bin  attr 00000001
+  illust08.bin  attr 00000001
+  illust09.bin  attr 00000001
+  illust03.bin  attr 00000001
+  diclb11.bin  attr 00000001
+  diclb12.bin  attr 00000001
+  diclb08.bin  attr 00000001
+  diclb09.bin  attr 00000001
+  illust01.bin  attr 00000001
+  illust02.bin  attr 00000001
+  guide.bin  attr 00000001
+  guidel.bin  attr 00000001
+  illust12.bin  attr 00000001
+  tab10.bin  attr 00000001
+  tab11.bin  attr 00000001
+  tab08.bin  attr 00000001
+  tab09.bin  attr 00000001
+  tab14.bin  attr 00000001
+  title.bin  attr 00000001
+  tab12.bin  attr 00000001
+  tab13.bin  attr 00000001
+  tab07.bin  attr 00000001
+  tab01.bin  attr 00000001
+  tab02.bin  attr 00000001
+  illust13.bin  attr 00000001
+  illust14.bin  attr 00000001
+  tab05.bin  attr 00000001
+  tab06.bin  attr 00000001
+  tab03.bin  attr 00000001
+  tab04.bin  attr 00000001
+  diclb06.bin  attr 00000001
+  dic10.bin  attr 00000001
+  dic11.bin  attr 00000001
+  dic08.bin  attr 00000001
+  dic09.bin  attr 00000001
+  dic14.bin  attr 00000001
+  dicla01.bin  attr 00000001
+  dic12.bin  attr 00000001
+  dic13.bin  attr 00000001
+  dic07.bin  attr 00000001
+  dic01.bin  attr 00000001
+  dic02.bin  attr 00000001
+  cursor.bin  attr 00000001
+  cursorl.bin  attr 00000001
+  dic05.bin  attr 00000001
+  dic06.bin  attr 00000001
+  dic03.bin  attr 00000001
+  dic04.bin  attr 00000001
+  dicla02.bin  attr 00000001
+  dicla14.bin  attr 00000001
+  diclb01.bin  attr 00000001
+  dicla12.bin  attr 00000001
+  dicla13.bin  attr 00000001
+  diclb04.bin  attr 00000001
+  diclb05.bin  attr 00000001
+  diclb02.bin  attr 00000001
+  diclb03.bin  attr 00000001
+  dicla11.bin  attr 00000001
+  dicla05.bin  attr 00000001
+  dicla06.bin  attr 00000001
+  dicla03.bin  attr 00000001
+  dicla04.bin  attr 00000001
+  dicla09.bin  attr 00000001
+  dicla10.bin  attr 00000001
+  dicla07.bin  attr 00000001
+  dicla08.bin  attr 00000001
+
+[\\data0\sys]
+  sjis2uni.bin  attr 00000001
+  uni2gb.bin  attr 00000001
+  uni2ksc.bin  attr 00000001
+  ksc2uni.bin  attr 00000001
+  ks_rtab.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÏÏÏÍò¡@¡F¡@½§¡AêÚ¡BÊÀ¡CÉõ¡DÊÀ¡EËù¡F²¢¡K¡K¡KÖØ¡N¡Q¡NÂÒ¡OÑ¾¡PÁÁ¡Q¡S¡j¡SÈå¡TÎ°¡UÃü¡V¸ö¡W²Ç¡XÉ¶¡YÙ¿¡ZÆõ¡[É¡¡\ÙÌ¡]Éµ¡^“é¡_ÙÇ¡`ƒ¥¡aÃâ¡bĞ¦¡cÔÙ¡dÔÙ¡eØè¡f¿Ü¡gÁD¡hÚ¤¡iÕÖ¡jäÂ¡l¡q¡l¶µ¡m½Ù¡n²ù¡o¾¢¡pëö¡q…c¡s¡~¡sÈ´¡t¼´¡uâİ¡v²Î¡wÊ·¡xŞê¡yÒÔ¡z×ã¡{³Ê¡|Å»¡}Ğ¦¡~´ğ¡€¡’¡€ÔÛ¡ëñ¡‚³Ô¡ƒ¿®¡„à»¡…ËÔ¡†ßĞ¡‡†Ş¡ˆÅç¡‰Æ÷¡Šº¿¡‹Áü
+  gb2uni.bin  attr 00000001
+  rj_head.cjd  attr 00000001
+  rj_tree.cjd  attr 00000001
+  rj_wct.cjd  attr 00000001
+  rj_dbadd.cjt  attr 00000001
+  uni2sjis.bin  attr 00000001
+  rj_btab.cjt  attr 00000001
+  rj_comp.cjd  attr 00000001
+  ks_btab.cjt  attr 00000001
+  en_dbadd.cjt  attr 00000001
+  en_head.cjd  attr 00000001
+  en_tree.cjd  attr 00000001
+  en_comp.cjd  attr 00000001
+  casiot.dic  attr 00000001
+  casio.dic  attr 00000001
+  en_btab.cjt  attr 00000001
+  jp_head.cjd  attr 00000001
+  jp_tree.cjd  attr 00000001
+  jp_wct.cjd  attr 00000001
+  jp_dbadd.cjt  attr 00000001
+  en_wct.cjd  attr 00000001
+  jp_btab.cjt  attr 00000001
+  jp_comp.cjd  attr 00000001
+
+[\\data0\jmpcd]
+  nk002off.cjt  attr 00000001
+  nk002str.cjt  attr 00000001
+  nk002inf.cji  attr 00000001
+    | comp.cjd,692319,65536  adbadd.cjt,0,3,3716  abtab.cjt,0,2,3716  a2dba.cjt,0,2,3716  kdbadd.cjt,0,3,3245  kbtab.cjt,0,2,3245  kstab.cjt,0,2,3245  k2dba.cjt,0,2,3245  dbadd.cjt,0,3,3751  figdat.cjt,0,-1
+  nk002idx.cjt  attr 00000001
+  bt001idx.cjt  attr 00000001
+
+[\\data0\cj010]
+  kiidx3s.cjt  attr 00000001
+  kioff1.cjt  attr 00000001
+  kioff2.cjt  attr 00000001
+  kiidx1.cjt  attr 00000001
+  kiidx2.cjt  attr 00000001
+  kiidx3b.cjt  attr 00000001
+  kistr1.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D.............0.Œ.0....0..?ÿ....ÿ†.ƒ0......3.0....0.3......0?.¾....0..¶....0...¶....`.Œ.¶....f.¿·6....f.Œ.>....Ã.Œ.0....ß™Œ.3....ñŸŒ8............... 
+  main.gra  attr 00000001
+  rtab.cjt  attr 00000001
+  kistr2.cjt  attr 00000001
+  kkidx.cjt  attr 00000001
+  label.gra  attr 00000001
+  jiidx1.cjt  attr 00000001
+  jiidx3b.cjt  attr 00000001
+  jiidx3s.cjt  attr 00000001
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  jioff1.cjt  attr 00000001
+  kfkoff.cjt  attr 00000001
+  kfkstr.cjt  attr 00000001
+  kidx.cjt  attr 00000001
+  jistr1.cjt  attr 00000001
+  key.cjt  attr 00000001
+  ...
+
+[\\data0\cj323]
+  rhead.cjd  attr 00000001
+  rtab.cjt  attr 00000001
+  rdbadd.cjt  attr 00000001
+  mwct.cjd  attr 00000001
+  rcomp.cjd  attr 00000001
+  scomp.cjd  attr 00000001
+  sdbadd.cjt  attr 00000001
+  sbtab.cjt  attr 00000001
+  rtree.cjd  attr 00000001
+  rwct.cjd  attr 00000001
+  mtree.cjd  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D...........?....ÿŸ.3c.ÿ..€..3c3f..¿¿.3c`ÿ.ÿ€..?.?..aŸ..3c.ÿ.a€..3c.Ã.ıŸ.3c?ÿ.a€..?..Ã.mŸ?..c-ÿ.a›3..Ã?l.ÿ›3..Ã.m˜.›3..ƒ.Í˜.›3...=ŸÿŸ?............. 
+  main.gra  attr 00000001
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  key.cjt  attr 00000001
+  mhead.cjd  attr 00000001
+  mstab.cjt  attr 00000001
+  mdbadd.cjt  attr 00000001
+  mbtab.cjt  attr 00000001
+  mcomp.cjd  attr 00000001
+  sdcomp.cjd  attr 00000001
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  tidx.cjt  attr 00000001
+  ...
+
+[\\data0\cj131]
+  kjisidx3.cjt  attr 00000001
+  label.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............0Ì..†.....ÿ........Ì?¿.........?ÿ€..3ÿ........3........ÿ.......0...¿....ÿ.?.ÿ....0.36m€...ÿ›3&ÌÀ...x.3.Œ...0Ì.3.....3‡.?................ 
+  k_y_str.cjt  attr 00000001
+  kjisidx1.cjt  attr 00000001
+  kjisidx2.cjt  attr 00000001
+  mplgdlst.gra  attr 00000001
+  mplgdrcg.gra  attr 00000001
+  mplkfrm.gra  attr 00000001
+  main.gra  attr 00000001
+  main1.gra  attr 00000001
+  mplerssw.gra  attr 00000001
+  j_tree.cjd  attr 00000001
+  j_wct.cjd  attr 00000001
+  k_k_ktb.cjt  attr 00000001
+  j_dtab.cjt  attr 00000001
+  j_head.cjd  attr 00000001
+  j_stab.cjt  attr 00000001
+  k_y_ktb.cjt  attr 00000001
+  k_y_num.cjt  attr 00000001
+  k_y_off.cjt  attr 00000001
+  k_k_num.cjt  attr 00000001
+  k_n_ktb.cjt  attr 00000001
+  k_n_num.cjt  attr 00000001
+  title.gra  attr 00000001
+  ...
+
+[\\data0\cj109]
+  j_btab.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  j_comp.cjd  attr 00000001
+  j_head.cjd  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  guide06.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">‘Ğ”Å‚Æ“dq”Å‚Ìˆá‚¢</p>  <p class="head(3,5)">(1)¢¥¥¥‚à£€–Ú‚Ìˆµ‚¢</p>  <p class="head(3,5)">@‘Ğ”Å‚Å‚Í¢¥¥¥‚à£‚Æ‚µ‚Ä¤‚·‚×‚Ä‚Ì—á‚ğŒf¦‚µ‚Ä‚¢‚È‚¢‚à‚Ì‚ª‚ ‚é‚ª¤“dq”Å‚Å‚Í‚±‚ê‚ç‚ğ“WŠJ‚µ¤Œ©o‚µ€–Ú‚Æ‚µ‚Ä‚¢‚
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">ŠO—ˆŒê‚ÌƒJƒi•\‹LŒ´‘¥</p>  <p class="head(3,3)">ˆÈ‰º&F977;NHK‚±‚Æ‚Î‚Ìƒnƒ“ƒhƒuƒbƒN‘æ2”Å&F978;(2005”N11Œ30“ú)‚æ‚èŠY“–•”•ª”²ˆ</p>  <p class="head(3,3)">(1)Šî–{•ûj</p>  <p class="head(3,3)">ŠO‘Œê¥ŠO—ˆŒê‚â
+  guide07.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,3)">—ªŒê•\</p>  <p class="list(3,17)">•iŒ</p>  <p class="list(5,19)">&F96B;–¼&F96C;@@@@@–¼Œ</p>  <p class="list(5,19)">&F96B;‘ã&F96C;@@@@@‘ã–¼Œ</p>  <p class="list(5,19)">&F96B;Œ`&F96C;@@@@
+  head.cjd  attr 00000001
+  guide08.htm  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjidx.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  j_tree.cjd  attr 00000001
+  label.gra  attr 00000001
+  main.gra  attr 00000001
+  labeldic.cji  attr 00000001
+  guide04.htm  attr 00000001
+  gjb16.cjf  attr 00000001
+  gaihenz.cji  attr 00000001
+  ...
+
+[\\data0\cj179]
+  list.cjt  attr 00000001
+  lidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  r_dbadd.cjt  attr 00000001
+  r_comp.cjd  attr 00000001
+  ka_off1.cjt  attr 00000001
+  ka_idx2.cjt  attr 00000001
+  ka_str1.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............ş.`........`...ü...?ÿÇÿ......`........ğ........ø......ş.ø........l........f........c.......;ıÀ.......`........`.ÿ.ü..ş.`................. 
+  label.gra  attr 00000001
+  r_head.cjd  attr 00000001
+  stab.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  r_wct.cjd  attr 00000001
+  r_tree.cjd  attr 00000001
+  search.gra  attr 00000001
+  sjoff.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,163529,32768  r_comp.cjd,35570,4096  btab.cjt,0,2,3268  dbadd.cjt,0,3,4093  lidx.cjt,0,2,3269  list.cjt,0,2,8186  stab.cjt,0,2,3268  ka_idx1.cjt,0,2,4  ka_idx2.cjt,0,2,55  ka_off1.cjt,0,2,3  ka_str1.cjt,0,-1,28  r_dbadd.cjt,0,3,326
+  gaihenz.cji  attr 00000001
+  gjz24.cjf  attr 00000001
+  ...
+
+[\\data0\cj136]
+  main.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D...........-.>ÿ..†..-....á‡ß.0.~.?..6.™™.c>6.í¿÷....6;mšÀ.?c>ÿ;mšÖ.-....mŸÿ.c>~.íšö...6f.ÍšÆ.?.6f.ÍŸÿ.66f.˜Æ..66f..˜Æ.3c>~..³Æ............. 
+  label.gra  attr 00000001
+  search.gra  attr 00000001
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  l_comp.cjd  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  j_btab.cjt  attr 00000001
+  l_wct.cjd  attr 00000001
+  l_tree.cjd  attr 00000001
+  l_head.cjd  attr 00000001
+  sjidx.cjt  attr 00000001
+  t_wct.cjd  attr 00000001
+  t_tree.cjd  attr 00000001
+  t_head.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  str1.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  t_dbadd.cjt  attr 00000001
+  t_comp.cjd  attr 00000001
+  str2.cjt  attr 00000001
+  ...
+
+[\\data0\cj013]
+  hondbadd.cjt  attr 00000001
+  hon_wct.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  hon_tree.cjd  attr 00000001
+  guide09.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œNEW Œ»‘ãƒJƒ^ƒJƒiŒê«“Tƒ‰ •¶Ğ„û˜^”:–ñ13,700Œê/—ªŒê–ñ1,700Œê</p>  <p class="head(3,3)">(C)Obunsha Co.,Ltd 2006</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radi
+  guide08.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">&F15B;‹L†ˆê——</p>  <p class="head(3,7)">=@ “¯‹`Œê</p>  <p class="head(3,7)">&F144;@”½ˆÓŒê¥‘ÎŒê</p>  <p class="head(3,7)">&F146;@QÆ‚¹‚æ</p>  <p class="head(3,7)">&F147;@åŒ©o‚µŒê‚Ö‚Ì‘—‚è</p>  <p c
+  hon_btab.cjt  attr 00000001
+  hon_head.cjd  attr 00000001
+  hon_comp.cjd  attr 00000001
+  sjidx.cjt  attr 00000001
+  ryadbadd.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  rya_wct.cjd  attr 00000001
+  main.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D..................¿Ï..0........0....ß?ø?¿ø.. ..qƒ.ÿï..aƒ... ..ñƒ...¿Ï..›.............Ÿ...... ™...... ™...... ™..p..p ™8qÀ8qÀ.Ÿ............ 
+  rya_comp.cjd  attr 00000001
+  rya_tree.cjd  attr 00000001
+  rya_head.cjd  attr 00000001
+  gjb48.cjf  attr 00000001
+  gjb24.cjf  attr 00000001
+  gjh16.cjf  attr 00000001
+  ...
+
+[\\data0\cj019]
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  guide099.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‘S–óŒÃŒê«“T (‘æO”Å)ƒ‰ •¶Ğ„û˜^”:–ñ22,500Œê/–ñ360}</p>  <p class="head(3,3)">(C)Miyakoshi¥Sakurai¥Ishii¥Oda 2003</p>  <p class="head(1,3)">¦û˜^‚Ì˜a‰Ì235ñ‚ğ”­‰¹‚µ‚Ü‚·¡</p>  <Form Method="post" 
+  labeldic.cji  attr 00000001
+    | .D............À>..À...à.c.À....0.c?ÿ?¿....c.À.....>c.À...?ÿ.c.À....À>..À...À.l.ş....À>l...?..ü6l...3..À6f...3..À6f...3..À6c...3.?ÿ>ÁŸş.?............. 
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  guide092.htm  attr 00000001
+    | <html>  <body>  <p class="list(3,5)">&F96B;‚»‚Ì‘¼&F96C;</p>  <p class="list(3,7)">&F051;   Åd—vŒê</p>  <p class="list(3,7)">&F050;   d—vŒê</p>  <p class="list(3,7)">&F04C; &F04D; Œ»‘ã‰¼–¼Œ­‚¢‚É‚æ‚éŒ©o‚µŒê</p>  <p class="list(3,7)">&F1E5
+  guide071.htm  attr 00000001
+  guide061.htm  attr 00000001
+  guide053.htm  attr 00000001
+  guide091.htm  attr 00000001
+  guide082.htm  attr 00000001
+  guide081.htm  attr 00000001
+  main.gra  attr 00000001
+  stab.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  sjoff.cjt  attr 00000001
+  ...
+
+[\\data0\cj167]
+  idx2.cjt  attr 00000001
+  idx1.cjt  attr 00000001
+  idx3.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  main.gra  attr 00000001
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ–¾‹¾ ‚±‚Æ‚í‚´¬‹åg‚¢•û«“Tƒ‘åCŠÙ‘“X„û˜^”F4055Œê(QÆŒ©o‚µ‚ğŠÜ‚Ş)</p>  <p class="head(3,3)">(C)KITAHARA Yasuo & Taishukan, 2007-2009</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">õˆø</p>  <br>  <p class="head(1,1)">ˆê Œë—põˆø</p>  <p class="head(3,3)">¥–{«“T‚Å¢Œë‚è‚Å‚ ‚é£¢“KØ‚Å‚È‚¢£¢”ğ‚¯‚½‚¢£‚È‚Ç‚Æ‚µ‚½Œ¾‚¢‰ñ‚µ‚â•\‹L‚Ìå‚È‚à‚Ì‚ğ¤‚»‚Ìæ“ª‚É&F97E;‚ğ•t‚µ‚ÄŒÜ\‰¹‡‚Å¦‚·¡</p>  <p 
+  head.cjd  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  str2.cjt  attr 00000001
+  str1.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  search.gra  attr 00000001
+  off2.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ğ@ğC.a.á.a.à.e.é.e.èÿÿ..... 
+  fileinfo.cji  attr 00000001
+  gaihenz.cji  attr 00000001
+  gjb24.cjf  attr 00000001
+  gjb16.cjf  attr 00000001
+  ...
+
+[\\data0\cj166]
+  main.gra  attr 00000001
+  idx3.cjt  attr 00000001
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  idx2.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  title.gra  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  search.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,452257,65536  btab.cjt,0,2,3065  dbadd.cjt,0,3,3065  idx1.cjt,0,2,23  idx2.cjt,0,2,298  idx3.cjt,0,2,3060  off1.cjt,0,2,22  off2.cjt,0,2,297  str1.cjt,0,-1,50  str2.cjt,0,-1,887  sjidx.cjt,0,3,3065  sjoff.cjt,0,3,3065  sjstr.cjt,0,
+  gjb16.cjf  attr 00000001
+  gaihenz.cji  attr 00000001
+    | ... ñ@õÂñA‹ ñCğlñDøDñEŠšñFñ]ñG”XñHõ¯ñIò³ñJóõñKÆñLô˜ñMñ„ñNñŸñOñsñPñkñQ‘~ñRóVñSğKñTõâñUø±ñVø¡ñWò«ñXøtñYòñZ”¬ñ[ñˆñ^‰‹ñaôñbøõñcòÚñd“˜ñeğôñfñMñgJñi÷£ñjôËñkğ›ñl˜Xñnö ñp‹ëñrô]ñsğ”ñtğ„ñuô¯ñvğäñw–jñx“^ñyğXñ{‰¨ñ}ñ†ñ~Œqñ‚øLñƒò…ñ„óŞñ†ô¸ñ‡óLñ‰õ‘ñŠö®
+  dicname.cji  attr 00000001
+  btab.cjt  attr 00000001
+  brwstbl.cjt  attr 00000001
+  ...
+
+[\\data0\cj081]
+  hon_wct.cjd  attr 00000001
+  hon_widx.cjt  attr 00000001
+  hon_sidx.cjt  attr 00000001
+  hon_tree.cjd  attr 00000001
+  hon_wtab.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  label.gra  attr 00000001
+  hondbadd.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  hon_rtab.cjt  attr 00000001
+  guide08.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">\¬‚ÆŠe€–Ú‚Ì—˜—p–@(5)</p>  <p class="head(1,3)"> </p>  <p class="head(1,3)">¡ƒXƒ^ƒCƒ‹ƒ‰ƒxƒ‹</p>  <p class="head(3,3)">@OALD ‚Å‚Í“Á’è‚Ìó‹µ‚È‚Ç‚Åg—p‚³‚ê‚é’PŒê‚Éƒ‰ƒxƒ‹‚ª‚Â‚¢‚Ä‚¢‚Ü‚·¡ ˆÈ‰º‚É‚»‚ê‚¼‚ê‚Ìƒ
+  guide09.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">\¬‚ÆŠe€–Ú‚Ì—˜—p–@(6)</p>  <p class="head(1,3)"> </p>  <p class="head(1,3)">¡ƒRƒ‰ƒ€‚ÌŠˆ—p•û–@</p>  <p class="head(3,3)">@Še€–Ú‚É‚Â‚¢‚ÄŠÔ‚ğ‚©‚¯‚Ä‰ğà‚ğ‚æ‚­“Ç‚Ş‚Æ¤ ‰pŒê‚ÌŠwKŒø—¦‚ªã‚ª‚è‚Ü‚·¡ ‚º‚ĞŠˆ
+  guide06.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">\¬‚ÆŠe€–Ú‚Ì—˜—p–@(3)</p>  <p class="head(1,3)"> </p>  <p class="head(1,3)">¡’PŒê‚ğ—‰ğ‚µ¤ g‚Á‚Ä‚İ‚é</p>  <p class="head(1,1)">&F16D;<b>The Oxford 3000&F070;&F06F;</b></p>  <p class="head(3,3)">@&F1
+  guide07.htm  attr 00000001
+  guide10.htm  attr 00000001
+  hon_comp.cjd  attr 00000001
+  hon_head.cjd  attr 00000001
+  guide11.htm  attr 00000001
+  guide12.htm  attr 00000001
+  labeldic.cji  attr 00000001
+  tabdbadd.cjt  attr 00000001
+  title.gra  attr 00000001
+  phrfkoff.cjt  attr 00000001
+  phrfkstr.cjt  attr 00000001
+  you_comp.cjd  attr 00000001
+  ...
+
+[\\data0\cj353]
+  hon_head.cjd  attr 00000001
+  hon_rtab.cjt  attr 00000001
+  guide14.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œƒƒ“ƒOƒ}ƒ“Œ»‘ã‰p‰p«“T [4’ù‘•â”Å]ƒƒsƒAƒ\ƒ“¥ƒGƒfƒ…ƒP[ƒVƒ‡ƒ“„û˜^”:207,000€–Ú/•S‰È€–Ú–ñ7,000€–Ú</p>  <p class="head(3,3)">Longman Dictionary of Contemporary English(C)Pearson Education Limited 20
+  hon_comp.cjd  attr 00000001
+  hon_widx.cjt  attr 00000001
+  hon_wtab.cjt  attr 00000001
+  hon_tree.cjd  attr 00000001
+  hon_wct.cjd  attr 00000001
+  guide13.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)"><b>Consonants</b></p>  <p class="head(3,3)"><b>Symbol</b>@@@@<b>keyword</b></p>  <p class="head(3,3)">p@@@@@@ <b>p</b>en</p>  <p class="head(3,3)">b@@@@@@ <b>b</b>ack</p>  <p class="head(
+  guide07.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">WORD FOCUS(ƒ[ƒh¥ƒtƒH[ƒJƒX)</p>  <p class="head(3,3)">@Å‹ß‚Ì‰p‰p«“T‚Í,ŒêœbŠwK‚ğƒTƒ|[ƒg‚·‚éî•ñ‚ğ”‘½‚­“ü‚ê‚é‚æ‚¤‚É‚È‚Á‚Ä‚«‚½¡‘æ4”Å‚Å‚à‚±‚Ì•”•ª‚ğ‘æ3”Å‚É”ä‚×‚Ä‹­‰»‚µ‚Ä‚¢‚é¡‚»‚Ì1‚Â‚ª<b>WORD</b> <b>FO
+  guide08.htm  attr 00000001
+  guide05.htm  attr 00000001
+  guide06.htm  attr 00000001
+  guide11.htm  attr 00000001
+  guide12.htm  attr 00000001
+  guide09.htm  attr 00000001
+  guide10.htm  attr 00000001
+  phr_wct.cjd  attr 00000001
+  phrdbadd.cjt  attr 00000001
+  phr_kidx.cjt  attr 00000001
+  phr_tree.cjd  attr 00000001
+  phrfkstr.cjt  attr 00000001
+  title.gra  attr 00000001
+  phrfkidx.cjt  attr 00000001
+  phrfkoff.cjt  attr 00000001
+  ...
+
+[\\data0\cj478]
+  rcomp.cjd  attr 00000001
+  rdbadd.cjt  attr 00000001
+  rfkidx.cjt  attr 00000001
+  offlst.cjt  attr 00000001
+  label.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D...............0......ğ.ş........0|.......€.c.....?ü.c.....1Œ.c.....1Œ.c....ü1Œ.c.....1Œ.c.....ÿÿ.c......À=c......`<c......8l.....ğp................. 
+  main.gra  attr 00000001
+  rjcomp.cjd  attr 00000001
+  rjdbadd.cjt  attr 00000001
+  rjfkidx.cjt  attr 00000001
+  rjbtab.cjt  attr 00000001
+  rfkoff.cjt  attr 00000001
+  rfkstr.cjt  attr 00000001
+  rhead.cjd  attr 00000001
+  icon24.gra  attr 00000001
+  guide092.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,3)">&F979;q‰¹&F97A;</p>  <p class="list(3,5)">/p/@@@ pen, cup</p>  <p class="list(3,5)">/b/@@@ boy, job</p>  <p class="list(3,5)">/t/@@@ team, sit</p>  <p class="list(3,5)">/d/@@@ date, pad</p> 
+  guide093.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,3)">&F979;”­‰¹‹L†•\‚Ö‚Ì’&F97A;</p>  <p class="list(1,3)">1.•Ä‰¹‚Æ‰p‰¹</p>  <p class="list(3,3)">&F0C1;ˆó‚Ì‰¹‚É‚Â‚¢‚Ä‚Í•Ä‰¹‚Æ‰p‰¹‚ªˆÙ‚È‚Á‚Ä‚¢‚Ä,Ÿ‚Ì‚æ‚¤‚É‘Î‰‚µ‚Ä‚¢‚é¡</p>  <p class="list(3,3)">/&F092;(&F08
+  guide094.htm  attr 00000001
+  guide091.htm  attr 00000001
+  guide081.htm  attr 00000001
+  guide082.htm  attr 00000001
+  guide083.htm  attr 00000001
+  guide111.htm  attr 00000001
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  ...
+
+[\\data0\cj350]
+  icon24.gra  attr 00000001
+  label.gra  attr 00000001
+  icon16.gra  attr 00000001
+  hon_wtab.cjt  attr 00000001
+  hondbadd.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D...............0À....ü.Áÿøp.....`0Áñü...00..1Œ...00ÿğ1Œ...0.Æ1ıŒ...0.Æ01Œ..ü3ğÆ0yŒ...00Æ0yŒ...03ÿü}Œ...00..õŒ...00.€ñŒ....`pá±ü..ü.ÁÀ80.............. 
+  phr_head.cjd  attr 00000001
+  phr_kidx.cjt  attr 00000001
+  phr_comp.cjd  attr 00000001
+  main.gra  attr 00000001
+  offlst.cjt  attr 00000001
+  hon_comp.cjd  attr 00000001
+  hon_fidx.cjt  attr 00000001
+  guide14.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œƒx[ƒVƒbƒNƒW[ƒjƒAƒX‰p˜a«“Tƒ‘åCŠÙ‘“X„û˜^”:–ñ40,000Œê/–ñ350}</p>  <p class="head(3,3)">(C)KONISHI Tomoshichi, HARAKAWA Hiroyoshi and Taishukan 2002-2009</p>  <Form Method="post" Action="casio.cg
+  guide12.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">[”­‰¹‹L†•\‚Ö‚Ì’]</p>  <p class="head(1,3)">&F973;1.•Ä‰¹‚Æ‰p‰¹&F974;</p>  <p class="head(3,3)">/l&F05A;f/|/l&F08A;&F09C;f/ ‚Ì‚æ‚¤‚Èê‡, |‚Ì¶‘¤‚ª•Ä‘®, ‰E‘¤‚ª‰p‘®‚Ì”­‰¹‚Å‚ ‚é¡</p>  <p class="head(3,
+  guide13.htm  attr 00000001
+  hon_head.cjd  attr 00000001
+  hon_wct.cjd  attr 00000001
+  hon_widx.cjt  attr 00000001
+  hon_tree.cjd  attr 00000001
+  hon_rtab.cjt  attr 00000001
+  hon_sidx.cjt  attr 00000001
+  rjkdbadd.cjt  attr 00000001
+  rjkfkidx.cjt  attr 00000001
+  rjk_wct.cjd  attr 00000001
+  ...
+
+[\\data0\cj448]
+  labeldic.cji  attr 00000001
+    | .D................a€..?àp.ÿğ..0Ì1ñøa‡ÿï0l.1˜...o0l.1˜ÿÆ.o0l.ı˜ÌÆ.o0Ì01˜ÌÆ.o?ày˜ÌÆ.o0.`y˜ÌÇÿï0.0}›ÿğ..0..õ˜....0..ñ˜3...0..±øáÀ..0..0.€p.............. 
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  main.gra  attr 00000001
+  rf_fkidx.cjt  attr 00000001
+  rf_dbadd.cjt  attr 00000001
+  rf_comp.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  guide80.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">”­‰¹</p>  <p class="head(1,3)">1.”­‰¹‚ª“ï‚µ‚¢‚à‚Ì‚É‚Í•K—v‚É‰‚¶‚Ä¤”­‰¹‹L†‚ğ‚Â‚¯‚½¡</p>  <p class="head(1,3)">2.”­‰¹•\‹L‚Í•Ä‰¹‚ğ—Dæ‚µ¤‰p‰¹‚Æ‚Ì‘Î‰‚ª‚ ‚éê‡‚É‚Í | ‚Å‹æØ‚Á‚Ä¤‘O‚ğ•Ä‰¹¤Œã‚ğ‰p‰¹‚Æ‚µ‚½¡</p>
+  guide70.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">—p–@’‹L</p>  <p class="head(1,3)">1.–óŒê‚Ìg‚¢•ª‚¯‚É‚Â‚¢‚Ä‚Í¤Œê‹`‚Ì•ª—Ş‚Æ‚»‚Ì’è‹`‚É‚æ‚Á‚Ä¦‚·‚±‚Æ‚ğŒ´‘¥‚Æ‚µ‚Ä‚¢‚é‚ª¤‚³‚ç‚É•â‘«‚·‚×‚«‚±‚Æ‚Í¤&F16E;‚ğ‚Â‚¯‚Ä’‹L‚µ‚½¡</p>  <p class="head(1,3)">2.i&F16E;...
+  guide60.htm  attr 00000001
+  guide90.htm  attr 00000001
+  head.cjd  attr 00000001
+  guide99.htm  attr 00000001
+  guide95.htm  attr 00000001
+  rf_fkoff.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  rj_kidx.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  rj_fkidx.cjt  attr 00000001
+  rf_kidx.cjt  attr 00000001
+  ...
+
+[\\data0\cj115]
+  label.gra  attr 00000001
+  kidx.cjt  attr 00000001
+  k_dbadd.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............†.Ã..Çÿ.ÿÇÿã>.1.†.Ã.†.1.0.....1.ÿƒÿÌ.çÿ.1ƒ.Æ..1.1ƒ.Ã..1.1ƒ.À?Æ1.1ƒ.À0Çÿ.ÿïÿñ0Æ1.x.<.0Æ1.Ì.f.0Ì1.‡.Ã†0Ì1..Ç.ì?Ø7............ 
+  r_comp.cjd  attr 00000001
+  offlst.cjt  attr 00000001
+  main.gra  attr 00000001
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,1)"><b>Geographical names</b></p>  <p class="list(3,3)">This list shows the English spelling of geographical names. If a country has a different word for the adjective and the person from the country, both a
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,1)"><b>Irregular verbs</b></p>  <p class="list(1,5)">&F973; &F044; <b>Infinitive</b></p>  <p class="list(4,6)">&F047; Past tense @@@&F045; Past participle</b> &F974;</p>  <p class="list(3,5)">&F044; <b>ar
+  guide03.htm  attr 00000001
+  guide06.htm  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  t_dbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  r_wct.cjd  attr 00000001
+  t_idx1.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  r_fkoff.cjt  attr 00000001
+  r_fkidx.cjt  attr 00000001
+  r_dbadd.cjt  attr 00000001
+  r_fkstr.cjt  attr 00000001
+  ...
+
+[\\data0\cj321]
+  m_wct.cjd  attr 00000001
+  m_tree.cjd  attr 00000001
+  m_list.cjt  attr 00000001
+  r_comp.cjd  attr 00000001
+  offlst.cjt  attr 00000001
+  main.gra  attr 00000001
+  m_lidx.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D.....................ş`....À...`....À..f~..e.ü..ff..ğ.Ì..lfÿ˜˜.Ì..hÆ.1˜ùÌ..`Æ.qŒ.ì..a†.ó..<..`. ³.....`..2.....À..0..0..Àp00.€à..À`0.ƒ€............. 
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  m_head.cjd  attr 00000001
+  m_dbadd.cjt  attr 00000001
+  m_comp.cjd  attr 00000001
+  r_dbadd.cjt  attr 00000001
+  y_dbadd.cjt  attr 00000001
+  y_comp.cjd  attr 00000001
+  title.gra  attr 00000001
+  y_wct.cjd  attr 00000001
+  y_tree.cjd  attr 00000001
+  y_head.cjd  attr 00000001
+  r_wct.cjd  attr 00000001
+  r_fkstr.cjt  attr 00000001
+  r_fkoff.cjt  attr 00000001
+  r_fkidx.cjt  attr 00000001
+  r_tree.cjd  attr 00000001
+  ...
+
+[\\data0\cj005]
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;‰pŒê—ŞŒê«“T&F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>‹Lq‚Ì\¬—v‘f<br>  @ <Input Type="radio" Name="guide" Value=
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‹Lq‚Ì\¬—v‘f</p>  <p class="head(1,1)">–{«“T‚Ì‹Lq“à—e‚ÍŸ‚Ì‚æ‚¤‚È—v‘f‚©‚ç‚È‚é¡</p>  <p class="head(2,2)"><b>head</b>@@@@@@@ [Œ©o‚µŒê]</p>  <p class="head(2,2)">‚ ‚½‚Ü[“ª][“ª•”] [ˆÓ–¡‚Ì‹æ•ª]</
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‰pŒê—ŞŒê«“Tƒ‘åCŠÙ‘“XŠÄC„û˜^”:–ñ21,000Œê</p>  <p class="head(3,3)">(C)CASIO 1998-2002</p>  <p class="head(1,3)">¦&F977;ƒW[ƒjƒAƒX˜a‰p«“T&F978;(•ÒWåŠ² ¬¼—Fµ¥‘åCŠÙ‘“X”­s)‚ÉŠî‚Ã‚«¤‘åCŠÙ
+  label.gra  attr 00000001
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  labeldic.cji  attr 00000001
+  main.gra  attr 00000001
+  offlst.cjt  attr 00000001
+  gjz24.cjf  attr 00000001
+  dicname.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  gaihenh.cji  attr 00000001
+  brwstbl.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  gjh12.cjf  attr 00000001
+  gjh24.cjf  attr 00000001
+  gjz12.cjf  attr 00000001
+  gjz16.cjf  attr 00000001
+  gjh12b.cjf  attr 00000001
+  ...
+
+[\\data0\cj359]
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œƒJƒ^ƒJƒi‚Åˆø‚­ƒXƒyƒŠƒ“ƒO«“TƒŒ¤‹†Ğ„û˜^”:–ñ67,000Œê</p>  <p class="head(3,3)">(C)2003,2006 Š”®‰ïĞ Œ¤‹†Ğ</p>  <p class="head(1,3)">¦‘Ğ”Åƒf[ƒ^‚É‘Î‚µ‚Ä¤‘•â‚µ‚½ƒf[ƒ^‚ğû˜^‚µ‚Ä‚¢‚Ü‚·¡</p>  <For
+  head.cjd  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚¶‚ß‚É</p>  <p class="head(3,3)">@–{«“T‚Í¢ƒXƒyƒŠƒ“ƒO£‚ğ’m‚é‚½‚ß‚Ì“Áê‚È«“T‚Å‚ ‚é¡’PŒê‚ÌK“¾‚Í¤¢ƒXƒyƒŠƒ“ƒO£‚Én‚Ü‚Á‚Ä¤¢ˆÓ–¡£¢”­‰¹£¢Œê–@(g‚í‚ê•û)£‚È‚Ç‚ğ‚Ğ‚Æ‚Æ‚¨‚è’m‚Á‚ÄŠ®¬‚·‚é‚ª¤–{«“T‚Í¤ƒJƒ^ƒJƒi•\‹
+  gaijiz48.cjf  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">ƒJƒ^ƒJƒi‚Åˆø‚­ƒXƒyƒŠƒ“ƒO«“T</p>  <Form Method="post" Action="casio.cgi">   @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>‚Í‚¶‚ß‚É<br>   @ <Input Type="radio" Name="guide" Value="guide
+  icon16.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  title.gra  attr 00000001
+  icon24.gra  attr 00000001
+  main.gra  attr 00000001
+  gaijiz24.cjf  attr 00000001
+  dbadd.cjt  attr 00000001
+  dicname.cji  attr 00000001
+  comp.cjd  attr 00000001
+  brwstbl.cjt  attr 00000001
+  btab.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+  gaijih48.cjf  attr 00000001
+  gaijiz16.cjf  attr 00000001
+  gaijih24.cjf  attr 00000001
+  gaihenh.cji  attr 00000001
+  gaijih16.cjf  attr 00000001
+
+[\\data0\cj137]
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  kbe_idx1.cjt  attr 00000001
+  nbo_idx1.cjt  attr 00000001
+  main.gra  attr 00000001
+  guide20.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">œ‚±‚Ì–{‚Åˆê”Ê•ÄŒê‚ğŠw‚Ô——R</p>  <p class="list(3,3)">‚²‘¶‚¶‚Ì‚æ‚¤‚É,‚Ğ‚Æ‚­‚¿‚É‰pŒê‚Æ‚¢‚Á‚Ä‚à,˜b‚³‚ê‚Ä‚¢‚é‘‚Ü‚½‚Í’nˆæ‚É‚æ‚Á‚Ä”­‰¹‚Éˆá‚¢‚ª‚ ‚è‚Ü‚·¡‚±‚Ì–{‚Å‚Íå‚Æ‚µ‚Ä•Ä‘”­‰¹(American pronunciation)‚ğ¦‚
+  guide10.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">œ‚Í‚¶‚ß‚É</p>  <p class="list(3,3)">„‚ªƒAƒƒŠƒJ¶Šˆ‚ğn‚ß‚½‚Ì‚Í,ŒğŠ·—¯Šw¶‚Æ‚µ‚ÄƒIƒnƒCƒIB‚ğ–K‚ê‚½‚Z‘ã‚Ì‚±‚Æ‚Å‚µ‚½¡‚»‚Ì‚Æ‚«‚©‚ç,‰pŒê‚É‚Ílˆê”{‹ê‚µ‚ß‚ç‚ê‚Ä‚«‚Ü‚µ‚½¡</p>  <p class="list(3,3)">‚Ü‚¸,”­
+  guide30.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">œ”­‰¹—pŒê‚ÌŠî‘b’m¯</p>  <p class="list(1,1)">›•ê‰¹vs.q‰¹</p>  <p class="list(3,3)">“ú–{Œê‚Ì¢ƒA¥ƒC¥ƒE¥ƒG¥ƒI£‚Ì‚æ‚¤‚É,”x‚©‚ço‚é‹ó‹C‚ªã‚â•‚âO‚È‚Ç‚É×–‚‚³‚ê‚¸‚É©—R‚ÉŒû‚©‚ço‚é‰¹‚ğ•ê‰¹‚Æ‚¢‚¢‚Ü‚·¡</p>
+  head.cjd  attr 00000001
+  guide40.htm  attr 00000001
+  sdcomp.cjd  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sdsidx.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sio_idx1.cjt  attr 00000001
+  search.gra  attr 00000001
+  dicname.cji  attr 00000001
+  dbadd.cjt  attr 00000001
+  figdat.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+  ...
+
+[\\data0\cj146]
+  label.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............`...À.ş..ğ.<.À>Æ..˜?Œ?ÿ.Æ......À.ş......ş.Æ..û€..À>ş.....?ÿ.Æ......à.Æ..ÿŸ?.n.ş..€.3.8.l..˜.3;.8l....3...Í.ş.3.n..ƒ.?.Ã.............. 
+  k_str2.cjt  attr 00000001
+  k_str3.cjt  attr 00000001
+  rjfkidx.cjt  attr 00000001
+  rjkidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  rjbtab.cjt  attr 00000001
+  k_str1.cjt  attr 00000001
+  k_idx2.cjt  attr 00000001
+  k_idx3.cjt  attr 00000001
+  jl_wct.cjd  attr 00000001
+  k_idx1.cjt  attr 00000001
+  k_off2.cjt  attr 00000001
+  k_off3.cjt  attr 00000001
+  k_idx4.cjt  attr 00000001
+  k_off1.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  sddbadd.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  soundidc.cbk  attr 00000001
+  ...
+
+[\\data0\cj161]
+  offlst.cjt  attr 00000001
+  main6.gra  attr 00000001
+  ra_comp.cjd  attr 00000001
+  ra_head.cjd  attr 00000001
+  ra_dbadd.cjt  attr 00000001
+  main2.gra  attr 00000001
+  main1.gra  attr 00000001
+  main3.gra  attr 00000001
+  main5.gra  attr 00000001
+  main4.gra  attr 00000001
+  ra_idx1.cjt  attr 00000001
+  ral_comp.cjd  attr 00000001
+  raadbadd.cjt  attr 00000001
+  ral_head.cjd  attr 00000001
+  ral_off1.cjt  attr 00000001
+  ral_idx1.cjt  attr 00000001
+  ra_off1.cjt  attr 00000001
+  ra_idx2.cjt  attr 00000001
+  ra_str1.cjt  attr 00000001
+  ra_wct.cjd  attr 00000001
+  ra_tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  jbadbadd.cjt  attr 00000001
+  jb_wct.cjd  attr 00000001
+  jbgfsidx.cjt  attr 00000001
+  ...
+
+[\\data0\cj147]
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  title.gra  attr 00000001
+  tom_idx2.cjt  attr 00000001
+  tom_idx1.cjt  attr 00000001
+  search.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  main.gra  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  tom_off1.cjt  attr 00000001
+  yas_idx1.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  yas_idx2.cjt  attr 00000001
+  yas_str1.cjt  attr 00000001
+  yas_off1.cjt  attr 00000001
+  tro_str1.cjt  attr 00000001
+  tree.cjd  attr 00000001
+  tom_str1.cjt  attr 00000001
+  tro_idx1.cjt  attr 00000001
+  tro_off1.cjt  attr 00000001
+  tro_idx2.cjt  attr 00000001
+  kom_str1.cjt  attr 00000001
+  gjh12.cjf  attr 00000001
+  ...
+
+[\\data0\cj158]
+  rit_off1.cjt  attr 00000001
+  rit_idx2.cjt  attr 00000001
+  rit_str1.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  rit_idx1.cjt  attr 00000001
+  ren_idx1.cjt  attr 00000001
+  nio_idx1.cjt  attr 00000001
+  ren_idx2.cjt  attr 00000001
+  ren_str1.cjt  attr 00000001
+  ren_off1.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sio_str1.cjt  attr 00000001
+  search.gra  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sio_idx1.cjt  attr 00000001
+  sio_off1.cjt  attr 00000001
+  sio_idx2.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ğ@ğ@ae.æğDğD.i.íÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,17531,2048  dbadd.cjt,0,3,35  boi_idx1.cjt,0,2,4  cha_idx1.cjt,0,2,5  haj_idx1.cjt,0,2,4  int_idx1.cjt,0,2,2  nio_idx1.cjt,0,2,3  ren_idx1.cjt,0,2,3  ren_idx2.cjt,0,2,3  ren_off1.cjt,0,2,2  ren_str1.cjt,0,-1,15  rit_idx1.cjt,0,2,3 
+  ...
+
+[\\data0\cj042]
+  jl_tree.cjd  attr 00000001
+  jl_list.cjt  attr 00000001
+  jl_lidx.cjt  attr 00000001
+  jl_wct.cjd  attr 00000001
+  main.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D....................0........0...|Œ.æ.0....Œ.Æ...ş9˜ÄÁ‚`...)˜ÅÀ.à.|.iç..€0Æ.I°¬... .?I°ˆ...`.cY°˜...`.`q±˜...`.`s1˜...0.s#......<>...Ïãà............ 
+  label.gra  attr 00000001
+  jl_head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  h_wct.cjd  attr 00000001
+  h_tree.cjd  attr 00000001
+  icon24.gra  attr 00000001
+  jl_dbadd.cjt  attr 00000001
+  jl_comp.cjd  attr 00000001
+  jl_btab.cjt  attr 00000001
+  rjbtab.cjt  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  title.gra  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  sdcomp.cjd  attr 00000001
+  rl_comp.cjd  attr 00000001
+  ...
+
+[\\data0\cj477]
+  l_wct.cjd  attr 00000001
+  label.gra  attr 00000001
+  l_head.cjd  attr 00000001
+  l_tree.cjd  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............€@.......€ß†Á€...}ù€>Á€.Œ.3...A..o0ø@.`Ø..Ï<€ß˜`ğ...5ÙÃ0pÀ...7óÃ0y€...5âÃ0c.À0.5 Ã0c.À0.5°Ã0c.À0.5°Ã0Á€a˜.5˜Ã.€ş?.ïm˜Ï.................. 
+  r_sdwidx.cjt  attr 00000001
+  rjbtab.cjt  attr 00000001
+  main.gra  attr 00000001
+  r_sdsidx.cjt  attr 00000001
+  k_idx2.cjt  attr 00000001
+  k_idx3.cjt  attr 00000001
+  jl_wct.cjd  attr 00000001
+  k_idx1.cjt  attr 00000001
+  k_off1.cjt  attr 00000001
+  k_str2.cjt  attr 00000001
+  l_comp.cjd  attr 00000001
+  k_off2.cjt  attr 00000001
+  k_str1.cjt  attr 00000001
+  rjfkidx.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  rl_wct.cjd  attr 00000001
+  sdcomp.cjd  attr 00000001
+  sdwidx.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  ...
+
+[\\data0\cj439]
+  label.gra  attr 00000001
+  jl_wct.cjd  attr 00000001
+  jl_tree.cjd  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............C......bC.À....b¹_àß#.ö.`..`Â#.f.`.€@Æ10Â`g.€Á†1p.à|q€Á„9À.€`.Œ+...` ‡Ã."...`.›cŒ&...`...Œf...`...Ìf...`...fÃ...?<.0cóóà............ 
+  rjfkidx.cjt  attr 00000001
+  rjbtab.cjt  attr 00000001
+  main.gra  attr 00000001
+  jl_list.cjt  attr 00000001
+  jl_btab.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  jl_comp.cjd  attr 00000001
+  jl_lidx.cjt  attr 00000001
+  jl_head.cjd  attr 00000001
+  jl_dbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  soundidc.cbk  attr 00000001
+  tjfkidx.cjt  attr 00000001
+  title.gra  attr 00000001
+  soundidc.frq  attr 00000001
+  sddbadd.cjt  attr 00000001
+  rl_dbadd.cjt  attr 00000001
+  rl_comp.cjd  attr 00000001
+  ...
+
+[\\data0\cj468]
+  sdcomp.cjd  attr 00000001
+  r_sdwidx.cjt  attr 00000001
+  r_sdsidx.cjt  attr 00000001
+  search2.gra  attr 00000001
+  search1.gra  attr 00000001
+  sddbadd.cjt  attr 00000001
+  offlst.cjt  attr 00000001
+  mon_head.cjd  attr 00000001
+  mon_comp.cjd  attr 00000001
+  main.gra  attr 00000001
+  mondbadd.cjt  attr 00000001
+  mon_wct.cjd  attr 00000001
+  mon_tree.cjd  attr 00000001
+  search3.gra  attr 00000001
+  testbatu.gra  attr 00000001
+  test_end.gra  attr 00000001
+  tabu.gra  attr 00000001
+  title.gra  attr 00000001
+  testmaru.gra  attr 00000001
+  testinpg.gra  attr 00000001
+  ta1_str.cjt  attr 00000001
+  soundidc.cbk  attr 00000001
+  search5.gra  attr 00000001
+  search4.gra  attr 00000001
+  ta1_off.cjt  attr 00000001
+  ...
+
+[\\data0\cj465]
+  head.cjd  attr 00000001
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œRì “ú–{j¬«“T(V”Å)ƒRìo”ÅĞ„û˜^”:–ñ9,100€–Ú/}”Å44“_/Ê^109“_</p>  <p class="head(3,3)">(C)2001</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Na
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">”NŸ¥Œ³†¥‘ã</p>  <p class="head(1,3)">›”NŸ‚ÍŒ´‘¥‚Æ‚µ‚Ä¼—ï‚Å•\‹L‚µ,‰o‚É( )‚Å“ú–{”N†‚ğ•t‚µ‚½¡’s“VcˆÈ‘O‚Í¼—ï‚ğ—p‚¢‚¸,“Vc”N‹I‚Å•\‹L‚µ‚½¡ŠO‘‚ÉŠÖ‚·‚é‹Lq‚Å‚Æ‚­‚É“ú–{‚ÆŠÖŒW‚µ‚È‚¢ê‡‚Í¼—ï‚Ì‚İ‚Æ‚
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">Œ©o‚µŒê</p>  <p class="head(1,3)">›‰¼–¼Œ©o‚µ,–{Œ©o‚µ‚Ì‡‚ÉŒf‚°‚½¡</p>  <p class="head(1,3)">›‰¼–¼Œ©o‚µ‚Í,“ú–{Œê‚ÍŒ»‘ã‰¼–¼Œ­‚¢‚É‚æ‚é‚Ğ‚ç‚ª‚È‚Æ‚µ‚½¡ŠO‘Œê¥ŠO—ˆŒê,ƒAƒCƒkŒê,—®‹…Œê,–¯‘­‚Ì€–Ú‚ÍŠ¿š•\‹L‚
+  guide00.htm  attr 00000001
+  guide03.htm  attr 00000001
+  guide02.htm  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjoff.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+  label.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  gjz48.cjf  attr 00000001
+  figidx.cjt  attr 00000001
+  figdat.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  dicname.cji  attr 00000001
+  btab.cjt  attr 00000001
+  ...
+
+[\\data0\cj459]
+  kou_idx3.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_idx4.cjt  attr 00000001
+  kou_off2.cjt  attr 00000001
+  kou_off1.cjt  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ“ú–{jB—pŒêW(‰ü’ù”Å)ƒRìo”ÅĞ„û˜^”:–ñ11,800€–Ú/}”Å203“_</p>  <p class="head(3,3)">(C)2009</p>  <p class="head(1,3)">¦‘æ3•”—ğj‚Ìl@ —ğj‚Æ¶Šˆ‚Íû˜^‚³‚ê‚Ä‚¨‚è‚Ü‚¹‚ñ¡</p>  <Form Method="post"
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">¢}‚©‚çƒWƒƒƒ“ƒv£‹@”\‚É‚Â‚¢‚Ä</p>  <p class="head(1,3)"> ¢}‚©‚çƒWƒƒƒ“ƒv£‹@”\‚Æ‚Í,}”Å•\¦’†‚É}”Å“à‚Ì‚ ‚é’PŒê‚ğƒ^ƒbƒ`‚·‚é‚±‚Æ‚ÅŠY“–‚·‚éŒ©o‚µŒê‚ğQÆ‚Å‚«‚é‹@”\‚Å‚ ‚é¡</p>  <p class="list(1,3)"> –{•¶’†‚É¢
+  head.cjd  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  kou_off3.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjidx.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  kou_str3.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">&lt;–}—á&gt;</p>  <p class="head(1,3)">1.–{ƒRƒ“ƒeƒ“ƒc‚ÍŒ´n¥ŒÃ‘ã‚©‚ç‹ß¢‚Ü‚Å‚Ì‘æ1•”‚Æ,‹ßŒ»‘ã‚Ì‘æ2•”,å‘èŠwK‚È‚Ç‚Ì‘æ3•”‚Å\¬‚³‚ê‚Ä‚¢‚é¡Í\¬‚Í¢ŠwKw“±—v—Ì£‚ğŠî–{‚É‚à‚Á‚Æ‚àˆê”Ê“I‚È‘ã‹æ•ª‚É‚æ‚Á‚Äs‚¢,
+  fileinfo.cji  attr 00000001
+  ...
+
+[\\data0\cj466]
+  head.cjd  attr 00000001
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œRì ¢ŠEj¬«“T(‰ü’ùV”Å)ƒRìo”ÅĞ„û˜^”:–ñ9,400€–Ú/}”Å59“_/Ê^132“_</p>  <p class="head(3,3)">(C)2004</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">‚»‚Ì‘¼</p>  <p class="head(1,3)">”NŸ‚Í¼—ï‚Å•\‹L‚µ‚½¡‚½‚¾‚µ,–{•¶’†•K—v‚É‰‚¶‘¼‚Ì—ï‚âŒ³†‚ğ•â‚Á‚½ê‡‚à‚ ‚é¡‚Ü‚½,‹IŒ³‘O‚É‚Â‚¢‚Ä‚Í¢‘O£‚Æ—ª‚µ,“¯ˆê¢‹I‚Ì4Œ…”NŸ‚ª‘±‚­ê‡‚Íã2Œ…‚ğÈ‚¢‚½¡</p>  <p class="he
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">Œ©o‚µŒê</p>  <p class="head(1,3)">l–¼‚Í©‚Æ–¼‚ğ–¾Šm‚É•ª‚¯‚é‚±‚Æ‚ª‚Å‚«‚éê‡‚Í,Œ´‘¥‚Æ‚µ‚Ä©‚ğŒ©o‚µ‚Æ‚µ‚½¡‚½‚¾‚µ’†‘,’©‘N,ƒxƒgƒiƒ€,“ú–{‚È‚Ç‚Í©¥–¼‚Ì‡‚Å¦‚µ‚½¡</p>  <p class="head(3,7)">(—á)ƒWƒFƒtƒ@ƒ\
+  guide00.htm  attr 00000001
+  guide03.htm  attr 00000001
+  guide02.htm  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjoff.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+  label.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  gjz48.cjf  attr 00000001
+  figidx.cjt  attr 00000001
+  figdat.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  dicname.cji  attr 00000001
+  btab.cjt  attr 00000001
+  ...
+
+[\\data0\cj460]
+  kou_idx4.cjt  attr 00000001
+  kou_idx3.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_off3.cjt  attr 00000001
+  kou_off2.cjt  attr 00000001
+  kou_off1.cjt  attr 00000001
+  head.cjd  attr 00000001
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ¢ŠEjB—pŒêW(‰ü’ù”Å)ƒRìo”ÅĞ„û˜^”:–ñ7,000€–Ú/}”Å148“_</p>  <p class="head(3,3)">(C)2008</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Name="guide" 
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">¢}‚©‚çƒWƒƒƒ“ƒv£‹@”\‚É‚Â‚¢‚Ä</p>  <p class="head(1,3)"> ¢}‚©‚çƒWƒƒƒ“ƒv£‹@”\‚Æ‚Í,}”Å•\¦’†‚É}”Å“à‚Ì‚ ‚é’PŒê‚ğƒ^ƒbƒ`‚·‚é‚±‚Æ‚ÅŠY“–‚·‚éŒ©o‚µŒê‚ğQÆ‚Å‚«‚é‹@”\‚Å‚ ‚é¡</p>  <p class="list(1,3)"> –{•¶’†‚É¢
+  kou_idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  kou_str3.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D.....................Ø.ş.0....Ø.f.0....Ø.ş.ÿş..Ø.f.1ƒ.?ÿ.f.1ƒ..Ø.ş.1ƒ..Ø.˜.ÿş..Ø...°.ƒ..ø.›€ğ.ƒ....˜.`.ƒ....˜.ğ.ƒ......œ.ş..ş....À.............. 
+  guide02.htm  attr 00000001
+  ...
+
+[\\data0\cj461]
+  kou_off3.cjt  attr 00000001
+  kou_off2.cjt  attr 00000001
+  kou_off1.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  kou_off5.cjt  attr 00000001
+  kou_off4.cjt  attr 00000001
+  kou_idx3.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  kou_idx6.cjt  attr 00000001
+  kou_idx5.cjt  attr 00000001
+  kou_idx4.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  kou_str5.cjt  attr 00000001
+  kou_str4.cjt  attr 00000001
+  kou_str3.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D.....................ş.6.....?Æ.3...<..ş.0.Æ.f..Æ.?€Æ.Ã.ş.ø.¿Ç~ï?Æ.0......Æ.0.†....ş...F.ÿÏ.(.....0..(.....`.<h. ƒ..c..Ë..ƒ..ß...ƒ?ÃğÏ............ 
+  ...
+
+[\\data0\cj462]
+  kou_off1.cjt  attr 00000001
+  kou_idx5.cjt  attr 00000001
+  kou_off2.cjt  attr 00000001
+  kou_off4.cjt  attr 00000001
+  kou_off3.cjt  attr 00000001
+  kou_idx4.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  kou_idx3.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjidx.cjt  attr 00000001
+  kou_str3.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  kou_str4.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  head.cjd  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,265648,32768  btab.cjt,0,2,2811  dbadd.cjt,0,3,2811  kou_idx1.cjt,0,2,4  kou_idx2.cjt,0,2,13  kou_idx3.cjt,0,2,46  kou_idx4.cjt,0,2,104  kou_idx5.cjt,0,2,2388  kou_off1.cjt,0,2,3  kou_off2.cjt,0,2,12  kou_off3.cjt,0,2,45  kou_off4.
+  ...
+
+[\\data0\cj464]
+  kou_off1.cjt  attr 00000001
+  kou_idx5.cjt  attr 00000001
+  kou_off2.cjt  attr 00000001
+  kou_off4.cjt  attr 00000001
+  kou_off3.cjt  attr 00000001
+  kou_idx4.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  kou_idx3.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjidx.cjt  attr 00000001
+  kou_str3.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  kou_str4.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  head.cjd  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,380171,65536  btab.cjt,0,2,4445  dbadd.cjt,0,3,4445  kou_idx1.cjt,0,2,7  kou_idx2.cjt,0,2,35  kou_idx3.cjt,0,2,115  kou_idx4.cjt,0,2,312  kou_idx5.cjt,0,2,4920  kou_off1.cjt,0,2,6  kou_off2.cjt,0,2,34  kou_off3.cjt,0,2,114  kou_off
+  ...
+
+[\\data0\cj463]
+  kou_off2.cjt  attr 00000001
+  kou_off1.cjt  attr 00000001
+  kou_off3.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  kou_off4.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  kou_idx3.cjt  attr 00000001
+  kou_idx5.cjt  attr 00000001
+  kou_idx4.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  kou_str4.cjt  attr 00000001
+  kou_str3.cjt  attr 00000001
+  main.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  search.gra  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ğ@ğG.u.Ü.a.ä.a.a.c.ç.e.é.e.è.i.i.o.öÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,400251,65536  btab.cjt,0,2,2464  dbadd.cjt,0,3,2464  kou_idx1.cjt,0,2,7  kou_idx2.cjt,0,2,31  kou_idx3.cjt,0,2,95  kou_idx4.cjt,0,2,118  kou_idx5.cjt,0,2,2208  kou_off1.cjt,0,2,6  kou_off2.cjt,0,2,30  kou_off3.cjt,0,2,94  kou_off4.
+  gaihenz.cji  attr 00000001
+    | ...¬ñLğúñM÷õñNğÅñOô­ñPğÊñQğûñRğVñS‰¨ñTğhÿÿÿÿñRòSñS‰¨ÿÿÿÿñQğYñS‰¨ÿÿÿÿñS‰¨ÿÿÿÿñPñÏñRñáñS‰¨ñTñÿÿÿÿñLğæñMñJñNğìñOñ¿ñPñAñQğœñRğ[ñS‰¨ñTñvÿÿÿÿñLóŞñNô^ñOôPñQó_ñS‰¨ÿÿÿÿñPğñS‰¨ñTğ•ÿÿÿÿñLğ ñNğ§ñOğŞñQğ{ñS‰¨ñTğÍÿÿÿÿñLğ‹ñPğ€ñQğ|ñRğpñS‰¨ñTğ‡ÿÿÿÿñLô`ñNôt
+  gjh24.cjf  attr 00000001
+  ...
+
+[\\data0\cj177]
+  ka_off2.cjt  attr 00000001
+  ka_off1.cjt  attr 00000001
+  ka_idx3.cjt  attr 00000001
+  kq_idx1.cjt  attr 00000001
+  ka_str2.cjt  attr 00000001
+  ka_str1.cjt  attr 00000001
+  ka_idx2.cjt  attr 00000001
+  hq_wct.cjd  attr 00000001
+  hq_tree.cjd  attr 00000001
+  hq_head.cjd  attr 00000001
+  ka_idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  kq_idx2.cjt  attr 00000001
+  t_head.cjd  attr 00000001
+  t_dbadd.cjt  attr 00000001
+  t_comp.cjd  attr 00000001
+  title.gra  attr 00000001
+  t_wct.cjd  attr 00000001
+  t_tree.cjd  attr 00000001
+  search.gra  attr 00000001
+  kq_off2.cjt  attr 00000001
+  kq_off1.cjt  attr 00000001
+  kq_idx3.cjt  attr 00000001
+  main.gra  attr 00000001
+  ...
+
+[\\data0\cj178]
+  ka_str2.cjt  attr 00000001
+  ka_str1.cjt  attr 00000001
+  kq_idx1.cjt  attr 00000001
+  kq_idx3.cjt  attr 00000001
+  kq_idx2.cjt  attr 00000001
+  ka_off2.cjt  attr 00000001
+  ka_idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  ka_idx2.cjt  attr 00000001
+  ka_off1.cjt  attr 00000001
+  ka_idx3.cjt  attr 00000001
+  kq_off1.cjt  attr 00000001
+  t_head.cjd  attr 00000001
+  t_dbadd.cjt  attr 00000001
+  t_tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  t_wct.cjd  attr 00000001
+  t_comp.cjd  attr 00000001
+  kq_str1.cjt  attr 00000001
+  kq_off2.cjt  attr 00000001
+  kq_str2.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  gjz48.cjf  attr 00000001
+  gjz24.cjf  attr 00000001
+  ...
+
+[\\data0\cj100]
+  sdwidx.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  ser_idx1.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  icon24.gra  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  title.gra  attr 00000001
+  soundidc.frq  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  ser_off1.cjt  attr 00000001
+  ser_idx2.cjt  attr 00000001
+  soundidc.cbk  attr 00000001
+  ser_str1.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  enz_off1.cjt  attr 00000001
+  enz_idx2.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,47161,4096  dbadd.cjt,0,3,49  enz_idx1.cjt,0,2,9  enz_idx2.cjt,0,2,24  enz_off1.cjt,0,2,8  enz_str1.cjt,0,-1,154  ser_idx1.cjt,0,2,8  ser_idx2.cjt,0,2,25  ser_off1.cjt,0,2,7  ser_str1.cjt,0,-1,108  sddbadd.cjt,0,4,519  sdsidx.cjt,0
+  enz_str1.cjt  attr 00000001
+  dbadd.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  enz_idx1.cjt  attr 00000001
+  dicname.cji  attr 00000001
+    | ‰pŒê–¼‰‰àE–¼‚¹‚è‚ÓW    
+  ...
+
+[\\data0\cj128]
+  l_wct.cjd  attr 00000001
+  main.gra  attr 00000001
+  l_head.cjd  attr 00000001
+  l_tree.cjd  attr 00000001
+  mk_idx1.cjt  attr 00000001
+  mk_off1.cjt  attr 00000001
+  mk_off2.cjt  attr 00000001
+  mk_idx2.cjt  attr 00000001
+  mk_idx3.cjt  attr 00000001
+  kn_idx1.cjt  attr 00000001
+  kn_idx2.cjt  attr 00000001
+  j_btab.cjt  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  kn_off1.cjt  attr 00000001
+  kn_str2.cjt  attr 00000001
+  l_comp.cjd  attr 00000001
+  kn_off2.cjt  attr 00000001
+  kn_str1.cjt  attr 00000001
+  sn_off1.cjt  attr 00000001
+  sn_off2.cjt  attr 00000001
+  sn_idx1.cjt  attr 00000001
+  sn_idx2.cjt  attr 00000001
+  sn_str1.cjt  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  ...
+
+[\\data0\cj479]
+  sdcomp.cjd  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sbtab.cjt  attr 00000001
+  sdbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  soundidc.cbk  attr 00000001
+  sdsidx.cjt  attr 00000001
+  sdwidx.cjt  attr 00000001
+  lcomp.cjd  attr 00000001
+  lhead.cjd  attr 00000001
+  krt_off.cjt  attr 00000001
+  krt_str.cjt  attr 00000001
+  main.gra  attr 00000001
+  onsei.gra  attr 00000001
+  ltree.cjd  attr 00000001
+  lwct.cjd  attr 00000001
+  uoff2.cjt  attr 00000001
+  ustr1.cjt  attr 00000001
+  uidx2.cjt  attr 00000001
+  uoff1.cjt  attr 00000001
+  yom_idx.cjt  attr 00000001
+  yom_ran.cjt  attr 00000001
+  ustr2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  t_yomi.gra  attr 00000001
+  ...
+
+[\\data0\cj481]
+  head.cjd  attr 00000001
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ•·‚¢‚Ä–¡‚í‚¤˜N“Ç‘Œê–¼ìWƒ‘åCŠÙ‘“XŠÄC„</p>  <p class="head(3,3)">û˜^”:</p>  <p class="head(5,5)">ŒÃ“T–¼ì–`“ª‘I 11ì•i</p>  <p class="head(5,5)">Œ»‘ã•¶–¼ì‘I ¬à —…¶–å ‘S•¶</p>  <p class="hea
+  icon16.gra  attr 00000001
+  kot_idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  gsy_str1.cjt  attr 00000001
+  gsy_off1.cjt  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;ŒÃ•¶–¼ì–`“ª‘I/Œ»‘ã•¶–¼ì‘I&F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>‰¹º‹@”\‚É‚Â‚¢‚Ä<br>  @ <Input Type="radio" Na
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">œ˜N“ÇÒˆê——</p>  <p class="head(1,2)">¥ŒÃ“T–¼ì–`“ª‘I</p>  <p class="head(2,2)">’|æ•¨Œê@@@@ “¡‘º‹Iq</p>  <p class="head(2,2)">ˆÉ¨•¨Œê@@@@ ˆÉ“¡‘yˆê</p>  <p class="head(2,2)">ŒÃ¡˜a‰ÌW‰¼–¼˜ ˆ
+  guide01.htm  attr 00000001
+  main.gra  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  sdsidx.cjt  attr 00000001
+  search.gra  attr 00000001
+  sdwidx.cjt  attr 00000001
+  gsy_idx2.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+  figidx.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+  ...
+
+[\\data0\cj324]
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">&F977;‘åCŠÙ‹ßŒ»‘ã•¶Šw–“T&F978;‚Ìd‘g‚İ</p>  <p class="head(1,3)"><b>1</b>û˜^€–Ú</p>  <p class="head(3,3)">¥“ú–{‚Ì‹ßŒ»‘ã•¶Šwj‚ÉŒ»‚ê‚éå‚Èì‰Æ¥ì•i¥—pŒê3158€–Ú‚ğû˜^‚·‚é¡‚»‚Ì‚¤‚¿¤ì‰Æ¥d—v‚Èì•i¥—pŒê
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‘åCŠÙ‹ßŒ»‘ã•¶Šw–“Tƒ‘åCŠÙ‘“X„û˜^”:3,158€–Ú</p>  <p class="head(3,3)">(C)Taishukan, 2004-2009</p>  <p class="head(1,3)">¦‘Ğ”Å‚ÍŠ§s‚³‚ê‚Ä‚¨‚è‚Ü‚¹‚ñ¡</p>  <Form Method="post" Action="casio.cgi
+  head.cjd  attr 00000001
+  gjz24.cjf  attr 00000001
+  gjz48.cjf  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;‘åCŠÙ‹ßŒ»‘ã•¶Šw–“T&F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  <Input Type="radio" Name="guide" Value="guide01.htm" Checked>&F977;‘åCŠÙ‹ßŒ»‘ã•¶Šw–“T&F978;‚Ìd‘g‚İ<br>  <Input Type
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  main.gra  attr 00000001
+  dbadd.cjt  attr 00000001
+  dicname.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  brwstbl.cjt  attr 00000001
+  btab.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  gjb24.cjf  attr 00000001
+  gjb48.cjf  attr 00000001
+  gjz16.cjf  attr 00000001
+  gaihenh.cji  attr 00000001
+  gaihenz.cji  attr 00000001
+  gjb16.cjf  attr 00000001
+
+[\\data0\cj327]
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">–¼‰Ì–¼‹å–“T –}—á</p>  <p class="head(1,3)">ˆê •ÒW•ûj</p>  <p class="head(3,3)">–{–“T‚Í¤ŒÃ“T‚ğŠwK‚·‚él¤‚Ü‚½¤ŒÃ“T‚Ée‚µ‚à‚¤‚Æ‚·‚él‚Ì‚½‚ß‚É¤ŒÃ“T‚Ìd—v‚È˜a‰Ì¥‰Ì—w¥”o‹å¥ì–ö¥‹¶‰Ì‚É‚Â‚¢‚Ä¤’Êß¥‰ğà¥ŠÓÜ
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œŒÃŒê—ÑŒÃ“T•¶Šw–“Tƒ‘åCŠÙ‘“X„û˜^”:3,651€–Ú</p>  <p class="head(3,3)">(C)Hayashi Ooki, Andou Chizuko &amp; Taishukan, 2004-2009</p>  <p class="head(1,3)">¦–{ƒf[ƒ^‚Í&F977;ŒÃŒê—Ñ&F978;‚æ‚è¤“dq«
+  head.cjd  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">ŒÃ“T•¶Šw–“T –}—á</p>  <p class="head(1,3)">ˆê •ÒW•ûj</p>  <p class="head(3,3)">–{–“T‚Í¤ŒÃ“T‚ğŠwK‚·‚él¤‚Ü‚½¤ŒÃ“T‚Ée‚µ‚à‚¤‚Æ‚·‚él‚Ì‚½‚ß‚É¤ŒÃ“T¢ŠE‚Ì—‰ğ‚É•K—v‚È3651‚Ì€–Ú‚ğû˜^‚µ¤ŠÈŒ‰‚Å•ª‚©‚è‚â‚·‚¢
+  gaijiz24.cjf  attr 00000001
+  gaijiz48.cjf  attr 00000001
+  guide00.htm  attr 00000001
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  stab.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  main.gra  attr 00000001
+  gaijiz16.cjf  attr 00000001
+  dicname.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  gaihenh.cji  attr 00000001
+  dbadd.cjt  attr 00000001
+  brwstbl.cjt  attr 00000001
+  btab.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  gaijih16.cjf  attr 00000001
+  gaijih24.cjf  attr 00000001
+  gaijih48.cjf  attr 00000001
+  ...
+
+[\\data0\cj192]
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‰ •¶Ğ@¶•¨–“T@l’ù”Åƒ‰ •¶Ğ„</p>  <p class="head(3,3)">û˜^”F–ñ7,300€–Ú/–ñ580}</p>  <p class="head(3,3)">(C)Obunsha Co., Ltd. 2003</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚±‚Ì–“T‚Ì\¬‚Æ•\‹L–@</p>  <p class="head(3,3)"> </p>  <p class="head(1,1)">1@\¬‚Æ‰ğà‚Ì‚µ‚©‚½</p>  <p class="head(1,1)">\¬</p>  <p class="head(3,6)">(1) ‘S€–Ú‚ğŒÜ\‰¹‡‚É”z—ñ(2 ”z—ñ‚Ì€QÆ)‚µ‚Ä‚
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚µ‚ª‚«</p>  <p class="head(5,3)">¶•¨‚ğŠwK‚µ‚æ‚¤‚Æv‚¢Š‚Á‚½‚Æ‚«, ‰½‚æ‚è‚àŠwK‚Ì–W‚°‚É‚È‚é‚Ì‚Í, “Æ“Á‚È¶•¨—pŒê¥¶•¨–¼‚Ì‚½‚ß‚É, ‘åØ‚È“à—e‚Ì”cˆ¬¥—‰ğ‚ª“¾‚ç‚ê‚È‚¢‚±‚Æ‚Å‚ ‚é, –{‘‚Í‚±‚Ì‚æ‚¤‚ÈáŠQ‚ğ‚Æ‚èœ
+  gjz24.cjf  attr 00000001
+  gjz16.cjf  attr 00000001
+  guide00.htm  attr 00000001
+  gjz48.cjf  attr 00000001
+  icon24.gra  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjoff.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+  label.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  figidx.cjt  attr 00000001
+  figdat.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  dicname.cji  attr 00000001
+  btab.cjt  attr 00000001
+  ...
+
+[\\data0\cj194]
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‰ •¶Ğ@•¨—–“Tƒ‰ •¶Ğ„</p>  <p class="head(3,3)">û˜^”F–ñ5,200€–Ú/–ñ200}</p>  <p class="head(3,3)">(C)Obunsha Co., Ltd. 2010</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚±‚Ì–“T‚Ì\¬‚Æ•\‹L–@</p>  <p class="head(3,3)"> </p>  <p class="head(1,1)">1@\¬‚Æ‰ğà‚Ì‚µ‚©‚½</p>  <p class="head(1,1)">\¬</p>  <p class="head(3,6)">(1) €–Ú–¼‚ÍŒ´‘¥‚Æ‚µ‚Ä–¼Œ‚ğ‘I’è‚µ, ŒÜ\‰¹‡‚É”
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚µ‚ª‚«</p>  <p class="head(5,3)">Œ»‘ã‚Ì‰ÈŠw¥‹Zp‚Ì”­“W‚Í‘å•Ï‚ß‚´‚Ü‚µ‚­C‰äX‚Ì¶Šˆ‚Ì’†‚É‚à‘å‚«‚È•Ï‰»‚ğ‚à‚½‚ç‚µ‚Â‚Â‚ ‚é. —á‚¦‚ÎCl‘Ì‚Ì¥‹C‹¤–Â’f‘wB‰e‚â‘¾—zŒõ”­“d‚È‚Ç”‘½‚­‚ ‚é. ‚Ü‚½C‹ß”N“ú–{l‚Ìƒm[ƒ
+  gjz24.cjf  attr 00000001
+  gjz16.cjf  attr 00000001
+  guide00.htm  attr 00000001
+  gjz48.cjf  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjoff.cjt  attr 00000001
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  gjh48i.cjf  attr 00000001
+  figidx.cjt  attr 00000001
+  figdat.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  dicname.cji  attr 00000001
+  btab.cjt  attr 00000001
+  ...
+
+[\\data0\cj193]
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‰ •¶Ğ@‰»Šw–“Tƒ‰ •¶Ğ„</p>  <p class="head(3,3)">û˜^”F–ñ7,000€–Ú/–ñ670}</p>  <p class="head(3,3)">(C)Obunsha Co., Ltd. 2010</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚±‚Ì–“T‚Ì\¬‚Æ•\‹L–@</p>  <p class="head(3,3)"> </p>  <p class="head(1,1)">1@\¬‚Æ‰ğà‚Ì‚µ‚©‚½</p>  <p class="head(1,1)">\¬</p>  <p class="head(3,6)">(1) €–Ú–¼‚ÍŒ´‘¥‚Æ‚µ‚Ä–¼Œ‚ğ‘I’è‚µ, ŒÜ\‰¹‡‚É”
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚µ‚ª‚«</p>  <p class="head(5,3)">¡, l—Ş‚ª’n‹…‚Æ‚Æ‚à‚É‹¤‘¶‚µ‚Ä‚¢‚­‚½‚ß‚ÌƒL[ƒ[ƒh‚Í, ¢’n‹…ŠÂ‹«£¢ƒGƒlƒ‹ƒM[£¢VŞ—¿£‚Å‚ ‚é. ‚»‚Ì‚¢‚¸‚ê‚à‰»Šw‚Ì¢ŠE‚Æ‘å‚«‚­‚©‚©‚í‚Á‚Ä‚¨‚è, ‘åŠw“ü–â‘è‚Å‚à, ‚±‚Ì•ª–ì‚ÉŠÖ
+  gjz24.cjf  attr 00000001
+  gjz16.cjf  attr 00000001
+  guide00.htm  attr 00000001
+  gjz48.cjf  attr 00000001
+  title.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sjoff.cjt  attr 00000001
+  label.gra  attr 00000001
+  icon24.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  gjh48i.cjf  attr 00000001
+  figidx.cjt  attr 00000001
+  figdat.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  dicname.cji  attr 00000001
+  btab.cjt  attr 00000001
+  ...
+
+[\\data0\cj331]
+  l2off2.cjt  attr 00000001
+  l2off1.cjt  attr 00000001
+  l2str1.cjt  attr 00000001
+  l3idx1.cjt  attr 00000001
+  l2str2.cjt  attr 00000001
+  l1str2.cjt  attr 00000001
+  l1str1.cjt  attr 00000001
+  l2idx1.cjt  attr 00000001
+  l2idx3.cjt  attr 00000001
+  l2idx2.cjt  attr 00000001
+  l3idx2.cjt  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  l3off1.cjt  attr 00000001
+  l3idx3.cjt  attr 00000001
+  l3off2.cjt  attr 00000001
+  l3str2.cjt  attr 00000001
+  l3str1.cjt  attr 00000001
+  l1off2.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,44005,8192  edbadd.cjt,0,3,50  eidx.cjt,0,2,50  dbadd.cjt,0,3,158  l1idx1.cjt,0,2,5  l1idx2.cjt,0,2,40  l1idx3.cjt,0,2,99  l1off1.cjt,0,2,4  l1off2.cjt,0,2,39  l1str1.cjt,0,-1,43  l1str2.cjt,0,-1,273  l2idx1.cjt,0,2,3  l2idx2.cjt,0
+  eidx.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  ...
+
+[\\data0\cj315]
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ”ŠwŒö®Wƒ‰ •¶ĞŠÄC„</p>  <p class="head(3,3)">[”ŠwI¥A/II¥B] û˜^”:180€–Ú</p>  <p class="head(3,3)">(C)Ryouhei Tsuji 2002</p>  <p class="head(1,3)">¦–{ƒf[ƒ^‚Í¢ƒZƒ“ƒ^[Œ±•Ko ”ŠwŒö®180£‚©‚ç
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;”ŠwŒö®W&F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>”ŠwŒö®W‚É‚Â‚¢‚Ä<br>  @ <Input Type="radio" Name="guide" Valu
+  guide001.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">”ŠwŒö®W‚É‚Â‚¢‚Ä</p>  <p class="head(3,3)">–{ƒf[ƒ^‚Í¢‰ •¶Ğ ƒZƒ“ƒ^[Œ±•Ko ”ŠwŒö®180£‚©‚ç¤“dq«‘—p‚ÉŒö®‚Ì‚İ‚ğ•ÒW‚µ‚½‚à‚Ì‚Å‚·¡</p>  <br>  <p class="head(3,3)">&F040;¤&F041;¤&F042;‚Íd—v“x‚ğ•\‚µ
+  guide01.htm  attr 00000001
+  icon24.gra  attr 00000001
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  idx.cjt  attr 00000001
+  main.gra  attr 00000001
+  search.gra  attr 00000001
+  gaijiH48.cjf  attr 00000001
+  dicname.cji  attr 00000001
+  figdat.cjt  attr 00000001
+  figidx.cjt  attr 00000001
+  brwstbl.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+  gaijiB48.cjf  attr 00000001
+  gaijiH16.cjf  attr 00000001
+  gaijiH24.cjf  attr 00000001
+  gaihenh.cji  attr 00000001
+  ...
+
+[\\data0\cj454]
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ•¨—Œö®Wƒ‰ •¶ĞŠÄC„û˜^”:72€–Ú</p>  <p class="head(3,3)">(C)Kisuke Inoue 1996 , (C)Obunsha 2003</p>  <p class="head(1,3)">¦–{ƒf[ƒ^‚Í¢•¨—IBŒö® 72£‚©‚ç¤“dq«‘—p‚ÉŒö®•”•ª“™‚ğ”²ˆ¥û˜^‚µ‚½‚à‚
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  gjb48.cjf  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">•¨—Œö®W</p>  <Form Method="post" Action="casio.cgi">   @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>‚Í‚µ‚ª‚«<br>   @ <Input Type="radio" Name="guide" Value="guide02.htm">’˜ìŒ <br>
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚µ‚ª‚«</p>  <p class="head(3,3)">¢•¨—£‚ÌŠwK‚Å‚Í¤d—v‚ÈŒö®‚â–@‘¥‚ğ”ğ‚¯‚Ä’Ê‚é‚í‚¯‚É‚Í‚¢‚©‚È‚¢¡‚»‚ÌŒö®‚ÌŠo‚¦•û‚Æ‚µ‚Ä¤–@‘¥‚ÌˆÓ–¡‚ğ—‰ğ‚µ‚ÄŒö®‚ğ“±‚­•û–@‚à‚ ‚ë‚¤‚ª¤‚à‚¤­‚µ‘f‘‚­¤Œê˜C‚ ‚í‚¹‚âƒŠƒYƒ€ˆÃ‹L‚
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  icon24.gra  attr 00000001
+  main.gra  attr 00000001
+  search.gra  attr 00000001
+  ch4_idx.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  ch1_idx.cjt  attr 00000001
+  ch2_idx.cjt  attr 00000001
+  ch3_idx.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+  gjb16.cjf  attr 00000001
+  gjb24.cjf  attr 00000001
+  dicname.cji  attr 00000001
+  figdat.cjt  attr 00000001
+  figidx.cjt  attr 00000001
+
+[\\data0\cj371]
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  j_btab.cjt  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  hon_head.cjd  attr 00000001
+  hon_comp.cjd  attr 00000001
+  hon_tree.cjd  attr 00000001
+  hondbadd.cjt  attr 00000001
+  hon_wct.cjd  attr 00000001
+  lst_wct.cjd  attr 00000001
+  lst_tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  kou_off1.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  lst_head.cjd  attr 00000001
+  lst_comp.cjd  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | hon_comp.cjd,57550,16384  lst_comp.cjd,10066,2048  e_dbadd.cjt,0,3,267  hondbadd.cjt,0,3,273  j_btab.cjt,0,2,343  j_dbadd.cjt,0,3,343  kou_idx1.cjt,0,2,28  kou_idx2.cjt,0,2,111  kou_off1.cjt,0,2,27  kou_str1.cjt,0,-1,176  figdat.cjt,0,-1,89
+  gjb16.cjf  attr 00000001
+  gjb48.cjf  attr 00000001
+  gjb24.cjf  attr 00000001
+  ...
+
+[\\data0\cj173]
+  testbatu.gra  attr 00000001
+  test_end.gra  attr 00000001
+  testmaru.gra  attr 00000001
+  testinpg.gra  attr 00000001
+  tesdwidx.cjt  attr 00000001
+  tbn1_off.cjt  attr 00000001
+  tbn1_idx.cjt  attr 00000001
+  tesdsidx.cjt  attr 00000001
+  tbn1_str.cjt  attr 00000001
+  thn_ntab.cjt  attr 00000001
+  thn_idx.cjt  attr 00000001
+  thn_tree.cjd  attr 00000001
+  thn_sidx.cjt  attr 00000001
+  thn_head.cjd  attr 00000001
+  tgu11_19.gra  attr 00000001
+  tgu10_19.gra  attr 00000001
+  thn_comp.cjd  attr 00000001
+  tgu12_19.gra  attr 00000001
+  search1.gra  attr 00000001
+  search.gra  attr 00000001
+  search3.gra  attr 00000001
+  search2.gra  attr 00000001
+  main2.gra  attr 00000001
+  jyukugo.frq  attr 00000001
+  jyukugo.cbk  attr 00000001
+  ...
+
+[\\data0\cj175]
+  mon_tree.cjd  attr 00000001
+  mon_head.cjd  attr 00000001
+  mon_comp.cjd  attr 00000001
+  reidbadd.cjt  attr 00000001
+  offlst.cjt  attr 00000001
+  mon_wct.cjd  attr 00000001
+  main.gra  attr 00000001
+  hon_sidx.cjt  attr 00000001
+  hon_ntab.cjt  attr 00000001
+  hon_idx.cjt  attr 00000001
+  hondbadd.cjt  attr 00000001
+  hon_wct.cjd  attr 00000001
+  hon_tree.cjd  attr 00000001
+  search.gra  attr 00000001
+  testbatu.gra  attr 00000001
+  test_end.gra  attr 00000001
+  tandbadd.cjt  attr 00000001
+  title.gra  attr 00000001
+  testmaru.gra  attr 00000001
+  testinpg.gra  attr 00000001
+  tan_str1.cjt  attr 00000001
+  search3.gra  attr 00000001
+  search2.gra  attr 00000001
+  search1.gra  attr 00000001
+  tan_off1.cjt  attr 00000001
+  ...
+
+[\\data0\cj174]
+  s_nhead.cjd  attr 00000001
+  s_ntab.cjt  attr 00000001
+  s_ndbadd.cjt  attr 00000001
+  s_idx.cjt  attr 00000001
+  s_ncomp.cjd  attr 00000001
+  s_sdsidx.cjt  attr 00000001
+  s_sdwidx.cjt  attr 00000001
+  s_sdcomp.cjd  attr 00000001
+  s_ntree.cjd  attr 00000001
+  s_nwct.cjd  attr 00000001
+  s_head.cjd  attr 00000001
+  n_wct.cjd  attr 00000001
+  nsddbadd.cjt  attr 00000001
+  n_tstr.cjt  attr 00000001
+  n_toff.cjt  attr 00000001
+  n_tree.cjd  attr 00000001
+  s_comp.cjd  attr 00000001
+  s_dbadd.cjt  attr 00000001
+  s_bstr.cjt  attr 00000001
+  s_bidx.cjt  attr 00000001
+  s_boff.cjt  attr 00000001
+  s_sidx.cjt  attr 00000001
+  test_end.gra  attr 00000001
+  testbatu.gra  attr 00000001
+  tabu.gra  attr 00000001
+  ...
+
+[\\data0\cj304]
+  search3.gra  attr 00000001
+  search2.gra  attr 00000001
+  search1.gra  attr 00000001
+  stab.cjt  attr 00000001
+  sidx.cjt  attr 00000001
+  search4.gra  attr 00000001
+  mtree.cjd  attr 00000001
+  mhead.cjd  attr 00000001
+  mcomp.cjd  attr 00000001
+  rdbadd.cjt  attr 00000001
+  ntab.cjt  attr 00000001
+  mwct.cjd  attr 00000001
+  tabu.gra  attr 00000001
+  toff.cjt  attr 00000001
+  tkdbadd.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tstr.cjt  attr 00000001
+  tree.cjd  attr 00000001
+  testbatu.gra  attr 00000001
+  test_end.gra  attr 00000001
+  tdbadd.cjt  attr 00000001
+  tidx.cjt  attr 00000001
+  testmaru.gra  attr 00000001
+  testinpg.gra  attr 00000001
+  ...
+
+[\\data0\cj370]
+  search2.gra  attr 00000001
+  search3.gra  attr 00000001
+  mondbadd.cjt  attr 00000001
+  search1.gra  attr 00000001
+  sjoff.cjt  attr 00000001
+  sjstr.cjt  attr 00000001
+  search4.gra  attr 00000001
+  sjidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  mon_comp.cjd  attr 00000001
+  hon_wct.cjd  attr 00000001
+  hondbadd.cjt  attr 00000001
+  mon_tree.cjd  attr 00000001
+  mon_wct.cjd  attr 00000001
+  mon_head.cjd  attr 00000001
+  mon_ntab.cjt  attr 00000001
+  tabu.gra  attr 00000001
+  tay_str.cjt  attr 00000001
+  test_end.gra  attr 00000001
+  tay_idx2.cjt  attr 00000001
+  tay_off.cjt  attr 00000001
+  testmaru.gra  attr 00000001
+  title.gra  attr 00000001
+  testbatu.gra  attr 00000001
+  testinpg.gra  attr 00000001
+  ...
+
+[\\data0\cj163]
+  4_ta2id2.cjt  attr 00000001
+  4_ta2idx.cjt  attr 00000001
+  4_ta1off.cjt  attr 00000001
+  4_ta1str.cjt  attr 00000001
+  4_ta3id2.cjt  attr 00000001
+  4_ta3idx.cjt  attr 00000001
+  4_ta2off.cjt  attr 00000001
+  4_ta2str.cjt  attr 00000001
+  4_ta1idx.cjt  attr 00000001
+  4_sjoff.cjt  attr 00000001
+  4_sjstr.cjt  attr 00000001
+  4_r3ntab.cjt  attr 00000001
+  4_sjidx.cjt  attr 00000001
+  4_ta0str.cjt  attr 00000001
+  4_ta1id2.cjt  attr 00000001
+  4_ta0idx.cjt  attr 00000001
+  4_ta0off.cjt  attr 00000001
+  4_ta3off.cjt  attr 00000001
+  5_ba3idx.cjt  attr 00000001
+  5_ba3off.cjt  attr 00000001
+  5_ba2str.cjt  attr 00000001
+  5_ba3id2.cjt  attr 00000001
+  5_hncomp.cjd  attr 00000001
+  5_hndbad.cjt  attr 00000001
+  5_ba3str.cjt  attr 00000001
+  ...
+
+[\\data0\cj164]
+  5_sidc.frq  attr 00000001
+  5_sidc.cbk  attr 00000001
+  5_str2.cjt  attr 00000001
+  5_str1.cjt  attr 00000001
+  5_off1.cjt  attr 00000001
+  5_idx4.cjt  attr 00000001
+  5_off3.cjt  attr 00000001
+  5_off2.cjt  attr 00000001
+  5_str3.cjt  attr 00000001
+  5sdwidx.cjt  attr 00000001
+  5sdsidx.cjt  attr 00000001
+  dicname.cji  attr 00000001
+    | ‰pŒŸPass’PnŒê    
+  brwstbl.cjt  attr 00000001
+  5_wct.cjd  attr 00000001
+  5_tree.cjd  attr 00000001
+  5sddbadd.cjt  attr 00000001
+  5sdcomp.cjd  attr 00000001
+  5_idx3.cjt  attr 00000001
+  4_str3.cjt  attr 00000001
+  4_str2.cjt  attr 00000001
+  4_wct.cjd  attr 00000001
+  4_tree.cjd  attr 00000001
+  4_sidc.cbk  attr 00000001
+  4_off3.cjt  attr 00000001
+  4_str1.cjt  attr 00000001
+  ...
+
+[\\data0\cj187]
+  m_tree.cjd  attr 00000001
+  m_wct.cjd  attr 00000001
+  m_str1.cjt  attr 00000001
+  m_str2.cjt  attr 00000001
+  mae_part.cjt  attr 00000001
+  ms_comp.cjd  attr 00000001
+  ms_dbadd.cjt  attr 00000001
+  main.gra  attr 00000001
+  mfg_sidx.cjt  attr 00000001
+  m_idx2.cjt  attr 00000001
+  m_idx3.cjt  attr 00000001
+  m_head.cjd  attr 00000001
+  m_idx1.cjt  attr 00000001
+  m_maru.gra  attr 00000001
+  m_sdsidx.cjt  attr 00000001
+  m_sdwidx.cjt  attr 00000001
+  m_off1.cjt  attr 00000001
+  m_off2.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  r_sdwidx.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  soundidc.cbk  attr 00000001
+  tabu2.gra  attr 00000001
+  title.gra  attr 00000001
+  ...
+
+[\\data0\cj148]
+  m_tree.cjd  attr 00000001
+  m_wct.cjd  attr 00000001
+  m_sdsidx.cjt  attr 00000001
+  m_sdwidx.cjt  attr 00000001
+  mae_part.cjt  attr 00000001
+  ms_comp.cjd  attr 00000001
+  ms_dbadd.cjt  attr 00000001
+  main.gra  attr 00000001
+  mfg_sidx.cjt  attr 00000001
+  m_maru.gra  attr 00000001
+  m3_idx2.cjt  attr 00000001
+  m3_off1.cjt  attr 00000001
+  m2_str1.cjt  attr 00000001
+  m3_idx1.cjt  attr 00000001
+  m3_str1.cjt  attr 00000001
+  m_dbadd.cjt  attr 00000001
+  m_head.cjd  attr 00000001
+  m_batu.gra  attr 00000001
+  m_comp.cjd  attr 00000001
+  ms_head.cjd  attr 00000001
+  sonota1.gra  attr 00000001
+  sonota2.gra  attr 00000001
+  sddbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  soundidc.cbk  attr 00000001
+  ...
+
+[\\data0\cj381]
+  mtree.cjd  attr 00000001
+  mtsdsidx.cjt  attr 00000001
+  mtntab.cjt  attr 00000001
+  mtdbadd.cjt  attr 00000001
+  mtidx.cjt  attr 00000001
+  mtsdwidx.cjt  attr 00000001
+  r_sdwidx.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  r_sdsidx.cjt  attr 00000001
+  mwct.cjd  attr 00000001
+  ntab.cjt  attr 00000001
+  mridx.cjt  attr 00000001
+  mrntab.cjt  attr 00000001
+  mrdbadd.cjt  attr 00000001
+  mr2idx.cjt  attr 00000001
+  mr2ntab.cjt  attr 00000001
+  mt1dbadd.cjt  attr 00000001
+  mt2idx.cjt  attr 00000001
+  mt2ntab.cjt  attr 00000001
+  mt2dbadd.cjt  attr 00000001
+  mt1idx.cjt  attr 00000001
+  mt1ntab.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  title.gra  attr 00000001
+  toff.cjt  attr 00000001
+  ...
+
+[\\data0\cj138]
+  main.gra  attr 00000001
+  japidx3.cjt  attr 00000001
+  seiseki.gra  attr 00000001
+  search.gra  attr 00000001
+  japdata3.cjd  attr 00000001
+  japdata2.cjd  attr 00000001
+  japidx2.cjt  attr 00000001
+  japidx1.cjt  attr 00000001
+  seldata3.cjd  attr 00000001
+  seldata2.cjd  attr 00000001
+  title.gra  attr 00000001
+  tabu.gra  attr 00000001
+  seladd2.cjt  attr 00000001
+  seladd1.cjt  attr 00000001
+  seldata1.cjd  attr 00000001
+  seladd3.cjt  attr 00000001
+  japdata1.cjd  attr 00000001
+  dicname.cji  attr 00000001
+    | TOEIC(R) TEST 730 ŒêœbƒeƒXƒg300    
+  dicname.BAK  attr 00000001
+  engdata2.cjd  attr 00000001
+  engdata1.cjd  attr 00000001
+  ansdata2.cjd  attr 00000001
+  ansdata1.cjd  attr 00000001
+  ctguide.gra  attr 00000001
+  ansdata3.cjd  attr 00000001
+  ...
+
+[\\data0\cj030]
+  label.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D...............À0Ì...?ÿ.€.Ï€.....ş.ü....À...˜....ş...÷€...Æ.şy±€...Æ...³....Æ...³....Æ...?€...ÿŸş.3....à...3....0...f.......<....8..şgÿ€............. 
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  main.gra  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  j_tree.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  rjkidx.cjt  attr 00000001
+  rjfkidx.cjt  attr 00000001
+  ...
+
+[\\data0\cj032]
+  off1.cjt  attr 00000001
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  off2.cjt  attr 00000001
+  s_head.cjd  attr 00000001
+  s_dbadd.cjt  attr 00000001
+  s_comp.cjd  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  s_wct.cjd  attr 00000001
+  s_tree.cjd  attr 00000001
+  sddbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj033]
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  j_head.cjd  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  j_comp.cjd  attr 00000001
+  j_tree.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj034]
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  j_head.cjd  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  j_comp.cjd  attr 00000001
+  j_tree.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj031]
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  j_head.cjd  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  j_comp.cjd  attr 00000001
+  j_tree.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj045]
+  kan_lidx.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_comp.cjd  attr 00000001
+  j_btab.cjt  attr 00000001
+  idx2.cjt  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  j_tree.cjd  attr 00000001
+  j_head.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  ...
+
+[\\data0\cj046]
+  kan_tree.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  kan_head.cjd  attr 00000001
+  k_tree.cjd  attr 00000001
+  k_head.cjd  attr 00000001
+  k_dbadd.cjt  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  k_wct.cjd  attr 00000001
+  off1.cjt  attr 00000001
+  str2.cjt  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  soundidc.cbk  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  search.gra  attr 00000001
+  ...
+
+[\\data0\cj452]
+  off1.cjt  attr 00000001
+  main.gra  attr 00000001
+  off2.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  str2.cjt  attr 00000001
+  str1.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sdwidx.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  search.gra  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  kan_head.cjd  attr 00000001
+  gjh16.cjf  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ğIğI.e.éÿÿ..... 
+  gjh24.cjf  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">g‚¢•û</p>  <p class="head(1,3)">1 “ú–{Œê¤ƒ^ƒCŒê‚Ì–{•¶’†(@)‚ª‚ ‚é‰ÓŠ‚Í¤“ü‚êŠ·‚¦‚ª‰Â”\‚È•”•ª‚Å‚·¡“ü‚êŠ·‚¦‚é’PŒê‚Ì—á‚ğ¤(@)‚É“ü‚ê‚Ä¦‚µ‚Ü‚µ‚½¡</p>  <p class="head(1,3)">2 “ú–{Œê‚É‘Î‚µ‚Ä¤ƒ^ƒCŒê–ó‚Æ“¯‚¶ˆÓ–
+  ...
+
+[\\data0\cj106]
+  off2.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  main.gra  attr 00000001
+  r_head.cjd  attr 00000001
+  r_dbadd.cjt  attr 00000001
+  r_comp.cjd  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_wct.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  r_tree.cjd  attr 00000001
+  str2.cjt  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  soundidc.cbk  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  r_wct.cjd  attr 00000001
+  search.gra  attr 00000001
+  ...
+
+[\\data0\cj107]
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  off1.cjt  attr 00000001
+  p_dbadd.cjt  attr 00000001
+  p_comp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  p_head.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  p_wct.cjd  attr 00000001
+  p_tree.cjd  attr 00000001
+  ...
+
+[\\data0\cj108]
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  off1.cjt  attr 00000001
+  p_dbadd.cjt  attr 00000001
+  p_comp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_stab.cjt  attr 00000001
+  kan_list.cjt  attr 00000001
+  p_head.cjd  attr 00000001
+  str1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  soundidc.cbk  attr 00000001
+  str2.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  sdcomp.cjd  attr 00000001
+  p_wct.cjd  attr 00000001
+  p_tree.cjd  attr 00000001
+  ...
+
+[\\data0\cj182]
+  main.gra  attr 00000001
+  kandbadd.cjt  attr 00000001
+  kan_wct.cjd  attr 00000001
+  off1.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  kan_comp.cjd  attr 00000001
+  kan_btab.cjt  attr 00000001
+  j_wct.cjd  attr 00000001
+  kan_head.cjd  attr 00000001
+  kan_tree.cjd  attr 00000001
+  kan_list.cjt  attr 00000001
+  kan_lidx.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  t_tree.cjd  attr 00000001
+  t_head.cjd  attr 00000001
+  t_dbadd.cjt  attr 00000001
+  t_wct.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  soundidc.cbk  attr 00000001
+  search.gra  attr 00000001
+  sdwidx.cjt  attr 00000001
+  ...
+
+[\\data0\cj486]
+  soundidc.cbk  attr 00000001
+  search.gra  attr 00000001
+  sdwidx.cjt  attr 00000001
+  syo_idx2.cjt  attr 00000001
+  syo_idx1.cjt  attr 00000001
+  soundidc.frq  attr 00000001
+  n_wct.cjd  attr 00000001
+  n_tree.cjd  attr 00000001
+  n_list.cjt  attr 00000001
+  sdsidx.cjt  attr 00000001
+  sddbadd.cjt  attr 00000001
+  sdcomp.cjd  attr 00000001
+  syo_idx3.cjt  attr 00000001
+  title.gra  attr 00000001
+  tai_str1.cjt  attr 00000001
+  tai_off1.cjt  attr 00000001
+  you_idx1.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  syo_str1.cjt  attr 00000001
+  syo_off2.cjt  attr 00000001
+  syo_off1.cjt  attr 00000001
+  tai_idx2.cjt  attr 00000001
+  tai_idx1.cjt  attr 00000001
+  syo_str2.cjt  attr 00000001
+  ...
+
+[\\data0\cj022]
+  kaoff.cjt  attr 00000001
+  kaidx.cjt  attr 00000001
+  katree.cjd  attr 00000001
+  kastr.cjt  attr 00000001
+  kahead.cjd  attr 00000001
+  k2aidx.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  kadbadd.cjt  attr 00000001
+  kacomp.cjd  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  kbtab.cjt  attr 00000001
+  kawct.cjd  attr 00000001
+  kstab.cjt  attr 00000001
+  kdbadd.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ìUìU.a.Àì^ì^.e.Éìcìc.i.Îìkìk.o.Öìnìn.u.Úìsìvss.ß.a.à.a.á.a.âìxìx.a.äì{ì~.c.ç.e.è.e.é.e.êì€ì€.e.ëì‚ì„.i.í.i.î.i.ïì†ì†.N.ñìˆì‰.o.ó.o.ôì‹ì‹.o.öìì.u.ù.u.ú.u.û.u.üì”ì•oe.Œoe.œÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,171278,16384  kacomp.cjd,142835,32768  adbadd.cjt,0,3,3311  abtab.cjt,0,2,3311  kdbadd.cjt,0,3,3311  kbtab.cjt,0,2,3290  kstab.cjt,0,2,3290  k2aidx.cjt,0,2,3290  kadbadd.cjt,0,3,206  kaidx.cjt,0,2,7  kaoff.cjt,0,2,6  kastr.cjt,0,-1
+  gaijiz24.cjf  attr 00000001
+  gaijiz16.cjf  attr 00000001
+  dicname.cji  attr 00000001
+    | ¢ŠE‚Ì—¿—¥ƒƒjƒ…[«“T    
+  adbadd.cjt  attr 00000001
+  abtab.cjt  attr 00000001
+  ...
+
+[\\data0\cj317]
+  krtab.cjt  attr 00000001
+  kstab.cjt  attr 00000001
+  kidx.cjt  attr 00000001
+  kdbadd.cjt  attr 00000001
+  key.cjt  attr 00000001
+  label.gra  attr 00000001
+  off2.cjt  attr 00000001
+  off3.cjt  attr 00000001
+  off1.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D............ ........ Á€..0.. Á€.À0.?ğÁü..ÿ€.0ÁƒŒ..1€.0Áƒ...1€.0Á‡Œ..1€.0ÁŒØ..1€.`Á€x..1€.`.€0..1€.À..`..a€.€..À..a€....ÿğÁ€..x....‡............. 
+  main.gra  attr 00000001
+  icon24.gra  attr 00000001
+  idx1.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œƒuƒŠƒ^ƒjƒJ‘Û‘å•S‰È–“T ¬€–Ú“dq«‘”ÅƒBritannica(R)„û˜^”:–ñ154,000€–Ú Ê^¥ƒCƒ‰ƒXƒg¥}”Å‚È‚Ç:–ñ9,400“_</p>  <p class="head(3,3)">(C)2009 Britannica Japan Co.,Ltd. / Encyclop&F1E6;dia Britannic
+  head.cjd  attr 00000001
+  idx2.cjt  attr 00000001
+  k2dba.cjt  attr 00000001
+  kbtab.cjt  attr 00000001
+  idx5.cjt  attr 00000001
+  idx3.cjt  attr 00000001
+  idx4.cjt  attr 00000001
+  tree.cjd  attr 00000001
+  trie.cjt  attr 00000001
+  title.gra  attr 00000001
+  ...
+
+[\\data0\cj185]
+  mok_idx1.cjt  attr 00000001
+  main.gra  attr 00000001
+  j_wct.cjd  attr 00000001
+  mok_off1.cjt  attr 00000001
+  mok_idx3.cjt  attr 00000001
+  mok_idx2.cjt  attr 00000001
+  j_tree.cjd  attr 00000001
+  j_comp.cjd  attr 00000001
+  j_btab.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  j_stab.cjt  attr 00000001
+  j_head.cjd  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  search.gra  attr 00000001
+  nen_str2.cjt  attr 00000001
+  nen_str1.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  title.gra  attr 00000001
+  nen_off2.cjt  attr 00000001
+  mok_str2.cjt  attr 00000001
+  mok_str1.cjt  attr 00000001
+  mok_off2.cjt  attr 00000001
+  nen_off1.cjt  attr 00000001
+  nen_idx2.cjt  attr 00000001
+  ...
+
+[\\data0\cj018]
+  search1.gra  attr 00000001
+  search2.gra  attr 00000001
+  rtab.cjt  attr 00000001
+  search.gra  attr 00000001
+  sjstr.cjt  attr 00000001
+  teda.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  kfkoff.cjt  attr 00000001
+  kfkstr.cjt  attr 00000001
+  key.cjt  attr 00000001
+  kfkidx.cjt  attr 00000001
+  labeldic.cji  attr 00000001
+    | .D.................€......Çúÿï.ø.. .€.o...9 ...o..0lÀ...Ï.0ğÆ.ÿ...#±ƒ.`....n3..`8...À2.€`ø.. €0.Àc˜....0.`À.0...0.0À.0..€0..€.`..€0....À............. 
+  main.gra  attr 00000001
+  kkidx.cjt  attr 00000001
+  label.gra  attr 00000001
+  tree.cjd  attr 00000001
+  trie.cjt  attr 00000001
+  tidx.cjt  attr 00000001
+  title.gra  attr 00000001
+  tywtab.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tyrtab.cjt  attr 00000001
+  tywidx.cjt  attr 00000001
+  thidx3b.cjt  attr 00000001
+  ...
+
+[\\data0\cj135]
+  j_idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  j_idx2.cjt  attr 00000001
+  j_idx4.cjt  attr 00000001
+  j_idx3.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  guide11.htm  attr 00000001
+    | <html>  <body>  <p class="list(3,3)">@‚·‚Å‚Éæi‘‚Ìˆæ‚É’B‚µ¤‰•ª‚Ì‘Û“IŠˆ“®‚ªŠú‘Ò‚³‚ê‚Ä‚¢‚é‚í‚ª‘‚Í¤¡Œã‚ ‚ç‚ä‚é–Ê‚ÅŠO‘‚Æ‚ÌŠÖŒW‚ğ‚³‚ç‚É[‚ß¤‰e‹¿—Í‚ğ‚¢‚Á‚»‚¤‹­‚ß‚Ä‚¢‚­‚Æl‚¦‚ç‚ê‚é¡‚±‚ê‚É‚Æ‚à‚È‚Á‚Ä¤“ú–{‚ÆŠO‘‚Æ‚ÌŠÔ‚É‚¢‚ë‚¢‚ë‚ÈŒë‰ğ‚â–€C‚ª
+  guide10.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚µ‚ª‚«</p>  <p class="list(3,3)">@‚±‚Ì–{‚Í‚à‚Æ‚à‚ÆV“ú–{»èc‚Ì]‹Æˆõ‚Ì‚½‚ß‚É·•M¥•ÒW‚µ‚½‚à‚Ì‚Å‚ ‚é¡</p>  <p class="list(3,3)">@“ú–{‚Ì‘½‚­‚ÌŠé‹Æ‚Æ“¯‚¶‚æ‚¤‚É¤“–Ğ‚É‚¨‚¢‚Ä‚à¤ğ¡‘Û‰»‚Ìi“W‚ª’˜‚µ‚­¤‘
+  guide20.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">·•M¥•ÒW‚ÉÛ‚µ‚Ä—¯ˆÓ‚µ‚½“_</p>  <p class="list(1,3)">1)Še€–Ú‚Ì‰ğà‚Í–“T“I‚È‚à‚Ì‚Å‚Í‚È‚­¤˜b‘è‚Ìˆê—á‚ğ¦‚µ‚½‚à‚Ì‚Å‚ ‚é¡‹ï‘Ì“I‚È—á‚â‹qŠÏ“I‚Èƒf[ƒ^‚ğ‚Å‚«‚é‚¾‚¯ˆø—p‚µ‚Ä¤ŠO‘‚Æ‚Ì‘Î”ä¥ŠÖ˜A«‚É‚Â‚¢‚Äq‚×‚é‚È‚
+  head.cjd  attr 00000001
+  guide30.htm  attr 00000001
+  search.gra  attr 00000001
+  main.gra  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  j_str3.cjt  attr 00000001
+  j_off2.cjt  attr 00000001
+  j_off1.cjt  attr 00000001
+  j_off3.cjt  attr 00000001
+  j_str2.cjt  attr 00000001
+  j_str1.cjt  attr 00000001
+  guide00.htm  attr 00000001
+  e_idx4.cjt  attr 00000001
+  e_idx3.cjt  attr 00000001
+  ...
+
+[\\data0\cj332]
+  main.gra  attr 00000001
+  search.gra  attr 00000001
+  sidx1.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  kidx1.cjt  attr 00000001
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  sidx2.cjt  attr 00000001
+  soff1.cjt  attr 00000001
+  sstr1.cjt  attr 00000001
+  head.cjd  attr 00000001
+  dicname.cji  attr 00000001
+    | “ú–{‘Œ›–@    
+  fileinfo.cji  attr 00000001
+    | comp.cjd,7579,2048  dbadd.cjt,0,3,105  kidx1.cjt,0,2,2  sidx1.cjt,0,2,12  sidx2.cjt,0,2,103  soff1.cjt,0,2,11  sstr1.cjt,0,-1,64  
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  brwstbl.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  guide00.htm  attr 00000001
+  guide01.htm  attr 00000001
+  guide02.htm  attr 00000001
+  gaijih16.cjf  attr 00000001
+  gaijih24.cjf  attr 00000001
+  gaijih48.cjf  attr 00000001
+  ...
+
+[\\data0\cj112]
+  kin_idx1.cjt  attr 00000001
+  kyu_idx1.cjt  attr 00000001
+  main.gra  attr 00000001
+  kat_idx1.cjt  attr 00000001
+  hok_idx1.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  search.gra  attr 00000001
+  tyb_idx1.cjt  attr 00000001
+  tyg_idx1.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sik_idx1.cjt  attr 00000001
+  title.gra  attr 00000001
+  toh_idx1.cjt  attr 00000001
+  figidx.cjt  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,56065,8192  dbadd.cjt,0,3,47  hok_idx1.cjt,0,2,1  kat_idx1.cjt,0,2,7  kin_idx1.cjt,0,2,7  kyu_idx1.cjt,0,2,8  sik_idx1.cjt,0,2,4  toh_idx1.cjt,0,2,6  tyb_idx1.cjt,0,2,9  tyg_idx1.cjt,0,2,5  figdat.cjt,0,-1,198749  figidx.cjt,0,3,95
+  gjb16.cjf  attr 00000001
+  figdat.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  dicname.cji  attr 00000001
+    | “s“¹•{Œ§¬–“T    
+  gjb24.cjf  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;“s“¹•{Œ§¬–“T&F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  <Input Type="radio" Name="guide" Value="guide01.htm" Checked>’˜ìŒ <br>  </form>  <br>  <p class="head(3,3)">íœƒL[‚ÅƒKƒCƒ
+  guide01.htm  attr 00000001
+  ...
+
+[\\data0\cj361]
+  head1.cjd  attr 00000001
+  guide06.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ”‚¦•û‚Ì«“Tƒ¬ŠwŠÙ„û˜^”:–ñ4,600Œê(1Í)/–ñ600Œê(2Í)</p>  <p class="head(3,3)">(C)Asako Iida 2004</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Name="gui
+  head2.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  headc.cjd  attr 00000001
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">’˜Ò¥ŠÄC¥‹¦—Í</p>     <p class="head(1,1)">&F979;’˜Ò&F97A;</p>  <p class="head(3,3)">”Ñ“c ’©q(‚¢‚¢‚¾ ‚ ‚³‚±)</p>  <p class="head(3,3)">1969”N¤“Œ‹“s¶‚Ü‚ê¡“Œ‹—q‘åŠw¤Œcœä‹`m‘åŠw‘åŠw‰@‚ğŒo‚Ä¤1999”N¤
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‚Í‚¶‚ß‚É</p>  <p class="head(3,3)">@“ú–{Œê‚Å‚à‚Ì‚ğ”‚¦‚éÛ¤Œ´‘¥‚Æ‚µ‚Ä•”Œ‚â’PˆÊ‚ª•K—v‚É‚È‚è‚Ü‚·¡“ú–{Œê‚É‚Í¤¢1–{(<font size="1">‚¢‚Á‚Û‚ñ</font>)£¢1ŒÂ(<font size="1">‚¢‚Á‚±</font>)£¢1‘ä(<font size="1">‚
+  guide00.htm  attr 00000001
+  guide02.htm  attr 00000001
+  guide04.htm  attr 00000001
+  guide03.htm  attr 00000001
+  treec.cjd  attr 00000001
+  tree2.cjd  attr 00000001
+  wct1.cjd  attr 00000001
+  wctc.cjd  attr 00000001
+  wct2.cjd  attr 00000001
+  tree1.cjd  attr 00000001
+  idxc.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  main.gra  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  dbadd2.cjt  attr 00000001
+  dbadd1.cjt  attr 00000001
+  dbaddc.cjt  attr 00000001
+  ...
+
+[\\data0\cj111]
+  kos_idx1.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  kos_idx2.cjt  attr 00000001
+  kos_str1.cjt  attr 00000001
+  kos_off1.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‚İ‚ñ‚È‚Å‘Œê«“T!ƒ‘åCŠÙ‘“X„û˜^”:–ñ1300Œê</p>  <p class="head(3,3)">(C)Kitahara Yasuo, Taishukan, 2006</p>  <p class="head(1,3)">¦4ƒRƒ}ƒ}ƒ“ƒK‚Æ¤ƒLƒƒƒ“ƒy[ƒ“•ñ‚Íœ‚­¡</p>  <Form Method="post" Ac
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">—ª†¥‹L†ˆê——</p>  <p class="head(3,3)">&F151; “¯‹`Œê<br>&F14F; —Ş‹`Œê<br>&F14E; ”½‘ÎŒê<br>&F150; ”h¶Œê<br>&F341; ¢‚à‚Á‚Æ–¾‹¾£ˆÏˆõ‰ï‚Ì’‹L<br>Ÿ‚«‚½‚Í‚ç ŠÄCÒ¥–kŒ´•Û—Y‚É‚æ‚é•]Œ¾</p>  <form method="post
+  gyo_idx1.cjt  attr 00000001
+  hou_idx1.cjt  attr 00000001
+  head.cjd  attr 00000001
+  main.gra  attr 00000001
+  wak_idx2.cjt  attr 00000001
+  wak_idx1.cjt  attr 00000001
+  wak_off1.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  wak_str1.cjt  attr 00000001
+  tree.cjd  attr 00000001
+  nit_idx1.cjt  attr 00000001
+  net_idx1.cjt  attr 00000001
+  ono_idx1.cjt  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  fileinfo.cji  attr 00000001
+  ...
+
+[\\data0\cj113]
+  mok_idx1.cjt  attr 00000001
+  mok_idx2.cjt  attr 00000001
+  main.gra  attr 00000001
+  icon24.gra  attr 00000001
+  key_idx1.cjt  attr 00000001
+  mok_off1.cjt  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  title.gra  attr 00000001
+  mok_str1.cjt  attr 00000001
+  search.gra  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,34061,4096  dbadd.cjt,0,3,171  key_idx1.cjt,0,2,66  mok_idx1.cjt,0,2,12  mok_idx2.cjt,0,2,105  mok_off1.cjt,0,2,11  mok_str1.cjt,0,-1,110  
+  gjh16.cjf  attr 00000001
+  dicname.cji  attr 00000001
+    | ƒAƒƒŠƒJ—¯Šw100‚Ì”à    
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  gjh24.cjf  attr 00000001
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œƒAƒƒŠƒJ—¯Šw100‚Ì”àƒƒŠƒƒP[ƒVƒ‡ƒ“¥ƒCƒ“ƒ^[ƒiƒVƒ‡ƒiƒ‹„û˜^”:171€–Ú</p>  <p class="head(3,3)">(C)Relocation International, Inc.</p>  <p class="head(1,3)">¦‘Ğ”Å‚Ís”Ì‚³‚ê‚Ä‚¨‚è‚Ü‚¹‚ñ¡</p>  <Form M
+  gjh48.cjf  attr 00000001
+  guide00.htm  attr 00000001
+
+[\\data0\cj051]
+  idx1.cjt  attr 00000001
+  idx2.cjt  attr 00000001
+  main.gra  attr 00000001
+  head.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  icon24.gra  attr 00000001
+  title.gra  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  off2.cjt  attr 00000001
+  search.gra  attr 00000001
+  str2.cjt  attr 00000001
+  dicname.cji  attr 00000001
+    | Š¥¥‘’Õƒ}ƒi[–“T    
+  fileinfo.cji  attr 00000001
+    | comp.cjd,111927,16384  dbadd.cjt,0,3,157  idx1.cjt,0,1,6  idx2.cjt,0,2,35  off2.cjt,0,2,34  str2.cjt,0,-1,34  
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  brwstbl.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  gaijiz48.cjf  attr 00000001
+  guide00.htm  attr 00000001
+  guide01.htm  attr 00000001
+  gaihenz.cji  attr 00000001
+  gaijiz16.cjf  attr 00000001
+  gaijiz24.cjf  attr 00000001
+
+[\\data0\cj160]
+  mok_str1.cjt  attr 00000001
+  mok_off1.cjt  attr 00000001
+  sak_idx2.cjt  attr 00000001
+  sak_idx1.cjt  attr 00000001
+  main.gra  attr 00000001
+  icon24.gra  attr 00000001
+  mok_idx2.cjt  attr 00000001
+  mok_idx1.cjt  attr 00000001
+  sak_idx3.cjt  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  sak_off2.cjt  attr 00000001
+  sak_off1.cjt  attr 00000001
+  sak_str2.cjt  attr 00000001
+  sak_str1.cjt  attr 00000001
+  icon16.gra  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,36712,4096  dbadd.cjt,0,3,53  mok_idx1.cjt,0,2,9  mok_idx2.cjt,0,2,53  mok_off1.cjt,0,2,8  mok_str1.cjt,0,-1,56  sak_idx1.cjt,0,2,10  sak_idx2.cjt,0,2,131  sak_idx3.cjt,0,2,186  sak_off1.cjt,0,2,9  sak_off2.cjt,0,2,130  sak_str1.cj
+  figidx.cjt  attr 00000001
+  gjb24.cjf  attr 00000001
+  gjb16.cjf  attr 00000001
+  dbadd.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  figdat.cjt  attr 00000001
+  ...
+
+[\\data0\cj351]
+  lbtab.cjt  attr 00000001
+  idxu.cjt  attr 00000001
+  ldbadd.cjt  attr 00000001
+  lcomp.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  idxm.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  ltree.cjd  attr 00000001
+  lhead.cjd  attr 00000001
+  main.gra  attr 00000001
+  lwct.cjd  attr 00000001
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ–â‘è‚È“ú–{Œêƒ‘åCŠÙ‘“X„û˜^”:143€–Ú</p>  <p class="head(3,3)">(C)Kitahara Yasuo &amp; Taishukan, 2004</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Name
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,52926,8192  lcomp.cjd,2767,1024  dbadd.cjt,0,3,143  lbtab.cjt,0,2,261  ldbadd.cjt,0,3,261  idxm.cjt,0,2,35  idxu.cjt,0,2,108  
+  gaijih16.cjf  attr 00000001
+  gaihenz.cji  attr 00000001
+  comp.cjd  attr 00000001
+  brwstbl.cjt  attr 00000001
+  dicname.cji  attr 00000001
+  dbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj423]
+  lbtab.cjt  attr 00000001
+  idxu.cjt  attr 00000001
+  ldbadd.cjt  attr 00000001
+  lcomp.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  idxm.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  ltree.cjd  attr 00000001
+  lhead.cjd  attr 00000001
+  main.gra  attr 00000001
+  lwct.cjd  attr 00000001
+  guide03.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ‘±’e!–â‘è‚È“ú–{Œê ‰½‚ª‹C‚É‚È‚é? ‚Ç‚¤‚µ‚Ä‹C‚É‚È‚é?ƒ‘åCŠÙ‘“X„û˜^”:121€–Ú</p>  <p class="head(3,3)">(C)Kitahara Yasuo & Taishukan,2005</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@
+  gaihenh.cji  attr 00000001
+    | ğ@ğ@.e.éÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,60667,8192  lcomp.cjd,1968,1024  dbadd.cjt,0,3,121  lbtab.cjt,0,2,237  ldbadd.cjt,0,3,237  idxm.cjt,0,2,31  idxu.cjt,0,2,90  
+  gjh16.cjf  attr 00000001
+  gaihenz.cji  attr 00000001
+  comp.cjd  attr 00000001
+  brwstbl.cjt  attr 00000001
+  dicname.cji  attr 00000001
+  dbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj328]
+  idx3.cjt  attr 00000001
+  idx2.cjt  attr 00000001
+  off2.cjt  attr 00000001
+  main.gra  attr 00000001
+  idx1.cjt  attr 00000001
+  head.cjd  attr 00000001
+  guide05.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œŒhŒê‘‚í‚©‚è«“TƒŠwŒ¤‹³ˆço”Å„û˜^”:–ñ270€–Ú</p>  <p class="head(3,3)">(C)GAKKEN 2004</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Name="guide" Value="g
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  title.gra  attr 00000001
+  str3.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  str2.cjt  attr 00000001
+  search.gra  attr 00000001
+  off3.cjt  attr 00000001
+  sidx3.cjt  attr 00000001
+  sidx1.cjt  attr 00000001
+  guide04.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,1)">‘¸ŒhŒê¥Œª÷Œêˆê——(2)</p>  <br>  <p class="head(1,1)">@@ Šî–{@@ |@@@@‘¸ŒhŒê@@@@|@@@@Œª÷Œê@@@@</p>  <p class="head(1,1)">\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\</p
+  fileinfo.cji  attr 00000001
+    | comp.cjd,64851,8192  dbadd.cjt,0,3,266  idx1.cjt,0,2,7  idx2.cjt,0,2,104  idx3.cjt,0,2,142  off2.cjt,0,2,103  off3.cjt,0,2,142  str2.cjt,0,-1,103  str3.cjt,0,-1,142  sidx1.cjt,0,2,2  sidx3.cjt,0,2,124  figdat.cjt,0,-1,12  figidx.cjt,0,3,12 
+  figidx.cjt  attr 00000001
+  gaijib16.cjf  attr 00000001
+  gaihenh.cji  attr 00000001
+  figdat.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  ...
+
+[\\data0\cj395]
+  kou_off1.cjt  attr 00000001
+  kou_idx3.cjt  attr 00000001
+  kou_str1.cjt  attr 00000001
+  kou_off2.cjt  attr 00000001
+  kou_idx2.cjt  attr 00000001
+  j_btab.cjt  attr 00000001
+  icon24.gra  attr 00000001
+  kou_idx1.cjt  attr 00000001
+  j_dbadd.cjt  attr 00000001
+  kou_str2.cjt  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  main.gra  attr 00000001
+  l_head.cjd  attr 00000001
+  l_comp.cjd  attr 00000001
+  l_wct.cjd  attr 00000001
+  l_tree.cjd  attr 00000001
+  icon16.gra  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ÿÿ..... 
+  fileinfo.cji  attr 00000001
+    | comp.cjd,171063,32768  l_comp.cjd,33395,4096  e_dbadd.cjt,0,3,990  dbadd.cjt,0,3,1083  j_btab.cjt,0,2,1095  j_dbadd.cjt,0,3,1095  kou_idx1.cjt,0,2,4  kou_idx2.cjt,0,2,64  kou_idx3.cjt,0,2,1078  kou_off1.cjt,0,2,3  kou_off2.cjt,0,2,63  kou_s
+  gjh16.cjf  attr 00000001
+  gaihenz.cji  attr 00000001
+    | ...äñAğòñBòĞñCññDøñEğsÿÿÿÿÿÿÿÿñAñ@ñCğüñDğîÿÿÿÿñBğ@ÿÿÿÿñAóèñBóĞñCó¡ñDó×ñEò‰ÿÿÿÿñAôpñBòYñCñóñDñòñEñßÿÿÿÿñAñªñEñ¹ÿÿÿÿñCğDñDğ°ñEğ‡ÿÿÿÿñBòxñCònñDòpÿÿÿÿñAñ ñBñ©ñCñ‰ñDñÿÿÿÿñEóËÿÿÿÿñBñcñCñnñDñeÿÿÿÿ.1ñAíd.1ñBëÎ.1ñCí].1ñDìà.1ñEì÷..ÿÿÿÿcj010.......
+  e_dbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj165]
+  j_dbadd.cjt  attr 00000001
+  j_btab.cjt  attr 00000001
+  lst_comp.cjd  attr 00000001
+  j_stab.cjt  attr 00000001
+  head.cjd  attr 00000001
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œƒXƒ|[ƒc—pŒê«“TƒOCĞ„û˜^”:–ñ4,000Œê</p>  <p class="head(3,3)">(C)Shinichi Ogura 2009</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Name="guide" Value=
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  lst_tree.cjd  attr 00000001
+  lst_head.cjd  attr 00000001
+  main.gra  attr 00000001
+  lst_wct.cjd  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">‚±‚Ì«“T‚Ì’ˆÓ“_</p>  <p class="head(3,3)">¡ƒ”‚Ì•\‹L‚Íg‚í‚¸¤ƒos‚Ì‰¹‚Å•\‚µ‚½¡</p>  <p class="head(3,3)">@—á@<b>ƒoƒŒ[ƒ{[ƒ‹</b> [volleyball] @@@@<b>&F97E;ƒ”ƒ@ƒŒ[ƒ{[ƒ‹</b></p>  <p class="head(3,
+  e_dbadd.cjt  attr 00000001
+  e_btab.cjt  attr 00000001
+  gaihenh.cji  attr 00000001
+    | ğ@ğ@.o.oÿÿ..... 
+  fileinfo.cji  attr 00000001
+  comp.cjd  attr 00000001
+  brwstbl.cjt  attr 00000001
+  dicname.cji  attr 00000001
+  dbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj049]
+  icon24.gra  attr 00000001
+  icon16.gra  attr 00000001
+  jbtab.cjt  attr 00000001
+  kdbadd.cjt  attr 00000001
+  jdbadd.cjt  attr 00000001
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;ƒpƒ\ƒRƒ“—pŒê«“T&F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>•\‹L–@<br>  @ <Input Type="radio" Name="guide" Value="gui
+  gjz48.cjf  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">•\‹L–@</p>  <p class="head(1,3)">1.ŒÜ\‰¹‡‚Å‚Í¤‘÷‰¹¥”¼‘÷‰¹‚Í´‰¹‚Æ“¯ˆê‹¤‘£‰¹¥X‰¹‚Í’¼‰¹‚Æ“¯ˆê‹¤’·‰¹•„‚Í¤’¼‘O‚ÌƒJƒ^ƒJƒi•ê‰¹‚ğŒJ‚è•Ô‚·‚à‚Ì‚Æ‚µ‚Ä”z—ñ‚µ‚Ü‚µ‚½¡’†“_‚Í–³‹‚µ‚Ü‚µ‚½¡</p>  <p class="head(1,3)"
+  head.cjd  attr 00000001
+  guide02.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œ“úŒoƒpƒ\ƒRƒ“—pŒê–“T2009ƒ“úŒoBPĞ„û˜^”:–ñ5300€–Ú</p>  <p class="head(3,3)">(C)“úŒoBPĞ</p>  <Form Method="post" Action="casio.cgi">  @@@@@@@@@@@@<Input Type="radio" Name="guide" Value=
+  search.gra  attr 00000001
+  sdbadd.cjt  attr 00000001
+  title.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  lhead.cjd  attr 00000001
+  lcomp.cjd  attr 00000001
+  ltree.cjd  attr 00000001
+  main.gra  attr 00000001
+  lwct.cjd  attr 00000001
+  dbadd.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  dicname.cji  attr 00000001
+  fileinfo.cji  attr 00000001
+  edbadd.cjt  attr 00000001
+  ...
+
+[\\data0\cj329]
+  kcomp.cjd  attr 00000001
+  icon24.gra  attr 00000001
+  khead.cjd  attr 00000001
+  kdbadd.cjt  attr 00000001
+  guide01.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">œASAHI WEEKLY –‰p’PŒê’  ‰pšV•·‚Ì“Ç‚İ•ûƒ’©“úV•·Ğ„û˜^”:–ñ3,000Œê</p>  <p class="head(3,3)">(C)The Asahi Shimbun,2003</p>  <p class="head(1,3)">¦‘Ğ”Å‚Ís”Ì‚³‚ê‚Ä‚¨‚è‚Ü‚¹‚ñ¡</p>  <Form Method=
+  guide00.htm  attr 00000001
+    | <html>  <body>  <p class="head(3,3)">&F979;–‰p’PŒê’ &F97A;</p>  <br>  <Form Method="post" Action="casio.cgi">  @ <Input Type="radio" Name="guide" Value="guide01.htm" Checked>’˜ìŒ <br>  </form>  <br>  <p class="head(3,3)">íœƒL[‚ÅƒKƒC
+  icon16.gra  attr 00000001
+  head.cjd  attr 00000001
+  title.gra  attr 00000001
+  search.gra  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  ktree.cjd  attr 00000001
+  kidx.cjt  attr 00000001
+  main.gra  attr 00000001
+  kwct.cjd  attr 00000001
+  fileinfo.cji  attr 00000001
+    | comp.cjd,109060,8192  kcomp.cjd,21036,1024  dbadd.cjt,0,3,3040  btab.cjt,0,2,3040  kdbadd.cjt,0,3,3  kidx.cjt,0,2,3  
+  dicname.cji  attr 00000001
+  gaihenz.cji  attr 00000001
+  gaihenh.cji  attr 00000001
+  btab.cjt  attr 00000001
+  brwstbl.cjt  attr 00000001
+  dbadd.cjt  attr 00000001
+  comp.cjd  attr 00000001
+  gaijiz12.cjf  attr 00000001
+  ...
+
+[\\data0\cj176]
+  icnsc02.gra  attr 00000001
+  icnsc01.gra  attr 00000001
+  icnsc04.gra  attr 00000001
+  icnsc03.gra  attr 00000001
+  icnot214.gra  attr 00000001
+  icnot211.gra  attr 00000001
+  icnot210.gra  attr 00000001
+  icnot213.gra  attr 00000001
+  icnot212.gra  attr 00000001
+  icnsc11.gra  attr 00000001
+  icnsc10.gra  attr 00000001
+  icnsc13.gra  attr 00000001
+  icnsc12.gra  attr 00000001
+  icnsc09.gra  attr 00000001
+  icnsc06.gra  attr 00000001
+  icnsc05.gra  attr 00000001
+  icnsc08.gra  attr 00000001
+  icnsc07.gra  attr 00000001
+  icnot209.gra  attr 00000001
+  icnot130.gra  attr 00000001
+  icnot129.gra  attr 00000001
+  icnot132.gra  attr 00000001
+  icnot131.gra  attr 00000001
+  icnot128.gra  attr 00000001
+  icnot125.gra  attr 00000001
+  ...
+
+[\\data0\cj197]
+  guide053.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,3)">&F157;ˆÈã‚ğ‘g‡‚í‚¹‚Ä&F0B5;•ÄŒÃ&F0B6;&F0B5;•Ä—ª®&F0B6;&F0B5;‹‘­&F0B6;‚È‚Ç‚Æ‚¢‚¤•\¦‚à—p‚¢‚½¡</p>  <p class="list(3,3)">‚Ü‚½¢å‚É£¢c‚Å‚Í‚µ‚Î‚µ‚Î£¢c‚Å‚Í‚É£¢‚à‚Æ£‚È‚Ç‚ÌŒ¾—t‚à—p‚¢‚Ä,“Á‚É’nˆæ‚²‚Æ‚Ìg—p
+  guide054.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,3)"><b>‚g</b>ê–åŒê</p>  <p class="list(1,3)">&F15A;ê–å“I‚ÈŒê,Œˆ‚Ü‚Á‚½•ª–ì‚Å—p‚¢‚ç‚ê‚éŒê‚Å‚Í,•ª–ì‚ğ&F0B3; &F0B4;‚Å¦‚µ,‘½‚­‚Í—ª†‚ğ—p‚¢‚½(¢ê–å•ª–ì—ªŒê•\£QÆ)¡‚½‚¾‚µ,–óŒê‚©‚ç–¾‚ç‚©‚È‚à‚Ì‚Í•\¦‚ğ—ª‚µ‚½ê‡‚
+  guide051.htm  attr 00000001
+    | <html>  <body>  <p class="list(1,3)"><b>VI</b> Œê‹`¥•¶Œ^•\¦¥Œê–@¥—p—á(2)</p>  <p class="list(1,3)"><b>‚d</b>ƒXƒs[ƒ`ƒŒƒxƒ‹</p>  <p class="list(1,3)">&F156;Œê‚Ìg‚í‚ê‚é’nˆæ,•¶‘Ì,‘ã“I·ˆÙ‚È‚Ç‚ÉŠÖ‚·‚éƒXƒs[ƒ`ƒŒƒxƒ‹‚Í,&F0B5; &F0B6;‚É“ü‚ê‚Ä¦
+  guide052.htm  attr 00000001
+  guide063.htm  attr 00000001
+  guide064.htm  attr 00000001
+  guide061.htm  attr 00000001
+  guide062.htm  attr 00000001
+  guide044.htm  attr 00000001
+  guide032.htm  attr 00000001
+  guide033.htm  attr 00000001
+  guide021.htm  attr 00000001
+  guide031.htm  attr 00000001
+  guide042.htm  attr 00000001
+  guide043.htm  attr 00000001
+  guide034.htm  attr 00000001
+  guide041.htm  attr 00000001
+  guide096.htm  attr 00000001
+  guide101.htm  attr 00000001
+  guide094.htm  attr 00000001
+  guide095.htm  attr 00000001
+  tree.cjd  attr 00000001
+  wct.cjd  attr 00000001
+  guide102.htm  attr 00000001
+  head.cjd  attr 00000001
+  ...
+
+[\\data0\cj198]
+  guide08a.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)">(3)&F3F0;&F542;&F546;&F3F1;&F3EF;&F3ED;</p>  <p class="head(3,3)">ŒÜ’i“®Œ‚ğœ‚­“®Œ‚É‚Í¤‚»‚Ì•¶ŒêŒ`‚ğ&F3F0;—“‚É¦‚·¡VŒê¥‘­Œê‚Å‚ ‚é“®Œ‚Í“K‹X•¶ŒêŒ`‚ğÈ—ª‚·‚é¡</p>  <p class="head(3,3)">@<b>‚ ¥‚¯‚é</b>&F
+  guide08.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)"><b>8</b>Qlî•ñ</p>  <p class="head(1,3)">(1)&F544;&F547;&F548;&F543;&F545;&F3EE;</p>  <p class="head(3,3)">•¶–@“I‚È–•¿‚ğ&F544;—“‚É‰ğà‚·‚é¡“Á‚É¤¢ƒ{[ƒ‹‚ğ‘Å‚Â£¢ƒz[ƒ€ƒ‰ƒ“‚ğ‘Å‚Â£‚È‚Ç¤“®Œ‚ª‚Ç‚Ì‚æ‚¤‚È–¼
+  guide07.htm  attr 00000001
+    | <html>  <body>  <p class="head(1,3)"><b>7</b>—p—á</p>  <p class="head(3,3)">—p—á‚Í¢@£‚É‚æ‚Á‚Ä¦‚·¡</p>  <p class="head(3,3)">ˆê”Ê‚É¤—p—á’†‚ÌŒ©o‚µŒê‚É‘Š“–‚·‚é•”•ª‚Í¢&F345;£‚Å¦‚·¡Šˆ—p‚·‚éŒê‚Í¤Œ©o‚µ‚Æ“¯Œ`‚Ì—p—á(I~Œ`¥˜A‘ÌŒ`‚È‚Ç)‚Í¢\£‚Å¦
+  guide10.htm  attr 00000001
+  guide09.htm  attr 00000001
+  guide08b.htm  attr 00000001
+  guide04.htm  attr 00000001
+  guide03c.htm  attr 00000001
+  guide03b.htm  attr 00000001
+  guide06a.htm  attr 00000001
+  guide06.htm  attr 00000001
+  guide05.htm  attr 00000001
+  sjstr.cjt  attr 00000001
+  sjoff.cjt  attr 00000001
+  sjidx.cjt  attr 00000001
+  wct.cjd  attr 00000001
+  tree.cjd  attr 00000001
+  stab.cjt  attr 00000001
+  guide11a.htm  attr 00000001
+  guide11.htm  attr 00000001
+  guide10a.htm  attr 00000001
+  head.cjd  attr 00000001
+  guide11c.htm  attr 00000001
+  guide11b.htm  attr 00000001
+  gjb24.cjf  attr 00000001
+  ...
+
+END

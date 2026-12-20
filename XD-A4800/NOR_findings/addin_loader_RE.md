@@ -1,83 +1,84 @@
-# Why add-ins bounce — NOR reverse-engineering findings
+# Why add-ins bounce: NOR reverse-engineering findings
 
-Source: XD-A4800 `C104_NOR.BIN` (CY104, 32 MB, sha256 cb4be182…), analysed in Ghidra 11.3.2.
-Processor: **SuperH SH-4, big-endian**, image mapped at **0x80000000** (OS region at NOR 0x260000).
+> **Update 2026-12-20:** parts of this are superseded. See `code_execution_milestone.md`: own code now runs from the SD card through a patched built-in plugin (cj136m), and the plugin ABI and syscall table have been measured on hardware.
 
-## The add-in descriptor the firmware actually reads
 
-Confirmed by tracing the parser, the firmware reads an add-in's metadata exactly as Brett's
-packages provide it:
+Source: XD-A4800 `C104_NOR.BIN` (CY104, 32 MB, sha256 cb4be182…). OS: **PVOS 600**. CPU: SH-4 big-endian,
+image mapped at 0x80000000. Flash: Spansion S29GL256P (256 × 128 KB sectors, from `NOR_Probe/`).
+Addresses are virtual (NOR offset + 0x80000000).
+
+> **Updated 2026-12-20.** The earlier "only built-in/official content can launch (Mechanism 3)" conclusion
+> was wrong and is withdrawn. The ID whitelist and the auth bitmask are ruled out as the gate. Two
+> hypotheses remain open until the **BARE700** and **HL412** device tests are run (see the end).
+
+## What the firmware reads from an add-in (still correct)
+
+Tracing the parser confirms the firmware reads an add-in's metadata exactly as our packages provide it:
 
 - `infodp5.htm` → `dicapl`, `id`, `history`, `kjump`, terminated by `#switch;`
-- `infogt5.htm` → `more_srch`, …, **`addin="ON,<file>.d01"`**, `jp_lang`, …
+- `infogt5.htm` → `more_srch`, …, `addin="ON,<file>.d01"`, `jp_lang`, …
 
-Parser call chain:
-- `FUN_80270b7a` — reads the .htm line by line (0x80 bytes/line), stops at `#`.
-- `FUN_802716bc` — attribute dispatcher #1, keyword table @0x803552fc
-  (gaiji, reference, title, **id**, indication_size, guide, accent, plist, history, kjump, code,
-  **dicapl**, listdis, switch, …).
-- `FUN_80271fc4` — attribute dispatcher #2, keyword table @0x8035534c
-  (more_srch, narrow_srch, order_srch, center, tts_lang, idec_lang, tts_gaiji, plural, **addin**(idx 8),
-  jp_lang, pic_prev, divid_srch, list_idec, …).
+Call chain: `htm_line_reader` (0x80270b7a, 0x80-byte lines, stops at `#`) → `htm_attr_dispatch1`
+(0x802716bc, keyword table 0x803552fc: gaiji, reference, title, **id**, …, **dicapl**, …) and
+`htm_attr_dispatch2` (0x80271fc4, keyword table 0x8035534c: more_srch, …, **addin** = index 8, …).
+File naming (DP5 `infodp5/infogt5`) and CRLF endings are firmware-confirmed correct.
 
-So metadata naming/CRLF is **firmware-confirmed correct** — that is not the problem.
+## Ruled out
 
-## Mechanism 1 — the `addin` handler matches the id against an official whitelist
+### The `addin=ON` ID whitelist is not the gate
+`htm_attr_dispatch2` case 8 (`addin_on_handler`, 0x802721fa) checks the value starts with `ON`, then sets a
+content code (0x401…) only for a hard-coded list of official IDs (TS006–013/015, CF002–010, SG005/013/019,
+IW001/002, JT015, CI001–003, OB020). It never stores or opens the `.d01` file name.
 
-In `FUN_80271fc4`, case 8 (`addin`):
-1. `strncmp(value, "ON", 2)` — i.e. "is the add-in on?". Passes for `ON,hello.d01`.
-2. Then it compares the add-in's **id** (RAM @0x8c106076) against a **hardcoded list of official
-   Casio add-in product codes** and sets a content-type field (@0x8c1060f8):
+**Device test:** the same add-in installed four times with `id` = HELLO, **TS008**, **CF002** and **SG005**
+bounced identically. A whitelisted ID doesn't help, so this list isn't what stops homebrew.
 
-   `TS006 TS007 TS008 TS009 TS010 TS011 TS012 TS013 TS015  CF002–CF010  SG005 SG013 SG019
-    IW001 IW002  JT015  CI001 CI002 CI003  OB020`
+### The auth-file bitmask is not a launch gate
+`build_auth_presence_bitmask` (0x8026c604) probes `authinfo.inf`, `admini.inf`, `user.inf`, `cdauth.inf` and
+`SOUND\sound.inf` (+0x1000 each). Following its result shows it feeds free-space accounting, not launching.
 
-3. If the id matches none — which is the case for `HELLO`, `NDIAG`, `NDUMP` — it falls through to a
-   **default handler** `FUN_8027263c(0x194)` and the content-type is left unrecognised.
+### "There is no generic loader" (old Mechanism 3) was wrong
+The old note said the firmware only ever opens two hardcoded app `.d01`s (`kaiso.d01`, `song.d01`), so homebrew
+could never run. Those two paths are real, but they belong to the separate built-in KAISO/SONG apps. Items are
+actually launched through a **dynamic plugin loader**, which a brain-hackers contributor also confirmed (there
+is no fixed "built-in programs only" table):
 
-Homebrew ids never appear in this list, so every one of Brett's add-ins takes the unrecognised path.
+- The built-in plugins (93 files: `cjNNNm`, `capNNN`, `dapNNN`, `ds1000`) live in the internal `sys0` file
+  system (NOR 0x460000–0xEA8000) as `\\sys0\sys_bin\<name>.dca`. They use **the same `CASIODICPLUGIN10`
+  format as `hello.d01`**: code at 0x70000000, RAM at 0x74000000, 8 KB-aligned images.
+- `launch_select_plugin` (0x8026e3ec) picks the plugin:
+  1. If the item's record names a plugin, it uses that. Built-in dictionaries get theirs from
+     `modelcfg.bin` (NOR 0x463000), e.g. `cj010` → `cap004`.
+  2. Otherwise it looks up the item's **content code** in `content_code_plugin_table` (0x8036bb10,
+     62 entries of `{u16 code; char name[8]}`) and opens `\\sys0\sys_bin\<name>.dca`.
+  3. If the code isn't in the table it returns −1 and nothing runs.
 
-## Mechanism 2 — an authorization/presence bitmask
+## Open hypotheses (pending device tests)
 
-`FUN_8026c604` builds a flags word by probing, on the internal drive:
-`authinfo.inf`, `admini.inf`, `user.inf`, `cdauth.inf`, `SOUND\sound.inf` — +0x1000 per file present.
-`authinfo.inf` is referenced throughout the add-in subsystem (0x8026xxxx, 0x80303xxx).
-If the launch path requires bits that libexword's `dict install` doesn't set up, the add-in bounces.
+**H1: the content-code table has no 0x700.** `dicapl="700"` (what every homebrew add-in uses) sets content
+code 0x700. Verified against the dump: the table runs 0x000 … 0x421 plus 0x1000 and has **no 0x700 entry**,
+while `0x412` → `dap412`. Under H1 a 700 add-in never gets a plugin to run, which would produce the instant bounce.
 
-## Mechanism 3 — the decisive one: there is no generic ".d01 by name" loader
+**H2: the plugin loads, then exits early.** The contributor names the loader's header checks:
+`CASIODICPLUGIN10` magic, and `*(short*)(hdr+0x22) == 0`. Our `.d01`s pass both. They also name a
+**syscall returning −2** as a common early-exit cause. Under H2 our code does get control, but a syscall
+(e.g. a libdataplus call in HELLO) fails on this OS and the plugin returns at once, which looks the same on screen.
 
-Searching every `.d01` string reference in the OS, the firmware only ever opens/manages **two**
-application `.d01` files, both hardcoded:
-- `\\drv0\KAISO\_CONTENT\kaiso.d01`
-- `\\drv0\SONG\_CONTENT\song.d01`
+H1 and H2 also conflict a little: the table walk is static, and the contributor describes loading as dynamic.
+Both could be true if something else maps code 0x700 at run time. That hasn't been found in the image.
 
-(the built-in KAISO and SONG apps). **No code opens an add-in's own `.d01`** (e.g. `hello.d01`)
-using the filename from the `addin="ON,hello.d01"` attribute. The `addin` handler (case 8) does not
-store/use that filename to open a file — it only checks the value starts with `ON` and classifies the
-item by its **id** against the official-product whitelist.
+### Tests that decide it
+| Test | Package | If it… | Then |
+|------|---------|--------|------|
+| **BARE700** | `_archive/NOR_Dumper/addin_test/BR700` (`dicapl="700"`, a plugin that uses **no syscalls**) | shows colour bars / "ADD-IN 700 RAN" (or pauses ~10 s) | 700 add-ins **do** load → **H2** (syscalls were the problem) |
+| | | bounces instantly | supports **H1** → run HL412 |
+| **HL412** | `_archive/NOR_Patch/addin/HL412` (`dicapl="412"`, no `addin=`) | does anything other than the instant bounce | **H1 confirmed**: the code→plugin table is the gate |
+| | | bounces instantly | H1 is wrong, so **don't patch**: re-trace `launch_select_plugin` |
 
-Caveat: a path *built at runtime* (e.g. `sprintf("\\drv0\\%s\\_CONTENT\\…", id)`) would not show up as
-a static string, so Mechanism 3 is strongly suggestive but not 100% proven by string search alone.
+If H1 is confirmed, the route is the one in `firmware_patch_scoping.md` / `NOR_Patch/`: replace the unused
+built-in `dap412.dca` (NOR 0xE02000, inside the single 128 KB erase sector 0xE00000) with our own plugin and
+launch it with `dicapl="412"`.
 
-## Working conclusion
-
-This firmware generation (CY104 / CY163 / CY425, OS 2010–2012) recognises an item as a runnable app
-only when it maps to known **official content** — by id (TS###/CF###/SG###/IW###/JT###/CI###/OB###,
-or the KAISO/SONG app slots). A homebrew add-in with id `HELLO`/`NDIAG`/`NDUMP` is parsed and listed
-in 本体保存, but at launch it is unrecognised: it takes a default path with no valid app/content to load,
-so it flashes 読み込み中です and returns. The "drop a `.d01` and point `addin=` at it" model that
-brain-hackers' exword-template assumes does not appear to be honoured on these units — which fits the
-observed universal bounce across all three models and third-party HELLO alike.
-
-## How to reach 100% certainty
-1. **Emulation (definitive):** run the launch path in Unicorn SH-4 (ROM already imports as
-   SuperH4:BE:32, base 0x80000000), feeding the HELLO add-in's files via stubbed file syscalls, and
-   watch which `return 0xffffffff` fires / confirm no add-in `.d01` is opened. Bigger setup.
-2. **On-device id test (fast):** repackage one add-in with its `id` set to a whitelisted official code
-   (or install it into the KAISO/SONG slot) on the empty XD-D4850 and see if it gets past 読み込み中です.
-3. Cross-check against a dictdump image where homebrew is *confirmed* working, and diff the path.
-
-## Next steps
-Awaiting Brett's steer on 1 vs 2. Decompiles saved in container `/home/user/decomp`.
-
-Tooling: Ghidra project at container `/home/user/ghidra_proj` (exword), decompiles in `/home/user/decomp`.
+## Tooling
+Ghidra 11.3.2, `SuperH4:BE:32:default`, base 0x80000000. All names above are applied by
+`Apply_Exword_A4800_Annotations.py` from `exword_symbols.json`.

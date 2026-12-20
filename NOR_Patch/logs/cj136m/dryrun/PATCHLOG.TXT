@@ -1,0 +1,18 @@
+NOR Patch v1.1 - DRY RUN (never writes flash)
+BIOS CRC B4E2DDED  R header: CASIODICS04R C104
+Target cj136m.dca at 0x04A8000, 0x05A4C bytes, sector 0x04A0000
+  sector CRC outside slot 2FD3429E (matches dump), whole 0F6AE9B5
+  slot header: CASIODICPLUGIN10cj136m
+  init 8000C3A0     open 8000C3F0
+  close 8000C442     read 8000C476
+  mount 8000B114     fat_open 8000999C
+  sd_read 8000C6A0     sd_write 8000C834
+  SD flags at 0x8C0051C5 / 0x8C0051DC
+open PATCH.BIN -> 0
+  PATCH.BIN 1948 bytes, name bare412., CRC 8E3523F9
+New sector CRC F883E11D
+  sector 0: sig 55AA  MBR, partition 1 type 0x0B at sector 8192
+  FAT32: 64 sect/cluster, data starts at sector 16384
+  FAT: PATCHLOG.BIN cluster 22923 = sector 1483328 (tag OK)
+Backup of sector 0x04A0000 saved to PATCHLOG.BIN, CRC 0F6AE9B5
+DRY RUN OK: all checks passed. Flash NOT touched.

@@ -1,0 +1,6 @@
+create   FFFFFFF5
+open(w)  FFFFFFF2
+open(r)  FFFFFFFF
+delete   FFFFFFF5
+gone?    FFFFFFFF
+RESULT NOT WRITABLE

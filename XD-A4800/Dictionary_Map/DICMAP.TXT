@@ -1,0 +1,33 @@
+EXWORD MAPPER v1 (XD-A4800)
+
+[\\drv0]
+  sys_bak  attr 00000005
+  maintch.wrk  attr 00000001
+  fav.inf  attr 00000001
+  authinfo.inf  attr 00000001
+  linecd.inf  attr 00000001
+  SOUND  attr 00000005
+  CASIOTXT  attr 00000005
+  drvvewer.inf  attr 00000001
+  lngfile.inf  attr 00000001
+  data  attr 00000005
+  ostudy  attr 00000005
+  stdy0  attr 00000005
+  hyaku  attr 00000005
+  numplace  attr 00000005
+  pic  attr 00000005
+  notedata  attr 00000005
+  line3.inf  attr 00000001
+  aozsiori.inf  attr 00000001
+  jpush.wrk  attr 00000001
+  jlpush.wrk  attr 00000001
+  admini.inf  attr 00000001
+  user.inf  attr 00000001
+  BR700  attr 00000005
+  HL412  attr 00000005
+  siorivi.inf  attr 00000001
+
+[\\sys0]
+  (findfirst 0000001C)
+
+END

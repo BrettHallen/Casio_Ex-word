@@ -1,6 +1,6 @@
 {
  "schema": "exword-nor-annotations/1",
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "image": {
   "model": "XD-A4800",
   "code": "C104",
@@ -9,23 +9,17 @@
   "arch": "SuperH SH-4",
   "endian": "big",
   "base_vaddr": 2147483648,
-  "mapping": "NOR offset = vaddr - 0x80000000"
+  "mapping": "NOR offset = vaddr - 0x80000000",
+  "os": "PVOS 600",
+  "flash": "Spansion S29GL256P, 256 x 128 KB uniform sectors, 32-byte write buffer"
  },
  "regions": [
   {
    "nor_start": 0,
-   "nor_end": 7491,
+   "nor_end": 131072,
    "vaddr": 2147483648,
-   "name": "boot_vectors",
-   "desc": "SH-4 reset/boot vectors + early boot (maps 0x80000000)",
-   "src": "B"
-  },
-  {
-   "nor_start": 12288,
-   "nor_end": 87808,
-   "vaddr": 2147495936,
-   "name": "bios_code",
-   "desc": "BIOS / boot ROM code block - SD+FAT driver, raw block I/O live here",
+   "name": "bios",
+   "desc": "BIOS (never write): boot vectors, R-header check, boot decision, SD/USB OS-update mode, SD+FAT driver",
    "src": "B"
   },
   {
@@ -33,87 +27,95 @@
    "nor_end": 131072,
    "vaddr": 2147614592,
    "name": "hdr_R_container",
-   "desc": "Container descriptor 'CASIODICS04R C104' magic 0x55aaaa55, image size 0x02000000",
+   "desc": "'CASIODICS04R C104' root header, magic 0x55aaaa55, image size 0x02000000; BIOS checks it at boot",
    "src": "S"
   },
   {
    "nor_start": 131072,
-   "nor_end": 1277952,
+   "nor_end": 2468220,
    "vaddr": 2147614720,
-   "name": "region_B_bios_pkg",
-   "desc": "'CASIODICS04B C104' BIOS package: OS ptr 0x260000, BIOS date 2009/12/21",
+   "name": "image_B_base",
+   "desc": "'CASIODICS04B C104' base system, runs at 0x80020080, size 0x23a8fc: PVOS 600 kernel, Test Menu, NOR flash driver",
    "src": "S"
   },
   {
-   "nor_start": 1277952,
-   "nor_end": 2490368,
-   "vaddr": 2148761600,
-   "name": "region_patch_plugin",
-   "desc": "PATCH01 @0x1380ec, first PLUGIN10 @0x138ce4, PVOS600 @0x13dc34, 2nd ADDIN-loader stub @0x13db54",
+   "nor_start": 548132,
+   "nor_end": 549680,
+   "vaddr": 2148031780,
+   "name": "flash_driver_blob",
+   "desc": "Casio NOR (Spansion/AMD) driver, copied to RAM 0x8c003000 before use (Test Menu ROM ERASE/WRITE)",
+   "src": "B"
+  },
+  {
+   "nor_start": 1301556,
+   "nor_end": 1301600,
+   "vaddr": 2148785204,
+   "name": "pvos600_marker",
+   "desc": "'CASIOPVOS600' / 'PVOS60-VALIDAREA' kernel marker",
    "src": "S"
   },
   {
    "nor_start": 2490368,
    "nor_end": 3798718,
    "vaddr": 2149974016,
-   "name": "region_A_os",
-   "desc": "'CASIODICS04A C104 SH-NEW' v2.2.0 - MAIN OS: all FUN_802xxxxx code + tables",
+   "name": "image_A_app",
+   "desc": "'CASIODICS04A C104 SH-NEW' v2.2.0 application layer: Library, info*.htm parser, plugin launcher",
    "src": "S"
   },
   {
    "nor_start": 3492864,
    "nor_end": 3506176,
    "vaddr": 2150976512,
-   "name": "os_string_tables",
-   "desc": "OS keyword/attribute/path string tables (.ter, .inf, kaiso/song .d01, kw tables)",
+   "name": "app_string_tables",
+   "desc": "Keyword/attribute tables, .ter/.inf names, kaiso/song .d01 paths, attr key string",
    "src": "S"
   },
   {
    "nor_start": 3567360,
-   "nor_end": 3568896,
+   "nor_end": 3569408,
    "vaddr": 2151051008,
-   "name": "os_filename_tables",
-   "desc": "Filename tables: info*.htm list (infodp5/infogt5 @0x3672ed/0x3672f9), auth .inf list",
+   "name": "app_filename_tables",
+   "desc": "info*.htm name table, auth .inf names, \\sys0\\sys_bin\\ + .dca plugin path parts",
+   "src": "S"
+  },
+  {
+   "nor_start": 3586176,
+   "nor_end": 3587452,
+   "vaddr": 2151069824,
+   "name": "app_plugin_tables",
+   "desc": "Official product-ID table (82 x 8 B) then content-code -> plugin table (62 x 10 B, no 0x700)",
    "src": "S"
   },
   {
    "nor_start": 3735552,
    "nor_end": 3742720,
    "vaddr": 2151219200,
-   "name": "os_worldclock_tbl",
-   "desc": "World-clock city/country name table (Dublin, Kabul, ... )",
+   "name": "app_worldclock_tbl",
+   "desc": "World-clock city/country names",
    "src": "S"
   },
   {
    "nor_start": 4587392,
-   "nor_end": 4620288,
+   "nor_end": 4587520,
    "vaddr": 2152071040,
    "name": "hdr_A_L100",
-   "desc": "'CASIODICS04A L100 SH' secondary SH blob header",
+   "desc": "'CASIODICS04A L100 SH' record header, directly before the sys0 file-system contents",
    "src": "S"
   },
   {
-   "nor_start": 4620288,
+   "nor_start": 4587520,
    "nor_end": 15368192,
-   "vaddr": 2152103936,
-   "name": "region_dic_plugins",
-   "desc": "CASIODICPLUGIN10 blocks (cjNNNm) - dictionary engine / font / content plugin modules",
+   "vaddr": 2152071168,
+   "name": "sys0_filesystem",
+   "desc": "Internal sys0 file system: modelcfg.bin, fonts, 93 built-in plugins (cjNNNm/capNNN/dapNNN/ds1000 .dca)",
    "src": "S"
   },
   {
-   "nor_start": 11426064,
-   "nor_end": 11427840,
-   "vaddr": 2158909712,
-   "name": "updadn_loader_area",
-   "desc": "Test-Menu OS-UPDATE / UPDADN loader: 'CASIO CY10x ADDIN...' + load 0x8c18ff80 / entry 0x8c190000",
-   "src": "S"
-  },
-  {
-   "nor_start": 11703644,
-   "nor_end": 11706368,
-   "vaddr": 2159187292,
-   "name": "pvos600_module",
-   "desc": "Second CASIOPVOS600 module",
+   "nor_start": 14680064,
+   "nor_end": 14811136,
+   "vaddr": 2162163712,
+   "name": "sector_dap412",
+   "desc": "128 KB erase sector holding dap412.dca (0xe02000, 96 KB): the NOR Patch target slot",
    "src": "S"
   },
   {
@@ -121,18 +123,42 @@
    "nor_end": 18292736,
    "vaddr": 2165776352,
    "name": "ui_msg_resource",
-   "desc": "SJIS UI message resource blob; 0x1171FE0 = 'yomikomi-chuu desu' loading banner",
+   "desc": "SJIS UI message resource; 0x1171fe0 = 'yomikomi-chuu desu' loading banner",
    "src": "S"
   }
  ],
  "symbols": [
+  {
+   "vaddr": 2147484038,
+   "nor_off": 390,
+   "kind": "label",
+   "name": "bios_check_R_header",
+   "src": "R",
+   "comment": "BIOS: checks 'CASIODICS04'+'R' + 126-byte sum at 0x1FF80; failure -> OS-update mode."
+  },
+  {
+   "vaddr": 2147485680,
+   "nor_off": 2032,
+   "kind": "label",
+   "name": "bios_boot_decide",
+   "src": "R",
+   "comment": "BIOS boot: enter OS-update mode if R header bad or retained flag 0xFD800420 == 0xCA04."
+  },
+  {
+   "vaddr": 2147511010,
+   "nor_off": 27362,
+   "kind": "func",
+   "name": "bios_osupdate_mode",
+   "src": "B",
+   "comment": "BIOS SD/USB OS-update mode ('SDCARD OSUPDATE ... PUSH YAKU-KEY'), loads UPDADN?.BIN. Recovery net."
+  },
   {
    "vaddr": 2147522972,
    "nor_off": 39324,
    "kind": "func",
    "name": "bios_fat_open",
    "src": "R",
-   "comment": "BIOS FAT open(path, mode=4, 0x80). Used by the on-device NOR dumper bypass path."
+   "comment": "BIOS FAT open(path, mode=4, 0x80). Used by the NOR dumper bypass path."
   },
   {
    "vaddr": 2147528980,
@@ -140,7 +166,7 @@
    "kind": "func",
    "name": "bios_sd_mount",
    "src": "R",
-   "comment": "BIOS SD mount(slot). Call with 0 for internal SD before FAT open (A4800 SD CD bit never sets)."
+   "comment": "BIOS SD mount(slot). Call with 0 before FAT open (A4800 SD CD bit never sets)."
   },
   {
    "vaddr": 2147533728,
@@ -148,7 +174,7 @@
    "kind": "func",
    "name": "bios_sd_fat_init",
    "src": "B",
-   "comment": "BIOS: init SD host + mount FAT volume. Entry: sts.l pr; clears state ptrs."
+   "comment": "BIOS: init SD host + mount FAT volume."
   },
   {
    "vaddr": 2147533808,
@@ -156,7 +182,7 @@
    "kind": "func",
    "name": "bios_file_open_ro",
    "src": "B",
-   "comment": "BIOS: open file read-only. r4=path, r5=? . Returns handle / <0 on error."
+   "comment": "BIOS: open file read-only. r4=path. Returns handle / <0 on error."
   },
   {
    "vaddr": 2147533890,
@@ -172,7 +198,7 @@
    "kind": "func",
    "name": "bios_file_read",
    "src": "B",
-   "comment": "BIOS: read(handle, buf, len). Saves r8-r13."
+   "comment": "BIOS: read(handle, buf, len)."
   },
   {
    "vaddr": 2147534496,
@@ -180,7 +206,7 @@
    "kind": "func",
    "name": "bios_sd_read_raw",
    "src": "B",
-   "comment": "BIOS: raw SD block read(lba, nblocks, buf). SDHI1 @0xa4cf0000 hardware."
+   "comment": "BIOS: raw SD block read(lba, nblocks, buf). SDHI1 @0xa4cf0000."
   },
   {
    "vaddr": 2147534900,
@@ -188,7 +214,87 @@
    "kind": "func",
    "name": "bios_sd_write_raw",
    "src": "B",
-   "comment": "BIOS: raw SD block write(lba, nblocks, buf). Present but UNUSED by stock BIOS."
+   "comment": "BIOS: raw SD block write(lba, nblocks, buf). Present but unused by stock BIOS."
+  },
+  {
+   "vaddr": 2148031780,
+   "nor_off": 548132,
+   "kind": "data",
+   "name": "flash_driver_blob",
+   "src": "S",
+   "comment": "Start of NOR driver blob (0x60c bytes), copied to RAM 0x8c003000 before use."
+  },
+  {
+   "vaddr": 2148031784,
+   "nor_off": 548136,
+   "kind": "func",
+   "name": "flash_reset",
+   "src": "B",
+   "comment": "Flash reset/unlock (F0)."
+  },
+  {
+   "vaddr": 2148031904,
+   "nor_off": 548256,
+   "kind": "func",
+   "name": "flash_status_poll",
+   "src": "B",
+   "comment": "Flash status poll (DQ6 toggle / DQ5)."
+  },
+  {
+   "vaddr": 2148032016,
+   "nor_off": 548368,
+   "kind": "func",
+   "name": "flash_read_id",
+   "src": "B",
+   "comment": "Flash autoselect read ID (AA/55/90)."
+  },
+  {
+   "vaddr": 2148032222,
+   "nor_off": 548574,
+   "kind": "func",
+   "name": "flash_chip_erase",
+   "src": "B",
+   "comment": "Flash CHIP ERASE (80/10). NEVER CALL."
+  },
+  {
+   "vaddr": 2148032348,
+   "nor_off": 548700,
+   "kind": "func",
+   "name": "flash_sector_erase",
+   "src": "B",
+   "comment": "Flash sector erase (AA/55/80/AA/55/30), 128 KB sectors."
+  },
+  {
+   "vaddr": 2148032458,
+   "nor_off": 548810,
+   "kind": "func",
+   "name": "flash_program_wbuf",
+   "src": "B",
+   "comment": "Flash program via 32-byte write buffer (mfr 0x01/0x04/0xC2)."
+  },
+  {
+   "vaddr": 2148032694,
+   "nor_off": 549046,
+   "kind": "func",
+   "name": "flash_program_generic",
+   "src": "B",
+   "comment": "Flash program, generic fallback."
+  },
+  {
+   "vaddr": 2148032876,
+   "nor_off": 549228,
+   "kind": "func",
+   "name": "flash_program_toshiba",
+   "src": "B",
+   "comment": "Flash program, Toshiba variant (mfr 0x98)."
+  },
+  {
+   "vaddr": 2147980718,
+   "nor_off": 497070,
+   "kind": "func",
+   "name": "testmenu_flash_write_dispatch",
+   "src": "B",
+   "comment": "Test Menu ROM WRITE dispatcher: picks program routine by manufacturer ID."
   },
   {
    "vaddr": 2150042490,
@@ -196,7 +302,7 @@
    "kind": "func",
    "name": "htm_line_reader",
    "src": "B",
-   "comment": "OS: reads info*.htm one 0x80-byte line at a time; stops at '#'. Feeds the two attribute dispatchers."
+   "comment": "Reads info*.htm one 0x80-byte line at a time; stops at '#'. Feeds both attribute dispatchers."
   },
   {
    "vaddr": 2150045372,
@@ -204,7 +310,7 @@
    "kind": "func",
    "name": "htm_attr_dispatch1",
    "src": "B",
-   "comment": "OS: attribute dispatcher #1. Keyword table @0x803552fc (gaiji,reference,title,id,dicapl,history,kjump,...)."
+   "comment": "Attribute dispatcher #1, keyword table @0x803552fc (id, dicapl, history, kjump, ...). dicapl= sets the item's content code."
   },
   {
    "vaddr": 2150047684,
@@ -212,15 +318,15 @@
    "kind": "func",
    "name": "htm_attr_dispatch2",
    "src": "B",
-   "comment": "OS: attribute dispatcher #2. Keyword table @0x8035534c. case 8 = 'addin' handler (the whitelist check)."
+   "comment": "Attribute dispatcher #2, keyword table @0x8035534c. Case 8 = 'addin'."
   },
   {
-   "vaddr": 2150049340,
-   "nor_off": 2565692,
-   "kind": "func",
-   "name": "addin_default_handler",
+   "vaddr": 2150048250,
+   "nor_off": 2564602,
+   "kind": "label",
+   "name": "addin_on_handler",
    "src": "R",
-   "comment": "OS: default/unrecognised-attribute handler, called FUN_8027263c(0x194) when an add-in id is not in the official whitelist."
+   "comment": "'addin=ON' case: for listed official IDs sets content codes 0x401...; never stores or opens the .d01 name."
   },
   {
    "vaddr": 2150024708,
@@ -228,7 +334,7 @@
    "kind": "func",
    "name": "build_auth_presence_bitmask",
    "src": "B",
-   "comment": "OS: builds flags word (+0x1000 per file present) probing authinfo.inf, admini.inf, user.inf, cdauth.inf, SOUND\\sound.inf on \\drv0."
+   "comment": "Probes authinfo/admini/user/cdauth/sound.inf (+0x1000 each). Free-space accounting, NOT a launch gate."
   },
   {
    "vaddr": 2150030602,
@@ -236,7 +342,55 @@
    "kind": "func",
    "name": "build_library_list",
    "src": "R",
-   "comment": "OS: Library LIST builder (100 x 0xe4 entries, reads analys8.cjs). Only OTHER reader of content_type@0x8c1060f8 - classifies for display, not launch."
+   "comment": "Library LIST builder (100 x 0xe4 entries, reads analys8.cjs). Classifies items for display."
+  },
+  {
+   "vaddr": 2150032364,
+   "nor_off": 2548716,
+   "kind": "func",
+   "name": "launch_select_plugin",
+   "src": "B",
+   "comment": "Launch: uses the record's plugin name (built-ins via modelcfg), else looks up content code in content_code_plugin_table and opens \\\\sys0\\sys_bin\\<name>.dca; not found -> -1."
+  },
+  {
+   "vaddr": 2151069824,
+   "nor_off": 3586176,
+   "kind": "data",
+   "name": "official_id_table",
+   "src": "S",
+   "comment": "82 official product IDs, 8 bytes each (AS001 ... TS003)."
+  },
+  {
+   "vaddr": 2151070480,
+   "nor_off": 3586832,
+   "kind": "data",
+   "name": "content_code_plugin_table",
+   "src": "S",
+   "comment": "62 entries {u16 code, char name[8]}: 0x412->dap412, 0x1000->ds1000 ... NO 0x700 entry."
+  },
+  {
+   "vaddr": 2151052920,
+   "nor_off": 3569272,
+   "kind": "data",
+   "name": "str_modelcfg_path",
+   "src": "S",
+   "comment": "'\\\\sys0\\sys_bin\\modelcfg.bin' (built-in dictionary -> plugin list)."
+  },
+  {
+   "vaddr": 2151052948,
+   "nor_off": 3569300,
+   "kind": "data",
+   "name": "str_sys_bin_dir",
+   "src": "S",
+   "comment": "'\\\\sys0\\sys_bin\\' plugin directory prefix."
+  },
+  {
+   "vaddr": 2151052964,
+   "nor_off": 3569316,
+   "kind": "data",
+   "name": "str_dca_ext",
+   "src": "S",
+   "comment": "'.dca' plugin file extension."
   },
   {
    "vaddr": 2150978300,
@@ -244,7 +398,7 @@
    "kind": "data",
    "name": "kw_table_attr1",
    "src": "R",
-   "comment": "Keyword table for htm_attr_dispatch1 (id, dicapl, history, kjump, ...)."
+   "comment": "Keyword table for htm_attr_dispatch1."
   },
   {
    "vaddr": 2150978380,
@@ -260,7 +414,7 @@
    "kind": "data",
    "name": "str_attr_key_casio",
    "src": "S",
-   "comment": "'casio192837465tu' attribute obfuscation key string."
+   "comment": "'casio192837465tu' attribute key string."
   },
   {
    "vaddr": 2150977740,
@@ -268,7 +422,7 @@
    "kind": "data",
    "name": "str_path_kaiso_d01",
    "src": "S",
-   "comment": "'\\\\drv0\\KAISO\\_CONTENT\\kaiso.d01' - one of only two hardcoded app .d01 paths."
+   "comment": "'\\\\drv0\\KAISO\\_CONTENT\\kaiso.d01' built-in KAISO app."
   },
   {
    "vaddr": 2150977816,
@@ -276,7 +430,7 @@
    "kind": "data",
    "name": "str_path_song_d01",
    "src": "S",
-   "comment": "'\\\\drv0\\SONG\\_CONTENT\\song.d01' - the other hardcoded app .d01 path."
+   "comment": "'\\\\drv0\\SONG\\_CONTENT\\song.d01' built-in SONG app."
   },
   {
    "vaddr": 2151051892,
@@ -284,7 +438,7 @@
    "kind": "data",
    "name": "htm_filename_ptr_table",
    "src": "S",
-   "comment": "Table of info*.htm names the firmware will read: infodic/infoapl/.../infodp5.htm(0x3672ed)/infogt5.htm(0x3672f9)."
+   "comment": "info*.htm names the firmware reads, incl. infodp5.htm (0x3672ed) / infogt5.htm (0x3672f9)."
   },
   {
    "vaddr": 2151051297,
@@ -292,7 +446,7 @@
    "kind": "data",
    "name": "auth_inf_filename_table",
    "src": "S",
-   "comment": "Auth/content filenames: authinfo.inf, admini.inf, user.inf, work.inf, cdauth.inf, lngfile.inf, linecd.inf, ..."
+   "comment": "authinfo.inf, admini.inf, user.inf, work.inf, cdauth.inf, lngfile.inf, linecd.inf, ..."
   },
   {
    "vaddr": 2151219556,
@@ -300,7 +454,15 @@
    "kind": "data",
    "name": "worldclock_name_table",
    "src": "S",
-   "comment": "World-clock city/country name table (Dublin, Kabul, Anchorage, ...)."
+   "comment": "World-clock city/country names."
+  },
+  {
+   "vaddr": 2148785204,
+   "nor_off": 1301556,
+   "kind": "data",
+   "name": "str_pvos600",
+   "src": "S",
+   "comment": "'CASIOPVOS600' kernel marker (PVOS 600)."
   },
   {
    "vaddr": 2165776352,
@@ -308,7 +470,7 @@
    "kind": "data",
    "name": "str_loading_banner_sjis",
    "src": "S",
-   "comment": "SJIS 'yomikomi-chuu desu' (reading...) banner shown then dismissed when an unrecognised add-in bounces."
+   "comment": "SJIS 'yomikomi-chuu desu' banner shown while a launch is attempted."
   },
   {
    "vaddr": 2158909712,
@@ -316,7 +478,7 @@
    "kind": "data",
    "name": "str_updadn_addin_magic",
    "src": "S",
-   "comment": "'CASIO CY10x ADDIN MODULE FOR RELEASE ROM' expected header for Test-Menu SD OS-UPDATE (UPDADN2/3.BIN)."
+   "comment": "'CASIO CY10x ADDIN MODULE FOR RELEASE ROM' header expected for Test-Menu OS UPDATE modules."
   },
   {
    "vaddr": 2158909760,
@@ -324,7 +486,7 @@
    "kind": "data",
    "name": "const_updadn_load",
    "src": "B",
-   "comment": "Literal pool: UPDADN load addr 0x8c18ff80."
+   "comment": "Literal: UPDADN load 0x8c18ff80."
   },
   {
    "vaddr": 2158909764,
@@ -332,7 +494,39 @@
    "kind": "data",
    "name": "const_updadn_entry",
    "src": "B",
-   "comment": "Literal pool: UPDADN entry addr 0x8c190000."
+   "comment": "Literal: UPDADN entry 0x8c190000."
+  },
+  {
+   "vaddr": 2152083456,
+   "nor_off": 4599808,
+   "kind": "data",
+   "name": "sys0_modelcfg_bin",
+   "src": "S",
+   "comment": "modelcfg.bin ('CY104CY104...'): built-in dictionaries -> plugin names (e.g. cj010 -> cap004)."
+  },
+  {
+   "vaddr": 2162171904,
+   "nor_off": 14688256,
+   "kind": "data",
+   "name": "sys0_dap412_dca",
+   "src": "S",
+   "comment": "dap412.dca, CASIODICPLUGIN10, 96 KB, inside erase sector 0xE00000. Unused by built-in content: NOR Patch slot."
+  },
+  {
+   "vaddr": 2348822528,
+   "nor_off": null,
+   "kind": "label",
+   "name": "ram_flash_driver",
+   "src": "R",
+   "comment": "RAM copy of the NOR driver."
+  },
+  {
+   "vaddr": 2348845092,
+   "nor_off": null,
+   "kind": "label",
+   "name": "ram_flash_base_var",
+   "src": "R",
+   "comment": "Flash base variable, set to 0xA0000000."
   },
   {
    "vaddr": 2349883510,
@@ -340,15 +534,15 @@
    "kind": "label",
    "name": "ram_addin_id",
    "src": "R",
-   "comment": "RAM: parsed add-in 'id' field. Compared against the official-product whitelist in htm_attr_dispatch2 case 8. (13 code xrefs)."
+   "comment": "Parsed add-in 'id' (13 xrefs). Device test: official IDs TS008/CF002/SG005 still bounce."
   },
   {
    "vaddr": 2349883640,
    "nor_off": null,
    "kind": "label",
-   "name": "ram_addin_content_type",
+   "name": "ram_item_content_code",
    "src": "R",
-   "comment": "RAM: add-in content-type, set by the addin handler; read only by build_library_list. Left unrecognised for homebrew ids. (5 code xrefs)."
+   "comment": "Item content code (from dicapl= or addin=ON), used to pick the plugin (5 xrefs)."
   },
   {
    "vaddr": 2350448512,
@@ -356,7 +550,7 @@
    "kind": "label",
    "name": "ram_updadn_load",
    "src": "R",
-   "comment": "RAM: UPDADN module load address (Test-Menu OS-UPDATE)."
+   "comment": "UPDADN load address (Test-Menu OS UPDATE)."
   },
   {
    "vaddr": 2350448640,
@@ -364,15 +558,31 @@
    "kind": "label",
    "name": "ram_updadn_entry",
    "src": "R",
-   "comment": "RAM: UPDADN module entry point."
+   "comment": "UPDADN entry point."
+  },
+  {
+   "vaddr": 1879048192,
+   "nor_off": null,
+   "kind": "label",
+   "name": "plugin_code_window",
+   "src": "R",
+   "comment": "Plugin code window: the OS maps the plugin's NOR pages here."
   },
   {
    "vaddr": 1946157056,
-   "nor_off": -201326592,
+   "nor_off": null,
    "kind": "label",
-   "name": "addin_exec_window",
+   "name": "plugin_ram_window",
    "src": "R",
-   "comment": "Add-in / MMU execution window base (reading it with no mapped add-in faults -> reset)."
+   "comment": "Plugin RAM window (header load address). Reading it with nothing mapped faults -> reset."
+  },
+  {
+   "vaddr": 4253025312,
+   "nor_off": null,
+   "kind": "label",
+   "name": "retained_update_flag",
+   "src": "R",
+   "comment": "Retained flag; 0xCA04 makes the BIOS boot into OS-update mode."
   }
  ],
  "addin_id_whitelist": [

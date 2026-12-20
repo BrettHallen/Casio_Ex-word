@@ -17,6 +17,18 @@ Tools for dumping firmware & loading home brew.  I couldn't get NDUMP to work on
 ## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
 Some information about loading compressed music files.
 
+## Running homebrew on the XD-A4800 (Dataplus 5 / CY104)
+Official add-ins bounce on this unit (there is no launcher entry for the homebrew content code `0x700`). The route
+that works is to NOR-patch one unused built-in plugin slot with an SD loader, then run programs off the card:
+
+1. **Patch once** — flash **SDLOAD** into the `cj136m` slot (the 類語例解辞典 dictionary); only one 128 KB sector is
+   erased, the BIOS/OS/boot are untouched. See [`NOR_Patch/`](/NOR_Patch).
+2. **Copy the SD card** — put `NOR_Patch/hbl/sdcard/` on the card root (the **Homebrew Launcher** + programs).
+3. **Run** — open 類語例解辞典; the launcher lists the programs (DEMO, SNAKE, KEYVIEW, WHOAMI, NAMESET, RSTNAME).
+
+Full write-up and background: [`NOR_Patch/README.md`](/NOR_Patch) and [`XD-A4800/NOR_findings/`](/XD-A4800/NOR_findings)
+(add-in loader RE, the code-execution milestone, the owner-name password finding).
+
 ## Casio Ex-word Models
 These are the models that I currently have:
 - Dataplus 2 XD-LP4700

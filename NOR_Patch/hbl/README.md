@@ -1,0 +1,36 @@
+# HBL: Homebrew Launcher (XD-A4800, needs SDLOAD in the cj136m slot = 類語例解辞典)
+
+HBL is an SDBOOT program. It lists the programs in `\\crd0\HOMEBREW\*.BIN` and runs the one you pick.
+Nothing is written to the unit by the launcher itself.
+
+## Card layout (copy the contents of `sdcard/` to the card root)
+    SDBOOT.BIN             <- HBL itself (the launcher)
+    OWNER.TXT              <- owner name used by NAMESET (one line, e.g. "Clueless Engineer")
+    HOMEBREW/DEMO.BIN      <- plasma / bouncing balls / starfield (demo thread, ../sdload/demos)
+    HOMEBREW/SNAKE.BIN     <- snake game (demo thread)
+    HOMEBREW/KEYVIEW.BIN   <- live key-scan viewer (demo thread)
+    HOMEBREW/WHOAMI.BIN    <- show owner name + 4-digit password (read-only)
+    HOMEBREW/NAMESET.BIN   <- set the owner name from OWNER.TXT (spaces + lowercase OK)
+    HOMEBREW/RSTNAME.BIN   <- restore the owner name from SYSRAM.BAK (NAMESET's backup)
+
+## Use
+Open 類語例解辞典. **Cursor up/down = choose, page up/down = jump a page, 訳/決定 = run.**
+The last item, "[ Back to menu ]", exits. The launcher also exits after 3 minutes idle.
+When a program exits you come back to the launcher list.
+
+## Program format (unchanged from SDBOOT, so programs also run alone as SDBOOT.BIN)
+16-byte header `EXWSDBOOT1` + 6 zero bytes, code linked at 0x74000810 (../sdload/sdboot.ld), no .bss,
+`int entry(u32 *os_arg, u32 dispatcher)`, return -2 for a clean exit. 8.3 file names. **Max 0x7800 bytes** (the whole window from 0x74000800).
+
+## How it works
+`entry.S` saves the OS caller's r8-r14/PR and calls `hbl_main`. To run a program, HBL checks its header and size and
+copies a 0x104-byte run stub onto the OS stack (0x400 below that saved frame, outside the 0x74000000 window, so the
+program can't overwrite it). The stub reads the program over the launcher at 0x74000800, flushes the caches
+(ocbwb/icbi + synco) and calls it. When the program returns, the stub reloads `\\crd0\SDBOOT.BIN` (the launcher)
+and re-enters it on the original frame, so you are back in the list. "[ Back to menu ]" returns -2 to the OS.
+If a load fails, the stub returns -2 to the OS instead. Scratch: names at 0x74006000.
+
+## Build
+Run `./build.sh` (needs `gcc-sh-elf`). It builds `HBL.BIN` and
+copies it to `sdcard/SDBOOT.BIN`. The programs are built in `../sdload/` (WHOAMI, NAMESET, RSTNAME) and
+`../sdload/demos/` (DEMO, SNAKE, KEYVIEW); copy their `.BIN`s into `sdcard/HOMEBREW/`.
