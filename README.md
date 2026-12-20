@@ -30,9 +30,15 @@ Full write-up and background: [`NOR_Patch/README.md`](/NOR_Patch) and [`XD-A4800
 (add-in loader RE, the code-execution milestone, the owner-name password finding).
 
 ## Patching Username & Passcode
-These home-brew tools can be used for modifying a device's username & passcode:
-- WHOAMI: show the current username & passcode
-- NAMESET: patch the username, including spaces and lower case
+Step-by-step guide: [`Owner_Name/`](/Owner_Name).
+
+These home-brew tools can be used for modifying a device's username & passcode. They run from the Homebrew Launcher
+above (they're already on the card in [`NOR_Patch/hbl/sdcard/HOMEBREW/`](/NOR_Patch/hbl/sdcard/HOMEBREW)).
+- [**WHOAMI**](/NOR_Patch/sdload/README.md#whoami--show-owner-name--password-read-only): show the current username & passcode (read-only) · [`WHOAMI.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/WHOAMI.BIN) · [source](/NOR_Patch/sdload/whoami.c)
+- [**NAMESET**](/NOR_Patch/sdload/README.md#nameset--set-the-owner-name-no-keyboard): patch the username, including spaces and lower case. Put the new name on the first line of `OWNER.TXT` on the card root · [`NAMESET.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/NAMESET.BIN) · [source](/NOR_Patch/sdload/nameset.c)
+- [**RSTNAME**](/NOR_Patch/sdload/README.md#rstname--restore-the-owner-name): undo NAMESET, restoring the `SYSRAM.BAK` backup it made · [`RSTNAME.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/RSTNAME.BIN) · [source](/NOR_Patch/sdload/rstname.c)
+
+How it works (where the name lives, why the passcode shows up in RAM): [`XD-A4800/NOR_findings/owner_name.md`](/XD-A4800/NOR_findings/owner_name.md).
 
 ## Casio EX-word Models
 These are the models that I currently have:
