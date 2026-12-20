@@ -1,6 +1,6 @@
 /*
  * mdsr.c - portable re-implementation of the "MDSR2" cipher used by
- * CASIO EX-word add-on dictionary installers (MDSR2.dll).
+ * CASIO EX-word add-in dictionary installers (MDSR2.dll).
  *
  * Written from a clean-room analysis of the DLL's behaviour. It reproduces
  * the cipher bit for bit, including the DLL's home-made software floating

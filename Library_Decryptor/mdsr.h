@@ -1,4 +1,4 @@
-/* mdsr.h - portable MDSR2 cipher (CASIO EX-word add-on encryption) */
+/* mdsr.h - portable MDSR2 cipher (CASIO EX-word add-in encryption) */
 #ifndef MDSR_H
 #define MDSR_H
 #include <stddef.h>

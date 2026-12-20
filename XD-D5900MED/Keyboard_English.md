@@ -24,7 +24,7 @@ The layout is the same as the XD-D4850 apart from the top row, which has medical
 | 医学英和大 / 医学略語 | Igaku eiwa dai / Igaku ryakugo | Large medical English–Japanese dictionary / Medical abbreviations |
 | 治療薬 / 臨床検査 | Chiryōyaku / Rinshō kensa | Therapeutic drugs (drug guide) / Clinical laboratory tests |
 | メニュー / 学習帳 | Menyū / Gakushūchō | Menu / Study notebook (saved words) |
-| お気に入り / ライブラリー | Okiniiri / Raiburarī | Favourites / Library (add-ons, PC connection) |
+| お気に入り / ライブラリー | Okiniiri / Raiburarī | Favourites / Library (add-ins, PC connection) |
 
 ## Everything else
 

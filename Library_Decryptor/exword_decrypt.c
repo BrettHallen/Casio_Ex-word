@@ -1,10 +1,10 @@
 /*
  * exword_decrypt - native replacement for exword_decrypt.exe (macOS/Linux).
  *
- * Decrypts the files of an unpacked CASIO EX-word add-on dictionary, the
+ * Decrypts the files of an unpacked CASIO EX-word add-in dictionary, the
  * same way exword_tools' LibraryInstaller does on Windows with MDSR2.dll:
  *
- *   1. ExwordLib.bin (32 bytes, from the add-on's CAB) is decrypted with
+ *   1. ExwordLib.bin (32 bytes, from the add-in's CAB) is decrypted with
  *      the fixed master key "1357913564208642". The result is the
  *      dictionary's 32-byte file key.
  *   2. Every regular file in the dictionary folder is decrypted with that
@@ -133,7 +133,7 @@ static void usage(void)
         "       exword_decrypt -K ExwordLib.bin\n"
         "       exword_decrypt -e [-o OUTDIR] ExwordLib.bin FILE...\n"
         "\n"
-        "  Decrypts the unpacked files of a CASIO EX-word add-on dictionary.\n"
+        "  Decrypts the unpacked files of a CASIO EX-word add-in dictionary.\n"
         "  Without -o, files are decrypted IN PLACE (as exword_decrypt.exe did).\n"
         "  -o DIR  write results to DIR instead of overwriting\n"
         "  -n      dry run: list what would be done\n"

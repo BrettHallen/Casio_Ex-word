@@ -1,7 +1,7 @@
 # XD-D4850 demo: connect, list, download and decrypt
 
 Step-by-step pictures for the demo. Steps 1–6 are redrawn from the photos in `Images/`; steps 7–12 are Terminal sessions.
-Orange boxes show what to select, press or type. Pages marked **NOT YET TESTED** haven't been run on the device or on a real add-on yet.
+Orange boxes show what to select, press or type. Pages marked **NOT YET TESTED** haven't been run on the device or on a real add-in yet.
 A printable copy of all twelve steps is in [XD-D4850_USB_Connection_Steps.pdf](XD-D4850_USB_Connection_Steps.pdf).
 
 ## Part 1: connect (tested)
@@ -26,15 +26,15 @@ A printable copy of all twelve steps is in [XD-D4850_USB_Connection_Steps.pdf](X
 8. Download a file with `get` (not yet tested)
    ![Step 8](Images/USB_steps/08_Download_file.png)
 
-## Part 3: add-on dictionaries and decryption
+## Part 3: add-in dictionaries and decryption
 
-9. Unlock the add-on area: `dict reset` once, then `dict auth` (not yet tested)
+9. Unlock the add-in area: `dict reset` once, then `dict auth` (not yet tested)
    ![Step 9](Images/USB_steps/09_Auth_dict_list.png)
-10. `dict decrypt <ID>`: download an installed add-on with the transfer XOR removed (not yet tested)
+10. `dict decrypt <ID>`: download an installed add-in with the transfer XOR removed (not yet tested)
     ![Step 10](Images/USB_steps/10_Dict_decrypt.png)
-11. Unpack an add-on installer on the Mac (not yet tested)
+11. Unpack an add-in installer on the Mac (not yet tested)
     ![Step 11](Images/USB_steps/11_Extract_CAB.png)
-12. `exword_decrypt`: remove Casio's MDSR cipher with `ExwordLib.bin` (not yet tested on a real add-on)
+12. `exword_decrypt`: remove Casio's MDSR cipher with `ExwordLib.bin` (not yet tested on a real add-in)
     ![Step 12](Images/USB_steps/12_Exword_decrypt.png)
 
 ## Which decryption applies to which files
@@ -42,15 +42,15 @@ A printable copy of all twelve steps is in [XD-D4850_USB_Connection_Steps.pdf](X
 | Files | Encryption | Tool |
 |---|---|---|
 | Ordinary device files (`.inf`, `.wrk`, NOR dump) | None | `get` |
-| `.htm`, `.bmp`, `.txt` of an add-on **installed on the dictionary** | 16-byte XOR applied by the device during transfer | `dict decrypt <ID>` in exword (libexword) |
-| Data files of an **official add-on, unpacked from its installer CAB** | Casio MDSR cipher, keyed by `ExwordLib.bin` | `Library_Decryptor/exword_decrypt` |
+| `.htm`, `.bmp`, `.txt` of an add-in **installed on the dictionary** | 16-byte XOR applied by the device during transfer | `dict decrypt <ID>` in exword (libexword) |
+| Data files of an **official add-in, unpacked from its installer CAB** | Casio MDSR cipher, keyed by `ExwordLib.bin` | `Library_Decryptor/exword_decrypt` |
 
 The two decryption layers are separate: `dict decrypt` does not remove MDSR, and `exword_decrypt` does not remove the transfer XOR.
 
 ## Caveats
 
 - Steps 2 and 3 assume you move the highlight with ▼. Touching the item may also work.
-- `dict reset` deletes every installed add-on. It is safe on the empty XD-D4850, but check the Library first on any other unit (especially the XD-D5900 MED).
-- The XD-D4850 has no add-ons installed, so step 10 has nothing to decrypt until one is installed.
+- `dict reset` deletes every installed add-in. It is safe on the empty XD-D4850, but check the Library first on any other unit (especially the XD-D5900 MED).
+- The XD-D4850 has no add-ins installed, so step 10 has nothing to decrypt until one is installed.
 
 SVG versions of each picture are next to the PNGs.

@@ -30,7 +30,7 @@ File: `\\drv0\sys_bak\sysram.dat`, 2048 bytes. Layout (offsets):
 - `0x40`+: a block of 32-bit counters (usage stats), not the name.
 
 The name is NOT in the NOR firmware dump — it lives only in this internal-storage file.
-The add-on auth key in `\\drv0\authinfo.inf` is unrelated (that's libexword `dict auth`, not the menu password).
+The add-in auth key in `\\drv0\authinfo.inf` is unrelated (that's libexword `dict auth`, not the menu password).
 The 4-digit password is **not** kept in `sysram.dat` (nor any dumped `\\drv0` file) in plaintext. A password *was* set on this unit — see the next section for where it actually lives.
 
 ## The 4-digit password — found in live RAM

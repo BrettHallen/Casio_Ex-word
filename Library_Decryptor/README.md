@@ -5,8 +5,8 @@ This tool replaces `exword_decrypt.exe` from
 only on Windows (or under Wine) because it wrapped Casio's closed
 `MDSR2.dll`. This version is plain C99 and needs no DLL and no Wine.
 
-It decrypts the files of an **unpacked CASIO EX-word add-on dictionary**: the
-files that LibraryInstaller (or `unshield`) pulls out of an add-on's
+It decrypts the files of an **unpacked CASIO EX-word add-in dictionary**: the
+files that LibraryInstaller (or `unshield`) pulls out of an add-in's
 InstallShield CAB.
 
 ## Build
@@ -46,7 +46,7 @@ exword_decrypt -K ExwordLib.bin
 exword_decrypt -e -o reencrypted/ ExwordLib.bin decrypted/*
 ```
 
-`ExwordLib.bin` is the 32-byte key file in the add-on's CAB. Its file group
+`ExwordLib.bin` is the 32-byte key file in the add-in's CAB. Its file group
 is named `<Japanese "user">User1 XXXXX` (no `DB` suffix). The dictionary's
 data files are in the `... XXXXX DB` group. Only regular files directly
 inside the folder are processed, like the original tool, and hidden files
@@ -94,7 +94,7 @@ transfer.
 - `make test` runs a small set of those vectors.
 - End to end: files encrypted by the DLL with a key wrapped in an
   `ExwordLib.bin` come back byte-identical through `exword_decrypt`.
-- It hasn't yet been run on a real Casio add-on CAB. That's the next thing
+- It hasn't yet been run on a real Casio add-in CAB. That's the next thing
   to try.
 
 ## Files

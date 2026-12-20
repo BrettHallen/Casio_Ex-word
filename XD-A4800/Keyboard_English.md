@@ -25,7 +25,7 @@ The letter keys, Shift, Delete and the right-hand controls are the same as on th
 | 英和 / 英英 | Eiwa / Ei-Ei | English–Japanese / English–English |
 | 和英 / ロイヤル英文法 | Waei / Roiyaru Eibunpō | Japanese–English / Royal English Grammar |
 | メニュー / 学習帳 | Menyū / Gakushūchō | Menu / Study notebook (saved words) |
-| お気に入り / ライブラリー | Okiniiri / Raiburarī | Favourites / Library (add-ons, PC connection) |
+| お気に入り / ライブラリー | Okiniiri / Raiburarī | Favourites / Library (add-ins, PC connection) |
 
 ## Letter keys
 

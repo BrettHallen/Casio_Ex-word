@@ -36,7 +36,7 @@ Prebuilt in this repo: `sdcard/cj136m/` (the working target) and `sdcard/dap412/
 
 | Target | NOR | Size | Sector | Used by |
 |---|---|---|---|---|
-| `dap412` | 0xE02000 | 0x179C8 | 0xE00000 | add-on content with `dicapl="412"` only (patched with BARE412 on 2026-12-20; HL412 still bounced) |
+| `dap412` | 0xE02000 | 0x179C8 | 0xE00000 | add-in content with `dicapl="412"` only (patched with BARE412 on 2026-12-20; HL412 still bounced) |
 | `cap026` | 0x61A000 | 0x4BFC | 0x600000 | built-in dictionary `cj109` only |
 | `cap034` | 0x62E000 | 0x5E3C | 0x620000 | built-in dictionary `cj179` only |
 | `cap035` | 0x634000 | 0x4CDE | 0x620000 | built-in dictionary `cj013` only |

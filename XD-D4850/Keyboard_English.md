@@ -23,7 +23,7 @@ Translated from [`Images/Casio_Ex-word_XD-D4850_Keyboard.jpeg`](Images/Casio_Ex-
 | ジーニアス英和 / オーレックス英和 | Jīniasu Eiwa / Ōrekkusu Eiwa | Genius English–Japanese / O-LEX English–Japanese |
 | 和英 / ロイヤル英文法 | Waei / Roiyaru Eibunpō | Japanese–English / Royal English Grammar |
 | メニュー / 学習帳 | Menyū / Gakushūchō | Menu / Study notebook (saved words) |
-| お気に入り / ライブラリー | Okiniiri / Raiburarī | Favourites / Library (add-ons, PC connection) |
+| お気に入り / ライブラリー | Okiniiri / Raiburarī | Favourites / Library (add-ins, PC connection) |
 
 ## Letter keys: secondary labels
 

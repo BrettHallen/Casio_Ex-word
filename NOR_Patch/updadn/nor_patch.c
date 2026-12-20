@@ -2,7 +2,7 @@
  * NOR Patch v1.1: Test Menu "OS UPDATE" payload (UPDADN2/3.BIN) that replaces
  * ONE built-in plugin file of an XD-A4800 (CY104) firmware with a plugin image
  * from the SD card. The target is chosen at build time (-DTGT_<name>, see the
- * table below): default dap412.dca (add-on content only), or the plugin of
+ * table below): default dap412.dca (add-in content only), or the plugin of
  * one built-in dictionary (cap026/cap034/cap035/cj136m). Every target lies
  * inside a single 128 KB erase sector.
  *
@@ -621,7 +621,7 @@ static int write_range(u32 first, u32 last, u32 *lba, u32 nor_sectors, u32 *crc)
 #define TGT_SIZE      0x00005a4cUL
 #define TGT_SECT      0x004a0000UL
 #define TGT_CRC_OUT   0x2FD3429EUL
-#else                            /* default: dap412 (add-on content only) */
+#else                            /* default: dap412 (add-in content only) */
 #define TGT_NAME      "dap412.dca"
 #define TGT_ADDR      0x00e02000UL
 #define TGT_SIZE      0x000179c8UL

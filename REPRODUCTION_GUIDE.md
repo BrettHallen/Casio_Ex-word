@@ -49,7 +49,7 @@ CS_MODE_SH4|CS_MODE_BIG_ENDIAN`. Ghidra import: SuperH4 : BE : 32 : default, bas
 
 Confirm you can talk to the unit over USB before anything else. `exword` (from the fork) lists model,
 capacity and installed content. This also tells you the external model code and, later, lets you `dict
-auth` / `dict decrypt` add-ons. Note: over OBEX only UPPERCASE `\\drv0` dirs are enterable, so USB is a
+auth` / `dict decrypt` add-ins. Note: over OBEX only UPPERCASE `\\drv0` dirs are enterable, so USB is a
 contact/verification check here, not the dump path.
 
 ⚠ **Per-model:** record the external model code, BIOS/OS dates (Model popup: hold **戻る/リスト** +
