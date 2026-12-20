@@ -1,6 +1,6 @@
-# NOR SD Dump: back up an Ex-word's NOR flash from the Test Menu
+# NOR SD Dump: back up an EX-word's NOR flash from the Test Menu
 
-`NOR_Dumper/` makes a full, verified copy of the NOR flash of a Casio Ex-word onto an SD card. It was proven on the **XD-A4800** (DATAPLUS 5, CY104), and from v3.0 it is meant for DP5, DP6 and XD-D units too (see [Other models](#other-models)). It needs no PC connection and no add-in. It runs as an "OS UPDATE" program from the hidden Test Menu.
+`NOR_Dumper/` makes a full, verified copy of the NOR flash of a Casio EX-word onto an SD card. It was proven on the **XD-A4800** (DATAPLUS 5, CY104), and from v3.0 it is meant for DP5, DP6 and XD-D units too (see [Other models](#other-models)). It needs no PC connection and no add-in. It runs as an "OS UPDATE" program from the hidden Test Menu.
 
 **Status:** working. On 2026-12-19 it dumped the XD-A4800 (`C104`, 32 MB, CRC32 `B051B0A4`). The image's hash is in [`../XD-A4800/NOR/SHA256SUMS.txt`](../XD-A4800/NOR/SHA256SUMS.txt).
 

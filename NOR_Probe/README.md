@@ -1,4 +1,4 @@
-# Flash ID probe: identify an Ex-word's NOR flash chip (query only)
+# Flash ID probe: identify an EX-word's NOR flash chip (query only)
 
 First step of the firmware-patch route (see `../XD-A4800/NOR_findings/firmware_patch_scoping.md`). It reads the NOR chip's manufacturer and device ID, its sector-protection bits and its CFI table (size, erase-block layout, write-buffer size), and puts them on screen and into `FLASHID.BIN` on the SD card.
 

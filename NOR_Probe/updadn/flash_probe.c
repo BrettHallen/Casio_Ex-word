@@ -1,6 +1,6 @@
 /*
  * Flash ID probe v1.0: Test Menu "OS UPDATE" payload (UPDADN2/3.BIN) that
- * identifies the NOR flash chip of a Casio Ex-word, as the first step of the
+ * identifies the NOR flash chip of a Casio EX-word, as the first step of the
  * firmware-patch route.
  *
  * It sends the NOR only the standard NON-DESTRUCTIVE query commands

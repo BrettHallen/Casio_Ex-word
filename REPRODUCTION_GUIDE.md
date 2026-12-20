@@ -1,6 +1,6 @@
-# Reproduction playbook: bring up a new Casio Ex-word model
+# Reproduction playbook: bring up a new Casio EX-word model
 
-How to repeat, on another Ex-word, the process that was worked out on the **XD-A4800** (DATAPLUS 5,
+How to repeat, on another EX-word, the process that was worked out on the **XD-A4800** (DATAPLUS 5,
 CY104): dump the firmware, map the built-in dictionaries, and get your own code running from an SD card.
 
 This is a **model-agnostic** guide. The flow is the same on every unit; what changes from model to model

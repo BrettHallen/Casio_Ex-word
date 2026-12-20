@@ -1,5 +1,5 @@
 # Casio EX-word
-Fiddling with Japanese Casio Ex-word electronic dictionaries.<br>
+Fiddling with Japanese Casio EX-word electronic dictionaries.<br>
 
 ## [libexword](https://github.com/BrettHallen/libexword)
 Library that implements low-level OBEX commands to communicate with Casio EX-word dictionaries.<br>

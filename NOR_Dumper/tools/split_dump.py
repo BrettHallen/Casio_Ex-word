@@ -7,7 +7,7 @@ Usage:
     python3 split_dump.py /Volumes/<card>/NORDUMP.BIN [--out-dir DIR]
 
 Writes <model>_NOR.BIN and NORLOG.TXT and prints CRC32 (compare it with the
-"CRC32 written" value on the Ex-word's screen) and SHA-256.
+"CRC32 written" value on the EX-word's screen) and SHA-256.
 """
 import argparse, hashlib, os, re, sys, zlib
 

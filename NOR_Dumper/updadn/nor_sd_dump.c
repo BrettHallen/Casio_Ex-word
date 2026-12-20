@@ -1,6 +1,6 @@
 /*
  * NOR SD Dump v2.4: Test Menu "OS UPDATE" payload (UPDADN2.BIN) that copies
- * the whole NOR flash of a Casio Ex-word XD-A4800 (CY104) to the SD card.
+ * the whole NOR flash of a Casio EX-word XD-A4800 (CY104) to the SD card.
  *
  * How it writes without a file system driver of its own:
  *

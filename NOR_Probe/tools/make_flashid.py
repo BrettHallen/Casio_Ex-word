@@ -29,7 +29,7 @@ def main():
         f.flush()
         os.fsync(f.fileno())
     print(f"Wrote {path}: {SECTORS} sectors, nonce {nonce.hex()}")
-    print("Eject the card properly before putting it in the Ex-word.")
+    print("Eject the card properly before putting it in the EX-word.")
 
 
 if __name__ == "__main__":

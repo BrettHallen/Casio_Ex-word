@@ -49,7 +49,7 @@ def main():
         f.flush()
         os.fsync(f.fileno())
     print(f"Wrote {a.path}: {total} sectors ({total * 512} bytes), nonce {nonce.hex()}")
-    print("Now eject the card properly before putting it in the Ex-word.")
+    print("Now eject the card properly before putting it in the EX-word.")
 
 
 if __name__ == "__main__":

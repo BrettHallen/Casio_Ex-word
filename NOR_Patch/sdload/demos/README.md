@@ -12,7 +12,7 @@ They only draw on the LCD and read the keys: no syscalls, no writes to flash, in
 
 ## Run one
 1. Copy the file to the root of the SD card and rename it `SDBOOT.BIN` (replace the old one).
-2. Put the card in the Ex-word, open 類語例解辞典 ([F] in メニュー 国語系).
+2. Put the card in the EX-word, open 類語例解辞典 ([F] in メニュー 国語系).
 
 With the Homebrew Launcher (`../../hbl/`) as SDBOOT.BIN, copy them unchanged into `\HOMEBREW\` on the card
 (`HOMEBREW/DEMO.BIN`, `HOMEBREW/KEYVIEW.BIN`) and pick them from its list. Launcher limit: 0x7800 bytes per program; the launcher calls the program and reloads itself when it returns -2.
