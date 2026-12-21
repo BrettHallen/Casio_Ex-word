@@ -1,4 +1,4 @@
-# XD-D6100 (Dataplus 6)
+# XD-D6100 (DATAPLUS 6)
 
 ## Firmware
 - Model No. CY423
