@@ -33,6 +33,8 @@ static int is_bin(const char *n)
 	int l = slen(n);
 	return l > 4 && n[l - 4] == '.' && (n[l - 3] | 0x20) == 'b' && (n[l - 2] | 0x20) == 'i' && (n[l - 1] | 0x20) == 'n';
 }
+/* skip macOS junk the Finder writes on the card: AppleDouble forks "._NAME.BIN" and any dot/underscore name */
+static int is_junk(const char *n) { return n[0] == '.' || n[0] == '_'; }
 static int scmpi(const char *a, const char *b)
 {
 	for (;; a++, b++) {
@@ -141,7 +143,7 @@ int hbl_main(u32 *os_arg, u32 dispatcher, u32 *save)
 
 	if (sys_findfirst(DIR "\\*.*", &h, name, &attr) == 0) {
 		do {
-			if (!(attr & 0x10) && is_bin(name) && n < MAXN && slen(name) < 31) { scpy(NAMES + n * 32, name); n++; }
+			if (!(attr & 0x10) && is_bin(name) && !is_junk(name) && n < MAXN && slen(name) < 31) { scpy(NAMES + n * 32, name); n++; }
 		} while (sys_findnext(h, name, &attr) == 0);
 		sys_findclose(h);
 	}

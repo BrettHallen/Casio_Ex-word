@@ -12,11 +12,16 @@ Nothing is written to the unit by the launcher itself.
     HOMEBREW/WHOAMI.BIN    <- show owner name + 4-digit password (read-only)
     HOMEBREW/NAMESET.BIN   <- set the owner name from OWNER.TXT (spaces + lowercase OK)
     HOMEBREW/RSTNAME.BIN   <- restore the owner name from SYSRAM.BAK (NAMESET's backup)
+    HOMEBREW/EXPLR.BIN     <- file explorer: browse volumes, hex/text/.gra viewer (read-only, ../explr)
+    HOMEBREW/EXPLRCP.BIN   <- same explorer + Right on a file = copy it to the card root (never overwrites)
 
 ## Use
 Open 類語例解辞典. **Cursor up/down = choose, page up/down = jump a page, 訳/決定 = run.**
 The last item, "[ Back to menu ]", exits. The launcher also exits after 3 minutes idle.
 When a program exits you come back to the launcher list.
+
+The list hides the hidden files macOS writes on the card (AppleDouble `._NAME.BIN` forks and any name
+starting with `.` or `_`), so they don't clutter the menu.
 
 ## Program format (unchanged from SDBOOT, so programs also run alone as SDBOOT.BIN)
 16-byte header `EXWSDBOOT1` + 6 zero bytes, code linked at 0x74000810 (../sdload/sdboot.ld), no .bss,
@@ -32,5 +37,5 @@ If a load fails, the stub returns -2 to the OS instead. Scratch: names at 0x7400
 
 ## Build
 Run `./build.sh` (needs `gcc-sh-elf`). It builds `HBL.BIN` and
-copies it to `sdcard/SDBOOT.BIN`. The programs are built in `../sdload/` (WHOAMI, NAMESET, RSTNAME) and
-`../sdload/demos/` (DEMO, SNAKE, KEYVIEW); copy their `.BIN`s into `sdcard/HOMEBREW/`.
+copies it to `sdcard/SDBOOT.BIN`. The programs are built in `../sdload/` (WHOAMI, NAMESET, RSTNAME),
+`../sdload/demos/` (DEMO, SNAKE, KEYVIEW) and `../explr/` (EXPLR, EXPLRCP); copy their `.BIN`s into `sdcard/HOMEBREW/`.
