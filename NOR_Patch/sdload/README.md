@@ -32,9 +32,11 @@ password is unknown. See `../../XD-A4800/NOR_findings/owner_name.md`.
     sh-elf-objcopy -O binary whoami.elf WHOAMI.BIN
 
 ## NAMESET — set the owner name (no keyboard)
-Reads the new name from `\\crd0\OWNER.TXT` (first line, up to 26 chars) and writes it into the live settings region
-in RAM (0x8C000024) and the display copy (0x8C0F8F78), then backs up `sysram.dat` to `\\crd0\SYSRAM.BAK` and
-delete+create-writes `sysram.dat` so the change survives a power cycle. Because it writes raw bytes it bypasses the
+Reads the new name from `\\crd0\OWNER.TXT` (first line, up to 26 chars), backs up `sysram.dat` and
+`\\drv0\data\funcset.dat` to `\\crd0\SYSRAM.BAK` / `FUNCSET.BAK`, writes the name into the owner record
+(0x8C0F8F78, the RAM copy of `funcset.dat`) and the settings block (0x8C000024), then saves both files with the OS's
+own routines (0x802C52AA for `funcset.dat`, file-service #19 via thunk 0x80350E68 for `sysram.dat`; see `ossave.h`).
+v2 and v3 never saved `funcset.dat`, so their name reverted after a battery swap. Because it writes raw bytes it bypasses the
 4-digit menu password and allows **spaces and lowercase**, which the built-in editor refuses. The password byte and
 the flag bytes after the name are not touched.
 
@@ -42,7 +44,11 @@ the flag bytes after the name are not touched.
     sh-elf-objcopy -O binary nameset.elf NAMESET.BIN
 
 ## RSTNAME — restore the owner name
-Restores `sysram.dat` from the `\\crd0\SYSRAM.BAK` backup NAMESET wrote. Safety net for NAMESET.
+Puts the old name from `\\crd0\FUNCSET.BAK` (or `SYSRAM.BAK`) back into both RAM copies and saves both files with
+the same OS calls as NAMESET. Safety net for NAMESET.
+
+`ossave.h` checks the two OS thunks byte-for-byte and the tools refuse on any firmware other than CY104 OS 01.01.
+v4 is built but not yet run on hardware.
 
     sh-elf-gcc $F -c rstname.c sys.S && sh-elf-gcc $F -T sdboot.ld rstname.o sys.o -lgcc -o rstname.elf
     sh-elf-objcopy -O binary rstname.elf RSTNAME.BIN
