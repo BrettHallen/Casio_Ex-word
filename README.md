@@ -56,6 +56,29 @@ These are the models that I currently have:
 - XD-80A
 - XD-E15
 
+| Model                   | Year | Code   | OS (PVOS)             | Display | Resolution                         | USB   | Power | Storage       |
+|-------------------------|------|--------|-----------------------|---------|------------------------------------|-------|-------|---------------|
+| Dataplus 2 XD-LP4700    |      | L127   | ?                     | B&W     | 480×320 (5.0" FSTN)²               |       | 2xAAA | SD²           |
+| Dataplus 4 XD-SF4800    |      | L851   | 5.00¹                 | B&W     | 480×320 (5.0")                     |       | 2xAAA |               |
+| Dataplus 4 XD-SP4850    |      | L831³  | 5.00¹                 | B&W     | 480×320 (5.0")²                    | Mini  | 2xAAA | Micro SD      |
+| Dataplus 5 XD-A4800     |      | CY104  | 6.00                  | COL     | 528×320 (5.0" TFT)                 | Micro | 2xAA  | Micro SD      |
+| Dataplus 6 XD-B6800     |      | CY163  | 6.00¹                 | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  |               |
+| Dataplus 6 XD-D4850     |      | CY425  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  |               |
+| Dataplus 6 XD-D5900MED  |      | CY419  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  |               |
+| Dataplus 6 XD-D6100     |      | ?      | 7.00?¹ ²              | COL²    | 528×320 + 240×96 sub-screen²       |       | 2xAA² |               |
+| Dataplus 7 XD-N4800     |      | ?      | 7.00?¹ ²              | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  | SD + Micro SD |
+
+Display, resolution and power are from Casio's official spec pages (arch.casio.jp) unless marked.
+Main screens are 5.0" panels under a 5.3" touch panel; DP6/DP7 sub-screens are 2.6" colour touch panels.
+The XD-A4800 PVOS is read from my own NOR dump (`CASIOPVOS600` boot-area signature).
+
+¹ PVOS from the `CASIOPVOSnnn` boot-area signature in [dictdump](https://github.com/dictdump/dictdump) reference dumps of
+  the same hardware family, not yet from these units: L823/L850 (DP4) = 5.00; CY102–127, CY167, CY197 (DP5/DP6 XD-A/XD-B)
+  = 6.00; CY405/410/413/436 (XD-D generation) accept both 6.00 and 7.00 images. Confirm by dumping each unit.<br>
+² Not on Casio's spec archive; inferred from the sibling model (XD-LP4600 for the LP4700, XD-SF4800 for the SP4850,
+  XD-D/XD-N generation for the D6100 and N4800).<br>
+³ The [`XD-SP4850`](/XD-SP4850) BIOS screen reads `L831` (and libexword reports `Sub: gy831`).
+
 ## BIOS Version/Test Mode
 [1] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.  This will show the model & BIOS versions.<br>
 [2] Now press [▶] [▶] [訳/決定].  There should be two short beeps.<br>
