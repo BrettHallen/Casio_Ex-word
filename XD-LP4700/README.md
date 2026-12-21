@@ -1,6 +1,6 @@
 # XD-LP4700 (DATAPLUS 2)
 
-Status: **keyboard translated; Test Menu reached with pattern 2; USB not yet working** (2026-12-21).
+Status: **keyboard translated; Test Menu reached with pattern 2; USB working with patched libexword via a dock** (2026-12-21).
 
 - Keyboard in English: [`Keyboard_English.md`](Keyboard_English.md) and [`Images/XD-LP4700_Keyboard_English.png`](Images/XD-LP4700_Keyboard_English.png)
 - Generation: DATAPLUS 2 (2005), 480x320 mono FSTN screen, SD card slot, USB, RESET button on the underside.
@@ -63,7 +63,35 @@ Pattern 2 brought up the Test Menu on our unit. Pattern 1 does not work on this 
 
 ## USB connection
 
-Status: **not working yet** (2026-12-21). What we know:
+Status: **working with patched libexword through a USB dock** (2026-12-21): `connect text`, `model` and `list` all work.
+
+Two things are needed:
+
+1. **Connect through a USB 2.0 hub or dock.** Plugged straight into the Apple Silicon Mac, Casio's vendor request
+   fails with an I/O error and every endpoint stalls. Through a dock it succeeds.
+2. **Patched libexword:** [`usb_probe/libexword-dp2-host-ready.patch`](usb_probe/libexword-dp2-host-ready.patch).
+   It (a) sends Casio's "host ready" vendor request (0x41/0x01) after claiming the interface, waits 1.5 s and clears
+   the pipe halts, (b) accepts the DP2's plain 7-byte OBEX connect reply (DP3+ send 10 bytes) and uses its 2 KB MTU,
+   and (c) adds the model to `models.txt`. Checked harmless on DP5: the XD-A4800 still connects with the patched build. Apply from the libexword checkout with
+   `git apply …/libexword-dp2-host-ready.patch && make && sudo make install`.
+
+Steps: dictionary ライブラリー → 通信する → 訳/決定 (the unit only attaches to USB at this point), then
+`exword` → `connect text`. Library mode is untested on DP2.
+
+`model` reports **`gy131,ON,0220`**, sub-model **`gy127`** (matches Test Menu model L127, OS 02.20).
+Internal memory (`\_INTERNAL_00\`) `list`:
+
+```
+<tango>  fncinf.cjs  <data>  <cj900>  <cj900_01> … <cj900_05>
+drvvi.inf  crdvi.inf  siorivi.inf  username.inf  <stdy0>  drv.inf  line.inf  temp.inf
+```
+
+Through the dock, `dp2probe` got: vendor request OK, then for the libexword-style connect
+`00 80 00 0A 20 40 10 00 40 00 20` the sequence ack `00` and the OBEX reply `A0 00 07 11 00 08 00`
+(success, version 0x11, MTU 0x0800). The probe's following *plain* OBEX connect then stalled the pipes, which is the
+probe's fault: only the sequence-byte framing is valid.
+
+Details:
 
 - On the dictionary: ライブラリー → 通信する. The screen asks you to start EX-word Library and press 訳/決定. The unit only
   appears on USB **after** 訳/決定 is pressed, as `07cf:6101`, product name `CESG502` (no "Casio" in the name, so
@@ -74,13 +102,11 @@ Status: **not working yet** (2026-12-21). What we know:
   The device accepts two writes, then stops taking data.
 - Casio's Windows driver (`CESG502.sys` from TextLoader 3.10, "PVUSB") sends one vendor control request in
   StartDevice right after configuring: bmRequestType `0x41`, bRequest `0x01`, wValue 0, wIndex 0, wLength 0, and ignores
-  the result. From macOS this request fails with an I/O error, and every endpoint stalls after it. The device does not
-  re-enumerate.
+  the result. Direct to the Mac this request fails with an I/O error and every endpoint stalls (no re-enumeration).
+  Through a USB dock it succeeds.
 - TextLoader's own packet layer (`pkt_io.dll`, `obex2_in.dll`) uses the same sequence-byte OBEX framing and connect layout
   as libexword, and only issues pipe reset/abort IOCTLs. So nothing else obvious is missing on the PC side.
 
 Probe tool: [`usb_probe/dp2probe.c`](usb_probe/dp2probe.c)
 (`cc -O2 -o dp2probe dp2probe.c $(pkg-config --cflags --libs libusb-1.0)`).
 
-Open questions: is this a macOS / Apple Silicon xHCI problem with an old full-speed device, or does the DP2 need
-something else? Next tests: through a powered USB 2.0 hub, and from a Linux PC with the same probe.
