@@ -44,6 +44,26 @@ Prebuilt in this repo: `sdcard/cj136m/` (the working target) and `sdcard/dap412/
 
 `cap034` and `cap035` share a sector, so patch only one of them at a time: the CRC check refuses the second until the first is restored. Undo for any target: `python3 tools/make_restore.py C104_NOR.BIN "/Volumes/NO NAME/PATCH.BIN" --target <target>`, then run that target's write build.
 
+## Other units (XD-N4800 and later)
+
+The payload itself is unit-agnostic except for its guard and target table, which v1.1 hard-codes for the C104.
+For another unit, generate both from **that unit's verified NOR dump**:
+
+```sh
+python3 tools/find_slots.py ../XD-N4800/NOR/C468_NOR.BIN            # list single-use plugin slots
+python3 tools/find_slots.py ../XD-N4800/NOR/C468_NOR.BIN \
+        --header updadn/unit_c468.h --targets <slot>[,<slot>...]       # [--sector-kb N from NOR_Probe]
+make UNIT=c468 TARGETS="<slot>"                                        # -> sdcard/c468/<slot>/{dryrun,write}/
+make test UNIT=c468 TGT=<slot>                                         # PC harness against the C468 dump
+```
+
+`find_slots.py` reads the dump's own `sys0` directory (`0x460000`) and `modelcfg.bin`, so it needs no per-model
+addresses. It marks a slot as a candidate when its plugin is used by exactly one built-in dictionary, sits inside one
+erase sector above the plugin area, and starts with a plugin header. The header it writes holds the BIOS CRC, R-header
+model, sector size, and per target the NOR offset, size, sector and "CRC outside the slot", computed the same way the
+payload does. On the XD-A4800 dump it reproduces the v1.1 table exactly. The default build (no `UNIT=`) is unchanged
+and bit-identical to v1.1. Undo on another unit: `make_restore.py <dump> PATCH.BIN --target <slot> --sha <its sha256>`.
+
 ## Safety
 
 - Changes **only** erase the target's sector (e.g. `0x4A0000` for cj136m). It has no chip-erase command and never touches the BIOS, the OS or the boot path. If something goes wrong, the unit still boots and the Test Menu still works for a restore.

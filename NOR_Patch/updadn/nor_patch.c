@@ -6,6 +6,9 @@
  * one built-in dictionary (cap026/cap034/cap035/cj136m). Every target lies
  * inside a single 128 KB erase sector.
  *
+ * Other units: build with -DUNIT_HDR='"unit_<model>.h"', a header made from
+ * that unit's verified dump by tools/find_slots.py (guard, sector size, targets).
+ *
  * Before touching flash it checks: BIOS CRC + R header (C104), the sys0
  * directory entry, that the rest of the sector matches the verified dump
  * (CRC), that the slot holds a plugin, that PATCH.BIN is a CASIODICPLUGIN10
@@ -595,6 +598,16 @@ static int write_range(u32 first, u32 last, u32 *lba, u32 nor_sectors, u32 *crc)
 /* ------------------------------------------------------------------ */
 /* target: one built-in plugin file in the sys0 file system            */
 
+#if defined(UNIT_HDR)
+/* Another unit: guard + targets come from a header generated from that unit's
+ * verified dump by tools/find_slots.py (e.g. -DUNIT_HDR='"unit_c468.h"'). */
+#include UNIT_HDR
+#else
+/* XD-A4800 (CY104), the default unit */
+#define UNIT_MODEL    "C104"
+#define UNIT_BIOS_CRC 0xB4E2DDEDUL
+#define UNIT_RSIG     "CASIODICS04R"
+#define UNIT_HALT     "v1 supports only the XD-A4800 (C104). Nothing written."
 #define SECT_SIZE     0x20000UL            /* S29GL256P: 256 x 128 KB */
 /* targets: build with -DTGT_<name>; values from the verified C104_NOR.BIN */
 #if defined(TGT_cap026)          /* plugin of built-in cj109 only */
@@ -628,6 +641,7 @@ static int write_range(u32 first, u32 last, u32 *lba, u32 nor_sectors, u32 *crc)
 #define TGT_SECT      0x00e00000UL
 #define TGT_CRC_OUT   0x12E73C6EUL
 #endif
+#endif /* UNIT_HDR */
 #define FS_DIR_START  0x00460000UL
 #define FS_DIR_END    0x00463000UL
 #define MIN_PATCH_OFF 0x00468000UL         /* never touch anything below the plugin area */
@@ -835,9 +849,9 @@ int main(void)
 	bios_crc = ~crc_update(0xffffffffUL, NORP(0), 0x1f000);
 	put_s("BIOS CRC "); put_hex(bios_crc, 8);
 	put_s("  R header: "); put_ascii(rh->sig, 12); put_c(' '); put_ascii(rh->model, 4); endl();
-	if (bios_crc != 0xB4E2DDEDUL || !mem_eq((const void *)rh->sig, "CASIODICS04R", 12) ||
-	    !mem_eq((const void *)rh->model, "C104", 4))
-		halt("v1 supports only the XD-A4800 (C104). Nothing written.");
+	if (bios_crc != UNIT_BIOS_CRC || !mem_eq((const void *)rh->sig, UNIT_RSIG, 12) ||
+	    !mem_eq((const void *)rh->model, UNIT_MODEL, 4))
+		halt(UNIT_HALT);
 
 	if (!find_fs_entry(TGT_NAME, &addr, &size))
 		halt("sys0 entry for " TGT_NAME " not found. Nothing written.");
