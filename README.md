@@ -42,31 +42,31 @@ How it works (where the name lives, why the passcode shows up in RAM): [`XD-A480
 
 ## Casio EX-word Models
 These are the models that I currently have:
-- Dataplus 2 XD-LP4700
-- Dataplus 4 XD-SF4800
-- Dataplus 4 XD-SP4850
+- [Dataplus 2 XD-LP4700](/XD-LP4700)
+- [Dataplus 4 XD-SF4800](/XD-SF4800)
+- [Dataplus 4 XD-SP4850](/XD-SP4850)
 - [Dataplus 5 XD-A4800](/XD-A4800)
 - [Dataplus 6 XD-B6800](/XD-B6800)
 - [Dataplus 6 XD-D4850](/XD-D4850)
 - [Dataplus 6 XD-D5900MED](/XD-D5900MED)
-- Dataplus 6 XD-D6100
-- Dataplus 7 XD-N4800
+- [Dataplus 6 XD-D6100](/XD-D6100)
+- [Dataplus 7 XD-N4800](/XD-N4800)
 - XD-20
 - XD-400
 - XD-80A
 - XD-E15
 
-| Model                   | Year | Code   | OS (PVOS)             | Display | Resolution                         | USB   | Power | Storage       |
-|-------------------------|------|--------|-----------------------|---------|------------------------------------|-------|-------|---------------|
-| Dataplus 2 XD-LP4700    |      | L127   | ?                     | B&W     | 480×320 (5.0" FSTN)²               |       | 2xAAA | SD²           |
-| Dataplus 4 XD-SF4800    |      | L851   | 5.00¹                 | B&W     | 480×320 (5.0")                     |       | 2xAAA |               |
-| Dataplus 4 XD-SP4850    |      | L831³  | 5.00¹                 | B&W     | 480×320 (5.0")²                    | Mini  | 2xAAA | Micro SD      |
-| Dataplus 5 XD-A4800     |      | CY104  | 6.00                  | COL     | 528×320 (5.0" TFT)                 | Micro | 2xAA  | Micro SD      |
-| Dataplus 6 XD-B6800     |      | CY163  | 6.00¹                 | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  |               |
-| Dataplus 6 XD-D4850     |      | CY425  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  |               |
-| Dataplus 6 XD-D5900MED  |      | CY419  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  |               |
-| Dataplus 6 XD-D6100     |      | ?      | 7.00?¹ ²              | COL²    | 528×320 + 240×96 sub-screen²       |       | 2xAA² |               |
-| Dataplus 7 XD-N4800     |      | ?      | 7.00?¹ ²              | COL     | 528×320 + 240×96 colour sub-screen |       | 2xAA  | SD + Micro SD |
+| Model                   | Year   | Code   | OS (PVOS)             | Display | Resolution                         | USB   | Power | Storage       |
+|-------------------------|--------|--------|-----------------------|---------|------------------------------------|-------|-------|---------------|
+| Dataplus 2 XD-LP4700    | 2005   | L127   | ?                     | B&W     | 480×320 (5.0" FSTN)²               | Mini  | 2xAAA | SD            |
+| Dataplus 4 XD-SF4800    | 2009   | L851   | 5.00¹                 | B&W     | 480×320 (5.0")                     | Mini  | 2xAAA | Micro SD      |
+| Dataplus 4 XD-SP4850    | 2008   | L831³  | 5.00¹                 | B&W     | 480×320 (5.0")²                    | Mini  | 2xAAA | Micro SD      |
+| Dataplus 5 XD-A4800     | 2010   | CY104  | 6.00                  | COL     | 528×320 (5.0" TFT)                 | Micro | 2xAA  | Micro SD      |
+| Dataplus 6 XD-B6800     | 2011   | CY163  | 6.00¹                 | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | Micro SD      |
+| Dataplus 6 XD-D4850     | 2012   | CY425  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | 2 x Micro SD  |
+| Dataplus 6 XD-D5900MED  | 2012   | CY419  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | 2 x Micro SD  |
+| Dataplus 6 XD-D6100     | 2012   | CY423  | 7.00?¹ ²              | COL     | 528×320 + 240×96 sub-screen²       | Micro | 2xAA  | 2 x Micro SD  |
+| Dataplus 7 XD-N4800     | 2013   | CY468  | 7.00?¹ ²              | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | 2 x Micro SD  |
 
 Display, resolution and power are from Casio's official spec pages (arch.casio.jp) unless marked.
 Main screens are 5.0" panels under a 5.3" touch panel; DP6/DP7 sub-screens are 2.6" colour touch panels.
@@ -77,7 +77,11 @@ The XD-A4800 PVOS is read from my own NOR dump (`CASIOPVOS600` boot-area signatu
   = 6.00; CY405/410/413/436 (XD-D generation) accept both 6.00 and 7.00 images. Confirm by dumping each unit.<br>
 ² Not on Casio's spec archive; inferred from the sibling model (XD-LP4600 for the LP4700, XD-SF4800 for the SP4850,
   XD-D/XD-N generation for the D6100 and N4800).<br>
-³ The [`XD-SP4850`](/XD-SP4850) BIOS screen reads `L831` (and libexword reports `Sub: gy831`).
+³ The [`XD-SP4850`](/XD-SP4850) BIOS screen reads `L831` (and libexword reports `Sub: gy831`).<br>
+⁴ Not in Casio's January/February 2012 XD-D launch line-up; year inferred from the XD-D generation (2012, replaced by XD-N in 2013).
+
+Years are Japanese retail release years from launch press coverage (PC Watch, ケータイ Watch, BCN) and kakaku.com listings.
+The XD-SP4850 and XD-D4850 are school-channel variants released mid-year (Aug 2008 / Aug 2012) after their XD-SP4800 / XD-D4800 retail siblings.
 
 ## BIOS Version/Test Mode
 [1] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.  This will show the model & BIOS versions.<br>
