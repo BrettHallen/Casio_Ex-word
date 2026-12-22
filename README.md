@@ -1,6 +1,67 @@
 # Casio EX-word
 Fiddling with Japanese Casio EX-word electronic dictionaries.<br>
 
+## Running homebrew (SDLDR + Homebrew Launcher)
+**SDLDR** is a small add-in that you install over USB like any add-on dictionary. Opening it starts our **Homebrew
+Launcher** (HBL) from the SD card, which lists the programs on the card and runs the one you pick. Nothing in the
+firmware is changed, and adding a program is just copying a file to the card.
+
+> **Tested on two models only so far:** the **XD-N4800** (Dataplus 7, CY468), using SDLDR as described here, and the
+> **XD-A4800** (Dataplus 5, CY104), where the same launcher and programs run through the older
+> [firmware patch](#alternative-firmware-patch-xd-a4800). SDLDR itself hasn't been confirmed on the XD-A4800 yet.
+> Other models are untested.
+
+### What you need
+- [`exword` from my libexword fork](https://github.com/BrettHallen/libexword), built from the current source. Builds from
+  before 22 Dec 2026 corrupt add-ins on 64-bit machines, and the add-in then drops straight back to the Library.
+- The SDLDR add-in: [`XD-N4800/addin/SDLDR/`](/XD-N4800/addin/SDLDR)
+- A FAT32 SD card with the launcher files: [`NOR_Patch/hbl/sdcard/`](/NOR_Patch/hbl/sdcard)
+
+### Install and run
+1. **Prepare the card.** Copy the *contents* of `NOR_Patch/hbl/sdcard/` to the card root, so that `SDBOOT.BIN` and the
+   `HOMEBREW` folder are at the top level. Put the card in the dictionary (slot 1 on the XD-N4800).
+2. **Connect over USB.** On the dictionary open ライブラリー (Library) → パソコン接続 (PC connection), plug in the cable
+   and press 訳/決定 (Enter). There are [step-by-step pictures](/XD-D4850/USB_Connection_Steps.md) from the XD-D4850.
+3. **Install SDLDR.** Start `exword` from the folder that contains `SDLDR`:
+   ```
+   cd XD-N4800/addin
+   exword
+   connect
+   dict auth <username>
+   dict install SDLDR
+   exit
+   ```
+   If this computer has never been paired with the dictionary, run `dict reset <username>` once instead of `dict auth`.
+   **`dict reset` deletes every add-on already installed on the dictionary.**
+4. **Run it.** In the Library, open **SD Loader (Homebrew Launcher)**. Cursor up/down chooses a program, 訳/決定 runs it,
+   and the program returns to the list when it exits. "[ Back to menu ]" leaves the launcher.
+
+If the unit freezes, press RESET. To uninstall, connect again, run `dict auth <username>`, then `dict remove SDLDR`.
+
+### Programs included
+These are in [`NOR_Patch/hbl/sdcard/HOMEBREW/`](/NOR_Patch/hbl/sdcard/HOMEBREW). Not every program has been checked on both models.
+
+| Program | What it does | Writes to |
+|---|---|---|
+| [`DEMO`](/NOR_Patch/sdload/demos) | Graphics demo: plasma, bouncing balls, starfield | nothing |
+| [`SNAKE`](/NOR_Patch/sdload/demos) | Snake, steered with the cursor keys | nothing |
+| [`KEYVIEW`](/NOR_Patch/sdload/demos) | Shows key codes as you press keys (hold 訳/決定 for 3 s to exit) | nothing |
+| [`EXPLR`](/NOR_Patch/explr) | File explorer with hex, text and picture viewers | nothing |
+| [`EXPLRCP`](/NOR_Patch/explr) | EXPLR plus copying a file to the SD card | SD card |
+| [`WHOAMI`](/NOR_Patch/sdload/README.md#whoami--show-owner-name--password-read-only) | Shows the owner name and passcode (XD-A4800 and XD-N4800) | nothing |
+| [`NAMESET`](/NOR_Patch/sdload/README.md#nameset--set-the-owner-name-no-keyboard) | Sets the owner name from `OWNER.TXT` (XD-A4800; XD-N4800 support is new and not yet run on a real unit) | **internal memory**, SD card backup |
+| [`RSTNAME`](/NOR_Patch/sdload/README.md#rstname--restore-the-owner-name) | Undoes NAMESET from its backup (same models as NAMESET) | **internal memory** |
+
+The three owner-name tools refuse to run on any other model, because the addresses they use are per-model.
+
+To add your own, put a `<NAME>.BIN` in `HOMEBREW` on the card. The format and size limit are in the
+[launcher README](/NOR_Patch/hbl/README.md).
+
+### Alternative: firmware patch (XD-A4800)
+Before SDLDR worked, we started the launcher by patching one built-in dictionary slot (`cj136m`, 類語例解辞典) with the same
+SD loader. It still works, but it **writes to the firmware flash**, so try SDLDR first. Steps, safety notes and undo are in
+[`NOR_Patch/`](/NOR_Patch), and the background is in [`XD-A4800/NOR_findings/`](/XD-A4800/NOR_findings).
+
 ## [libexword](https://github.com/BrettHallen/libexword)
 Library that implements low-level OBEX commands to communicate with Casio EX-word dictionaries.<br>
 
@@ -12,22 +73,10 @@ This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe
 An open-source/portable version of Casio's ```MDSR2.dll``` library decryptor.
 
 ## [Electronic Dictionary Firmware Tools](https://github.com/dictscript/dictscript)
-Tools for dumping firmware & loading home brew.  I couldn't get the "transfer NDUMP via USB as an add-in" process to work on my models and so went the OS UPDATE via SD card route.
+Tools for dumping firmware & loading home brew.  The "transfer NDUMP via USB as an add-in" process now works on my XD-N4800 with the fixed libexword. Before that fix I used the OS UPDATE via SD card route ([`NOR_Dumper/`](/NOR_Dumper)).
 
 ## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
 Some information about loading compressed music files.
-
-## Running homebrew on the XD-A4800 (Dataplus 5 / CY104)
-Official add-ins bounce on this unit (there is no launcher entry for the homebrew content code `0x700`). The route
-that works is to NOR-patch one unused built-in plugin slot with an SD loader, then run programs off the card:
-
-1. **Patch once** — flash **SDLOAD** into the `cj136m` slot (the 類語例解辞典 dictionary); only one 128 KB sector is
-   erased, the BIOS/OS/boot are untouched. See [`NOR_Patch/`](/NOR_Patch).
-2. **Copy the SD card** — put `NOR_Patch/hbl/sdcard/` on the card root (the **Homebrew Launcher** + programs).
-3. **Run** — open 類語例解辞典; the launcher lists the programs (DEMO, SNAKE, KEYVIEW, WHOAMI, NAMESET, RSTNAME).
-
-Full write-up and background: [`NOR_Patch/README.md`](/NOR_Patch) and [`XD-A4800/NOR_findings/`](/XD-A4800/NOR_findings)
-(add-in loader RE, the code-execution milestone, the owner-name password finding).
 
 ## Patching Username & Passcode
 Step-by-step guide: [`Owner_Name/`](/Owner_Name).
@@ -36,7 +85,7 @@ These home-brew tools can be used for modifying a device's username & passcode. 
 above (they're already on the card in [`NOR_Patch/hbl/sdcard/HOMEBREW/`](/NOR_Patch/hbl/sdcard/HOMEBREW)).
 - [**WHOAMI**](/NOR_Patch/sdload/README.md#whoami--show-owner-name--password-read-only): show the current username & passcode (read-only) · [`WHOAMI.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/WHOAMI.BIN) · [source](/NOR_Patch/sdload/whoami.c)
 - [**NAMESET**](/NOR_Patch/sdload/README.md#nameset--set-the-owner-name-no-keyboard): patch the username, including spaces and lower case. Put the new name on the first line of `OWNER.TXT` on the card root · [`NAMESET.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/NAMESET.BIN) · [source](/NOR_Patch/sdload/nameset.c)
-- [**RSTNAME**](/NOR_Patch/sdload/README.md#rstname--restore-the-owner-name): undo NAMESET, restoring the `SYSRAM.BAK` backup it made · [`RSTNAME.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/RSTNAME.BIN) · [source](/NOR_Patch/sdload/rstname.c)
+- [**RSTNAME**](/NOR_Patch/sdload/README.md#rstname--restore-the-owner-name): undo NAMESET, restoring the name from the backups it made (`FUNCSET.BAK` / `SYSRAM.BAK`) · [`RSTNAME.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/RSTNAME.BIN) · [source](/NOR_Patch/sdload/rstname.c)
 
 How it works (where the name lives, why the passcode shows up in RAM): [`XD-A4800/NOR_findings/owner_name.md`](/XD-A4800/NOR_findings/owner_name.md).
 
@@ -56,17 +105,17 @@ These are the models that I currently have:
 - XD-80A
 - XD-E15
 
-| Model                   | Year   | Code   | OS (PVOS)             | Display | Resolution                         | USB   | Power | Storage       |
-|-------------------------|--------|--------|-----------------------|---------|------------------------------------|-------|-------|---------------|
-| Dataplus 2 XD-LP4700    | 2005   | L127   | ?                     | B&W     | 480×320 (5.0" FSTN)²               | Mini  | 2xAAA | SD            |
-| Dataplus 4 XD-SF4800    | 2009   | L851   | 5.00¹                 | B&W     | 480×320 (5.0")                     | Mini  | 2xAAA | Micro SD      |
-| Dataplus 4 XD-SP4850    | 2008   | L831³  | 5.00¹                 | B&W     | 480×320 (5.0")²                    | Mini  | 2xAAA | Micro SD      |
-| Dataplus 5 XD-A4800     | 2010   | CY104  | 6.00                  | COL     | 528×320 (5.0" TFT)                 | Micro | 2xAA  | Micro SD      |
-| Dataplus 6 XD-B6800     | 2011   | CY163  | 6.00¹                 | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | Micro SD      |
-| Dataplus 6 XD-D4850     | 2012   | CY425  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | 2 x Micro SD  |
-| Dataplus 6 XD-D5900MED  | 2012   | CY419  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | 2 x Micro SD  |
-| Dataplus 6 XD-D6100     | 2012   | CY423  | 7.00?¹ ²              | COL     | 528×320 + 240×96 sub-screen²       | Micro | 2xAA  | 2 x Micro SD  |
-| Dataplus 7 XD-N4800     | 2013   | CY468  | 7.00?¹ ²              | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  | 2 x Micro SD  |
+| Model                   | Year   | Code   | OS (PVOS)             | Display | Resolution                         | USB   | Power | Internal Storage | External Storage |
+|-------------------------|--------|--------|-----------------------|---------|------------------------------------|-------|-------|------------------|------------------|
+| Dataplus 2 XD-LP4700    | 2005   | L127   | ?                     | B&W     | 480×320 (5.0" FSTN)²               | Mini  | 2xAAA |                  | SD               |
+| Dataplus 4 XD-SF4800    | 2009   | L851   | 5.00¹                 | B&W     | 480×320 (5.0")                     | Mini  | 2xAAA |                  | Micro SD         |
+| Dataplus 4 XD-SP4850    | 2008   | L831³  | 5.00¹                 | B&W     | 480×320 (5.0")²                    | Mini  | 2xAAA |                  | Micro SD         |
+| Dataplus 5 XD-A4800     | 2010   | CY104  | 6.00                  | COL     | 528×320 (5.0" TFT)                 | Micro | 2xAA  |                  | Micro SD         |
+| Dataplus 6 XD-B6800     | 2011   | CY163  | 6.00¹                 | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  |                  | Micro SD         |
+| Dataplus 6 XD-D4850     | 2012   | CY425  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  |                  | 2 x Micro SD     |
+| Dataplus 6 XD-D5900MED  | 2012   | CY419  | 7.00 (+6.00 compat)¹  | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  |                  | 2 x Micro SD     |
+| Dataplus 6 XD-D6100     | 2012   | CY423  | 7.00?¹ ²              | COL     | 528×320 + 240×96 sub-screen²       | Micro | 2xAA  |                  | 2 x Micro SD     |
+| Dataplus 7 XD-N4800     | 2013   | CY468  | 7.00?¹ ²              | COL     | 528×320 + 240×96 colour sub-screen | Micro | 2xAA  |                  | 2 x Micro SD     |
 
 Display, resolution and power are from Casio's official spec pages (arch.casio.jp) unless marked.
 Main screens are 5.0" panels under a 5.3" touch panel; DP6/DP7 sub-screens are 2.6" colour touch panels.
