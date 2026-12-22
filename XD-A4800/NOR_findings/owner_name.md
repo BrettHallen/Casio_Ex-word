@@ -111,7 +111,10 @@ so the new name showed until the batteries came out; a cold boot then reloaded t
 `0x802C52AA` for `funcset.dat` (with the OS's own path string at `0x8035FE81`) and thunk `0x80350E68` for
 `sysram.dat`. Backups go to `\\crd0\FUNCSET.BAK` and `\\crd0\SYSRAM.BAK` first. NAMESET checks that the name in
 `funcset.dat` matches RAM `0x8C0F8F78` before touching anything, and both tools check the OS code bytes and refuse
-on any other firmware. Helper: `NOR_Patch/sdload/ossave.h`. Status: built, **not yet run on hardware**.
+on any other firmware. Helper: `NOR_Patch/sdload/ossave.h`. Status: **confirmed on hardware 2026-12-21**
+(name survives a battery swap). v5 adds the XD-N4800 and units with no name set, by also setting the "name registered" flag
+at record `+0x48` (`+0x44` is the title). The menu only shows the name while that flag is 1; 削除 clears it and fills the
+name and password with spaces.
 
 ## Setting the name with homebrew (NAMESET) — spaces + lowercase
 
