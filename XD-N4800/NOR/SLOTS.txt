@@ -1,0 +1,136 @@
+C468_NOR.BIN: 0x2000000 bytes, sha256 41caafc647c5f3fccc679cf237c590f444ce1455d90d633dff3a2bab73dcba29
+R header CASIODICS04R model C468, BIOS CRC32 0-1F000 CAE0C5CF
+PVOS in boot area: CASIOPVOS700, CASIOPVOS710
+sys0: 243 files, 127 plugins (.dca); modelcfg.bin at 0x464200 (0x1c88 bytes)
+
+plugin         NOR    size    sector  users  content    sector shared with
+ cj018m  0x0468000 0x07f68 0x0460000      1  cj018      cj032m.bin, cj033m.bin, cj034m.bin, cj031m.bin … (crosses sector / below plugin area)
+ cj128m  0x0478000 0x05028 0x0460000      1  cj128      cj032m.bin, cj033m.bin, cj034m.bin, cj031m.bin … (crosses sector / below plugin area)
+ cj131m  0x047e000 0x0e4d0 0x0460000      1  cj131      cj032m.bin, cj033m.bin, cj034m.bin, cj031m.bin … (crosses sector / below plugin area)
+*cj148m  0x0496000 0x08ab4 0x0480000      1  cj148      cj146m.bin, cj144m.bin, cj135m.bin, cj137m.bin …
+*cj173m  0x04a8000 0x158fc 0x04a0000      1  cj173      cj157m.bin, cj156m.bin, cj174m.bin, cj167m.bin …
+*cj176m  0x04c2000 0x088e8 0x04c0000      1  cj176      cj185m.dca, cj182m.bin, cj179m.bin, cj187m.dca …
+*cj185m  0x04d2000 0x0581c 0x04c0000      1  cj185      cj182m.bin, cj179m.bin, cj187m.dca, cj175m.bin …
+ cj187m  0x04d8000 0x08bc4 0x04c0000      1  cj187      cj185m.dca, cj182m.bin, cj179m.bin, cj175m.bin … (crosses sector / below plugin area)
+*cj197m  0x04e4000 0x01f94 0x04e0000      1  cj197      cj194m.bin, cj193m.bin, cj192m.bin, cj225m.bin …
+*cj198m  0x04e6000 0x01fa4 0x04e0000      1  cj198      cj197m.dca, cj194m.bin, cj193m.bin, cj192m.bin …
+ cj215m  0x04ea000 0x07718 0x04e0000      2  cj215,cj131 cj197m.dca, cj194m.bin, cj193m.bin, cj192m.bin …
+*cj264m  0x04f6000 0x076c8 0x04e0000      1  cj264      cj197m.dca, cj194m.bin, cj193m.bin, cj192m.bin …
+*cj317m  0x0504000 0x09836 0x0500000      1  cj317      cj350m.bin, cj332m.bin, cj331m.bin, cj353m.bin …
+*cj323m  0x050e000 0x068a8 0x0500000      1  cj323      cj350m.bin, cj332m.bin, cj331m.bin, cj353m.bin …
+ cj361m  0x051c000 0x04bd4 0x0500000      1  cj361      cj350m.bin, cj332m.bin, cj331m.bin, cj353m.bin … (crosses sector / below plugin area)
+*cj371m  0x0524000 0x045fc 0x0520000      1  cj371      cj370m.bin, cj465m.bin, cj464m.bin, cj463m.bin …
+ cj479m  0x0532000 0x12abc 0x0520000      1  cj479      cj370m.bin, cj465m.bin, cj464m.bin, cj463m.bin … (crosses sector / below plugin area)
+*cj481m  0x0546000 0x06da4 0x0540000      1  cj481      cj628m.bin, cj627m.bin, cj626m.bin, cj612m.bin …
+*cj486m  0x054e000 0x05f69 0x0540000      1  cj486      cj628m.bin, cj627m.bin, cj626m.bin, cj612m.bin …
+*cj642m  0x056e000 0x05239 0x0560000      1  cj642      cj668m.bin, cj629m.bin, cj630m.bin, cj634m.bin …
+*cj674m  0x0580000 0x05e64 0x0580000      1  cj674      cj688m.dca, cj685m.bin, cj675m.dca, cj679m.bin …
+*cj675m  0x0586000 0x04e00 0x0580000      1  cj675      cj688m.dca, cj685m.bin, cj674m.dca, cj679m.bin …
+*cj680m  0x058e000 0x074fc 0x0580000      1  cj680      cj688m.dca, cj685m.bin, cj675m.dca, cj674m.dca …
+ cj688m  0x059a000 0x08c38 0x0580000      1  cj688      cj685m.bin, cj675m.dca, cj674m.dca, cj679m.bin … (crosses sector / below plugin area)
+ cj900m  0x05a8000 0x12708 0x05a0000      5  cj900,cj900,cj900 cj698m.bin, cj696m.bin, cj703m.bin, cap001.dca …
+ cap001  0x05bc000 0x05301 0x05a0000      3  cj679,cj359,cj224 cj698m.bin, cj696m.bin, cj703m.bin, cj900m.dca … (crosses sector / below plugin area)
+ cap002  0x05c2000 0x111b8 0x05c0000      5  cj478,cj350,cj081 cap004.dca
+*cap004  0x05d4000 0x0a4e0 0x05c0000      1  cj010      cap002.dca
+*cap006  0x05e0000 0x047b0 0x05e0000      1  cj165      cap010.dca, cap012.dca, cap011.dca
+ cap010  0x05e6000 0x10ab4 0x05e0000      9  cj175,cj174,cj304 cap006.dca, cap012.dca, cap011.dca
+*cap011  0x05f8000 0x04455 0x05e0000      1  cj315      cap006.dca, cap010.dca, cap012.dca
+ cap012  0x05fe000 0x06864 0x05e0000     17  cj137,cj177,cj178 cap006.dca, cap010.dca, cap011.dca (crosses sector / below plugin area)
+ cap013  0x0606000 0x0b6ad 0x0600000     18  cj146,cj042,cj030 cap027.dca, cap026.dca, cap021.dca
+ cap021  0x0612000 0x05998 0x0600000      6  cj459,cj460,cj461 cap027.dca, cap026.dca, cap013.dca
+*cap026  0x0618000 0x04d08 0x0600000      1  cj109      cap027.dca, cap021.dca, cap013.dca
+ cap027  0x061e000 0x05924 0x0600000      5  cj167,cj166,cj664 cap026.dca, cap021.dca, cap013.dca (crosses sector / below plugin area)
+ cap032  0x0624000 0x07be2 0x0620000     10  cj144,cj611,cj612 cap034.dca, cap041.dca, cap035.dca
+*cap034  0x062c000 0x05f8c 0x0620000      1  cj179      cap032.dca, cap041.dca, cap035.dca
+*cap035  0x0632000 0x05192 0x0620000      1  cj013      cap032.dca, cap034.dca, cap041.dca
+ cap041  0x0638000 0x11368 0x0620000      1  cj220      cap032.dca, cap034.dca, cap035.dca (crosses sector / below plugin area)
+ cap042  0x064a000 0x05504 0x0640000      9  cj052,cj053,cj465 cap050.dca, cap044.dca, cap043.dca
+*cap043  0x0650000 0x06736 0x0640000      1  cj233      cap050.dca, cap044.dca, cap042.dca
+*cap044  0x0658000 0x041b0 0x0640000      1  cj239      cap050.dca, cap043.dca, cap042.dca
+ cap050  0x065e000 0x06471 0x0640000      1  cj019      cap044.dca, cap043.dca, cap042.dca (crosses sector / below plugin area)
+ cap051  0x0666000 0x10210 0x0660000      5  cj626,cj627,cj628 cap052.dca
+ cap052  0x0678000 0x08e08 0x0660000      3  cj650,cj651,cj652 cap051.dca (crosses sector / below plugin area)
+ cap054  0x0682000 0x04c9c 0x0680000      4  az000,az001,cj210 cap059.dca, cap058.dca, cap056.dca
+ cap056  0x0688000 0x06c0c 0x0680000      2  cj004,cj221 cap059.dca, cap058.dca, cap054.dca
+*cap058  0x0690000 0x0a820 0x0680000      1  cj698      cap059.dca, cap056.dca, cap054.dca
+ cap059  0x069c000 0x04a11 0x0680000      1  cj259      cap058.dca, cap056.dca, cap054.dca (crosses sector / below plugin area)
+*cap061  0x06a2000 0x0a444 0x06a0000      1  cj696      cap062.dca
+ cap062  0x06ae000 0x059f0 0x06a0000      2  cj703,cj704 cap061.dca
+ dap000  0x0e62000 0x0d754 0x0e60000      0  -          dap002.dca, dap001.dca
+ dap001  0x0e70000 0x09dc0 0x0e60000      0  -          dap002.dca, dap000.dca
+ dap002  0x0e7a000 0x09144 0x0e60000      0  -          dap001.dca, dap000.dca (crosses sector / below plugin area)
+ dap009  0x0e84000 0x0c75c 0x0e80000      0  -          dap017.dca, dap023.dca, dap028.dca
+ dap017  0x0e92000 0x04c80 0x0e80000      0  -          dap023.dca, dap028.dca, dap009.dca
+ dap023  0x0e98000 0x04e1c 0x0e80000      0  -          dap017.dca, dap028.dca, dap009.dca
+ dap028  0x0e9e000 0x05158 0x0e80000      0  -          dap017.dca, dap023.dca, dap009.dca (crosses sector / below plugin area)
+ dap029  0x0ea4000 0x04bfc 0x0ea0000      0  -          dap030.dca, dap031.dca, dap032.dca
+ dap030  0x0eaa000 0x0a38c 0x0ea0000      0  -          dap029.dca, dap031.dca, dap032.dca
+ dap031  0x0eb6000 0x06c48 0x0ea0000      0  -          dap029.dca, dap030.dca, dap032.dca
+ dap032  0x0ebe000 0x0a82c 0x0ea0000      0  -          dap029.dca, dap030.dca, dap031.dca (crosses sector / below plugin area)
+ dap033  0x0eca000 0x05170 0x0ec0000      0  -          dap034.dca, dap035.dca, dap037.dca
+ dap034  0x0ed0000 0x057dc 0x0ec0000      0  -          dap035.dca, dap037.dca, dap033.dca
+ dap035  0x0ed6000 0x072f4 0x0ec0000      0  -          dap034.dca, dap037.dca, dap033.dca
+ dap037  0x0ede000 0x05120 0x0ec0000      0  -          dap034.dca, dap035.dca, dap033.dca (crosses sector / below plugin area)
+ dap040  0x0ee4000 0x07c10 0x0ee0000      0  -          dap050.dca, dap052.dca
+ dap050  0x0eec000 0x073f0 0x0ee0000      0  -          dap040.dca, dap052.dca
+ dap052  0x0ef4000 0x11e28 0x0ee0000      0  -          dap040.dca, dap050.dca (crosses sector / below plugin area)
+ dap075  0x0f06000 0x0d938 0x0f00000      0  -          dap076.dca, dap077.dca
+ dap076  0x0f14000 0x04f5b 0x0f00000      0  -          dap077.dca, dap075.dca
+ dap077  0x0f1a000 0x06568 0x0f00000      0  -          dap076.dca, dap075.dca (crosses sector / below plugin area)
+ dap078  0x0f22000 0x043e4 0x0f20000      0  -          dap100.dca, dap200.dca
+ dap100  0x0f28000 0x0ac18 0x0f20000      0  -          dap078.dca, dap200.dca
+ dap200  0x0f34000 0x1261c 0x0f20000      0  -          dap078.dca, dap100.dca (crosses sector / below plugin area)
+ dap202  0x0f48000 0x10ec4 0x0f40000      0  -          dap203.dca
+ dap203  0x0f5a000 0x052f8 0x0f40000      0  -          dap202.dca
+ dap300  0x0f60000 0x0471c 0x0f60000      0  -          dap400.dca, dap401.dca
+ dap400  0x0f66000 0x0f3fc 0x0f60000      0  -          dap401.dca, dap300.dca
+ dap401  0x0f76000 0x0ed80 0x0f60000      0  -          dap400.dca, dap300.dca (crosses sector / below plugin area)
+ dap402  0x0f86000 0x0e1a0 0x0f80000      0  -          dap403.dca
+ dap403  0x0f96000 0x0d868 0x0f80000      0  -          dap402.dca (crosses sector / below plugin area)
+ dap404  0x0fa4000 0x0f4b0 0x0fa0000      0  -          dap405.dca
+ dap405  0x0fb4000 0x0f80c 0x0fa0000      0  -          dap404.dca (crosses sector / below plugin area)
+ dap406  0x0fc4000 0x0fd44 0x0fc0000      0  -          dap407.dca
+ dap407  0x0fd4000 0x12fe4 0x0fc0000      0  -          dap406.dca (crosses sector / below plugin area)
+ dap408  0x0fe8000 0x10974 0x0fe0000      0  -          dap409.dca
+ dap409  0x0ffa000 0x114cc 0x0fe0000      0  -          dap408.dca (crosses sector / below plugin area)
+ dap410  0x100c000 0x10e38 0x1000000      0  -          dap411.dca
+ dap411  0x101e000 0x14f18 0x1000000      0  -          dap410.dca (crosses sector / below plugin area)
+ dap412  0x1034000 0x179e0 0x1020000      0  -           (crosses sector / below plugin area)
+ dap413  0x104c000 0x175d4 0x1040000      0  -           (crosses sector / below plugin area)
+ dap414  0x1064000 0x1069c 0x1060000      0  -          dap415.dca
+ dap415  0x1076000 0x11e70 0x1060000      0  -          dap414.dca (crosses sector / below plugin area)
+ dap416  0x1088000 0x0a984 0x1080000      0  -          dap417.dca
+ dap417  0x1094000 0x0d304 0x1080000      0  -          dap416.dca (crosses sector / below plugin area)
+ dap418  0x10a2000 0x14f44 0x10a0000      0  -          dap419.dca
+ dap419  0x10b8000 0x16b58 0x10a0000      0  -          dap418.dca (crosses sector / below plugin area)
+ dap420  0x10d0000 0x03a28 0x10c0000      0  -          dap421.dca, dap422.dca
+ dap421  0x10d4000 0x02d84 0x10c0000      0  -          dap420.dca, dap422.dca
+ dap422  0x10d8000 0x13460 0x10c0000      0  -          dap420.dca, dap421.dca (crosses sector / below plugin area)
+ dap423  0x10ec000 0x0523c 0x10e0000      0  -          dap424.dca
+ dap424  0x10f2000 0x0e6d0 0x10e0000      0  -          dap423.dca (crosses sector / below plugin area)
+ ds1000  0x1102000 0x12a8c 0x1100000      0  -          dap003.dca
+ dap003  0x1116000 0x0baf0 0x1100000      0  -          ds1000.dca (crosses sector / below plugin area)
+ dap004  0x1122000 0x08c64 0x1120000      0  -          dap010.dca
+ dap010  0x112c000 0x17cbc 0x1120000      0  -          dap004.dca (crosses sector / below plugin area)
+ dap011  0x1144000 0x08618 0x1140000      0  -          dap012.dca, dap013.dca
+ dap012  0x114e000 0x0e0ac 0x1140000      0  -          dap011.dca, dap013.dca
+ dap013  0x115e000 0x06b4c 0x1140000      0  -          dap011.dca, dap012.dca (crosses sector / below plugin area)
+ dap018  0x1166000 0x07be0 0x1160000      0  -          dap019.dca, dap020.dca
+ dap019  0x116e000 0x0b3a0 0x1160000      0  -          dap020.dca, dap018.dca
+ dap020  0x117a000 0x06778 0x1160000      0  -          dap019.dca, dap018.dca (crosses sector / below plugin area)
+ dap021  0x1182000 0x07de4 0x1180000      0  -          dap038.dca, dap039.dca, dap041.dca
+ dap038  0x118a000 0x055e0 0x1180000      0  -          dap021.dca, dap039.dca, dap041.dca
+ dap039  0x1190000 0x04eb8 0x1180000      0  -          dap021.dca, dap038.dca, dap041.dca
+ dap041  0x1196000 0x0885c 0x1180000      0  -          dap021.dca, dap038.dca, dap039.dca
+ dap042  0x11a0000 0x053c4 0x11a0000      0  -          dap081.dca, dap043.dca
+ dap043  0x11a6000 0x08fcc 0x11a0000      0  -          dap081.dca, dap042.dca
+ dap081  0x11b0000 0x1a464 0x11a0000      0  -          dap043.dca, dap042.dca (crosses sector / below plugin area)
+ dap082  0x11cc000 0x05194 0x11c0000      0  -          dap005.dca, dap120.dca, dap085.dca
+ dap085  0x11d2000 0x05b80 0x11c0000      0  -          dap005.dca, dap120.dca, dap082.dca
+ dap005  0x11d8000 0x058f8 0x11c0000      0  -          dap120.dca, dap082.dca, dap085.dca
+ dap120  0x11de000 0x04d9c 0x11c0000      0  -          dap005.dca, dap082.dca, dap085.dca (crosses sector / below plugin area)
+ dap110  0x11e4000 0x08fa0 0x11e0000      0  -          dap022.dca
+ dap022  0x11ee000 0x08e4c 0x11e0000      0  -          dap110.dca
+
+* = candidate (single-use, one sector, plugin header). Content folder -> dictionary name:
+  run MAPPER on the unit, or read the folder's title graphics, before choosing.

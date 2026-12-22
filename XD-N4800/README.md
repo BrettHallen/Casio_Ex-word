@@ -13,7 +13,29 @@ Goal: the same result as on the [XD-A4800](../XD-A4800): one built-in dictionary
 that dictionary starts the **Homebrew Launcher** from the SD card. The playbook is
 [`REPRODUCTION_GUIDE.md`](../REPRODUCTION_GUIDE.md); this page is the XD-N4800 version of it.
 
-**Status (2026-12-21):** prepared, nothing run on the unit yet. Phase 1 below is read-only.
+**Status (2026-12-22):**
+
+- **Add-ins run on this unit.** The HELLO add-in ran once libexword was fixed (`_crypt()` in `src/dict.c` used
+  `long`, 8 bytes on a 64-bit Mac, which corrupted every `.htm` uploaded by `dict install`). That bug, not a lock on
+  the device, is why add-ins bounced before. A plain add-in is now the easiest way to run code here; the NOR patch is optional.
+- **Firmware dumped** with the stock NDUMP add-in (`addin/NDUMP`). `NOR/C468_NOR.BIN` stays local (never commit it);
+  its hash is in [`NOR/SHA256SUMS.txt`](NOR/SHA256SUMS.txt). 32 MB, R header `CASIODICS04R` model `C468`,
+  BIOS CRC32 (0-0x1F000) `CAE0C5CF`, PVOS 7.00 and 7.10.
+- **OS UPDATE header differs from DP5/DP6:** the Test Menu loader wants `CASIO CY46x ADDIN MODULE FOR RELEASE ROM`.
+  That is why the `CY10x` files failed with `NOW LOADING UPDATE MODULE 0:1 - FAILED` (the `0:` is the card slot).
+  Build N4800 updaters with `make UNIT=c468 HDR=CY46X ...`.
+- All 8 BIOS SD/FAT signatures that NOR_Dumper uses are found in the C468 BIOS. The sys0 layout is the same as the
+  XD-D generation (directory at 0x460000, modelcfg.bin at 0x464200).
+- **Plugin slots:** cj136m (used on the XD-A4800) is not a single-use slot here. The full candidate list is in
+  [`NOR/SLOTS.txt`](NOR/SLOTS.txt). Builds are ready in `../NOR_Patch/sdcard/c468/` for cj371m (化学反応式), cap035
+  (cj013 カタカナ語), cap026 (cj109 NHK アクセント) and cap034 (cj179 コロケーション). The PC harness patched cj371m in a copy of the
+  dump: one sector erased, everything else unchanged. None of these has been run on the unit; a write still needs Brett's go-ahead.
+- **SD loader as an add-in (no flash write) WORKS:** `addin/SDLDR` packages SDLOAD as an add-in (`dicapl="700"`,
+  `sdldr.d01`, built with `-DSLOT_LABEL='"add-in"'`). Install it with `dict install SDLDR` and open it with the
+  Homebrew Launcher files on the SD card in slot 1. The `.d01` must be named after the add-in id in lower case
+  (`sdldr.d01` for `SDLDR`); with any other name the add-in bounces straight back to the Library.
+
+The phases below were written before any of this was known and are kept for reference.
 
 ### What we already know without touching the unit
 
@@ -22,11 +44,11 @@ There is no XD-N reference image anywhere public, so these are checked against t
 
 | Item | XD-A4800 (CY104) | XD-D generation (CY405/413/436) | XD-N4800 (CY468) |
 |---|---|---|---|
-| Test Menu OS-UPDATE header | `CASIO CY10x ADDIN…` | same, all three | expected same (both spellings ship anyway) |
+| Test Menu OS-UPDATE header | `CASIO CY10x ADDIN…` | same, all three | **`CASIO CY46x ADDIN…`** (from the dump) |
 | UPDADN load / entry | `0x8C18FF80` / `0x8C190000` | same | expected same |
-| BIOS SD/FAT routines (8 signatures) | found | all 8 found uniquely in each BIOS, incl. CY436's newer build (CRC `BC8DABEE`) | the payload searches; first run shows the result |
-| NOR size / R header | 32 MB, `CASIODICS04R` | 32 MB, `CASIODICS04R` | read from the R header on the unit |
-| PVOS | 6.00 | 6.00 + 7.00 | expected 7.00 |
+| BIOS SD/FAT routines (8 signatures) | found | all 8 found uniquely in each BIOS, incl. CY436's newer build (CRC `BC8DABEE`) | all 8 found (BIOS CRC `CAE0C5CF`) |
+| NOR size / R header | 32 MB, `CASIODICS04R` | 32 MB, `CASIODICS04R` | 32 MB, `CASIODICS04R` `C468` |
+| PVOS | 6.00 | 6.00 + 7.00 | 7.00 + 7.10 |
 | Hardware registers (LCD `0xB4000000`, keys `0xA44B0000`, SDHI `0xA4CF0000`, RTC) | used by our tools | same literals in BIOS/boot code | expected same |
 | sys0 directory | `0x460000` | `0x460000` | expected same; `find_slots.py` checks |
 | modelcfg.bin | `0x463000` | moves (`0x462C00`–`0x463E00`) | read from the directory |
@@ -44,8 +66,10 @@ Two things differ from the A4800 in practice:
 
 ### Phase 1: read-only (no flash writes)
 
-**Step 0 (optional, no risk): try a homebrew add-in.** Install the brain-hackers HELLO add-in over USB with libexword,
-as on the other units, and open it from the Library. If it runs, this unit has the add-in loader and the NOR patch
+**Step 0 (optional, no risk): try a homebrew add-in.** Install the brain-hackers HELLO add-in
+([`addin/HELLO/`](addin/HELLO): exword-template v1.1 prebuilt `hello.d01` + `infodp5.htm`/`infogt5.htm`, all CRLF)
+over USB with libexword, as on the other units: `cd XD-N4800/addin`, then `exword` → `connect` → `dict install HELLO`.
+Open it from the Library. If it runs, this unit has the add-in loader and the NOR patch
 isn't needed for simple programs. If it shows 読み込み中です and returns, it's gated like our other units.
 
 **Step 1: NOR dump** (`NOR_Dumper/`, the same payload used on the XD-A4800).
@@ -92,8 +116,9 @@ Same as the A4800 (`NOR_Patch/README.md`): dry-run build first (checks + sector 
 writes), verify the backup against the dump, then the write build (hold 訳/決定 3 s) puts SDLOAD into the slot.
 Then copy `NOR_Patch/hbl/sdcard/` to the card and open the patched dictionary.
 
-After that: re-run KEYVIEW if keys behave differently, and re-find the owner-name offsets before using
-WHOAMI/NAMESET (their RAM addresses are per-model; NAMESET writes, so don't run it on this unit until then).
+After that: re-run KEYVIEW if keys behave differently. WHOAMI, NAMESET and RSTNAME v5 support this unit
+(older NAMESET/RSTNAME versions refuse to run on it): the owner record is at `0x8C1535F4` here (name
+`0x8C153640`, password `0x8C15365B`), found in the C468 dump.
 
 ### Safety
 
