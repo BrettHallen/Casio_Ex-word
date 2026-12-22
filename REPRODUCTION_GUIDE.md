@@ -24,7 +24,7 @@ marks one of those. Everything else carries over unchanged.
 | The Test-Menu OS-UPDATE launch mechanism (`UPDADN?.BIN`) | The **chosen patchable plugin slot** (`cj136m` on CY104) and its NOR offset + sector |
 | The BIOS SD/FAT routines, found by **signature** (not fixed address) | The flash **part** (Spansion S29GL256P on CY104) — re-probe for sector size and write-buffer |
 | The plugin ABI (map at `0x70000000`, entry `+0x80`, RAM window `0x74000000`, syscall table) | BIOS CRC + R-header model code (used as a guard so a payload refuses the wrong unit) |
-| The SD-loader → launcher → programs model (no reflashing after step 6) | The owner-name/password RAM offsets (`0x8C0F8F78` / `0x8C0F8F93` on CY104) |
+| The SD-loader → launcher → programs model (no reflashing after step 6) | The owner-name/password RAM offsets (`0x8C0F8F78` / `0x8C0F8F93` on CY104, `0x8C153640` / `0x8C15365B` on CY468) |
 | The dump/probe/patch **safety pattern** (verify → back up → act → re-read) | The **generation gate**: whether this unit's firmware even lets homebrew run this way |
 
 **The single most important per-model question is generation.** Our SD-boot route is confirmed on the
@@ -147,11 +147,13 @@ per-model.
 
 For a second-hand unit with an unknown owner-name password: **WHOAMI** reveals the name + 4-digit password
 by reading live RAM; **NAMESET** sets the name (even with spaces/lowercase, which the official menu can't);
-**RSTNAME** restores. Mechanism (carries over): the name's working copy and the 4 password digits sit next
+**RSTNAME** restores. All three support CY104 and CY468 and refuse elsewhere (`ossave.h`, `whoami.c`). Mechanism (carries over): the name's working copy and the 4 password digits sit next
 to each other in live RAM. See `XD-A4800/NOR_findings/owner_name.md`.
 
 ⚠ **Per-model:** the RAM offsets. On CY104 the name copy is at `0x8C0F8F78` and the password at
-`0x8C0F8F93`. Re-find them per model with a read-only RAM dump (MEMDUMP-style) — the password is the lone
+`0x8C0F8F93`; on CY468 they are `0x8C153640` and `0x8C15365B`. Without a RAM dump, find the pointers to the
+`funcset.dat` path string in the NOR dump: the owner-record address sits next to them (name +0x4C, password +0x67).
+Or re-find them per model with a read-only RAM dump (MEMDUMP-style) — the password is the lone
 4-digit ASCII run near the name copy.
 
 ---
