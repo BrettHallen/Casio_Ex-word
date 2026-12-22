@@ -5,7 +5,10 @@
  * The loader copies the file to 0x8c18ff80 and jumps to 0x8c190000.
  */
 .section .header,"a"
-#ifdef HDR_CY10X2
+#if defined(HDR_CY46X)
+/* DP7 XD-N4800 (CY468) loader expects "CY46x" (read from its NOR dump) */
+.ascii "CASIO CY46x ADDIN MODULE FOR RELEASE ROM\0"
+#elif defined(HDR_CY10X2)
 /* DP6 XD-B9800 (CY167) loader expects "CY10x2" */
 .ascii "CASIO CY10x2ADDIN MODULE FOR RELEASE ROM\0"
 #else

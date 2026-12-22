@@ -1,4 +1,7 @@
-# HBL: Homebrew Launcher (XD-A4800, needs SDLOAD in the cj136m slot = 類語例解辞典)
+# HBL: Homebrew Launcher
+
+Start it with the **SDLDR add-in** (installed over USB, works on the XD-N4800) or with SDLOAD patched into the cj136m slot
+(類語例解辞典, XD-A4800). Setup steps are in the [main README](../../README.md#running-homebrew-sdldr--homebrew-launcher).
 
 HBL is an SDBOOT program. It lists the programs in `\\crd0\HOMEBREW\*.BIN` and runs the one you pick.
 Nothing is written to the unit by the launcher itself.
@@ -11,12 +14,12 @@ Nothing is written to the unit by the launcher itself.
     HOMEBREW/KEYVIEW.BIN   <- live key-scan viewer (demo thread)
     HOMEBREW/WHOAMI.BIN    <- show owner name + 4-digit password (read-only)
     HOMEBREW/NAMESET.BIN   <- set the owner name from OWNER.TXT (spaces + lowercase OK)
-    HOMEBREW/RSTNAME.BIN   <- restore the owner name from SYSRAM.BAK (NAMESET's backup)
+    HOMEBREW/RSTNAME.BIN   <- restore the owner name from FUNCSET.BAK / SYSRAM.BAK (NAMESET's backups)
     HOMEBREW/EXPLR.BIN     <- file explorer: browse volumes, hex/text/.gra viewer (read-only, ../explr)
     HOMEBREW/EXPLRCP.BIN   <- same explorer + Right on a file = copy it to the card root (never overwrites)
 
 ## Use
-Open 類語例解辞典. **Cursor up/down = choose, page up/down = jump a page, 訳/決定 = run.**
+Open **SD Loader (Homebrew Launcher)** in the Library, or 類語例解辞典 on a patched XD-A4800. **Cursor up/down = choose, page up/down = jump a page, 訳/決定 = run.**
 The last item, "[ Back to menu ]", exits. The launcher also exits after 3 minutes idle.
 When a program exits you come back to the launcher list.
 

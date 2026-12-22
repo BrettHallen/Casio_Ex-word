@@ -14,6 +14,9 @@ int sys_get_filesize(int fd);
 int sys_read(int fd, void *buf, int n);
 #define LOAD_ADDR 0x74000800u
 #define LOAD_MAX  0x7800
+#ifndef SLOT_LABEL
+#define SLOT_LABEL "cj136m slot"   /* add-in build: -DSLOT_LABEL=\"add-in\" */
+#endif
 static int is_ram(u32 a) { return (a & 3) == 0 && a >= 0x8c000000 && a < 0x90000000; }
 
 int sdload_main(u32 *r4)
@@ -26,7 +29,7 @@ int sdload_main(u32 *r4)
 
 	fill(0, 0, 528, 320, 0x0000);
 	C->x = C->y = 0;
-	puts_(C, "SDLOAD v1  (cj136m slot)", 0xffe0); nl(C); nl(C);
+	puts_(C, "SDLOAD v1  (" SLOT_LABEL ")", 0xffe0); nl(C); nl(C);
 	puts_(C, "open \\\\crd0\\SDBOOT.BIN -> ", 0xffff);
 	fd = sys_open(path, 1);
 	hex(C, (u32)fd); nl(C);

@@ -2,6 +2,10 @@
 
 Second step of the firmware-patch route (scoping: `../XD-A4800/NOR_findings/firmware_patch_scoping.md`; chip: Spansion S29GL256P, from `../NOR_Probe/`).
 
+> **Try the SDLDR add-in first.** It starts the same launcher with no flash write and works on the XD-N4800. See the
+> [main README](../README.md#running-homebrew-sdldr--homebrew-launcher). The add-in failures described below were most likely
+> caused by a libexword bug fixed on 2026-12-22. Add-ins haven't been re-tested on the XD-A4800 since.
+
 ## Quick start (XD-A4800 / CY104)
 
 The whole path to run homebrew on this unit:

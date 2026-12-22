@@ -31,7 +31,7 @@
 #include "host_shim.h"
 #endif
 
-#define VERSION   "NOR SD Dump v3.0 (UPDADN)"
+#define VERSION   "NOR SD Dump v3.1 (UPDADN)"
 
 typedef unsigned char  u8;
 typedef unsigned short u16;
@@ -644,6 +644,10 @@ int main(void)
 	say_c(BLUE, VERSION " - NOR is read only");
 	put_s("Loader r4=0x"); put_hex(upd_regs[0], 8); put_s(" r5=0x"); put_hex(upd_regs[1], 8);
 	put_s(" SR=0x"); put_hex(upd_regs[2], 8); endl();
+#ifndef HOSTTEST
+	/* which header spelling the loader accepted (v3.1: header-variant cards) */
+	put_s("Header: "); put_ascii((const char *)0x8c18ff80UL, 40); endl();
+#endif
 
 	/* 1. which BIOS? find the routines we need in it */
 	bios_crc = ~crc_update(0xffffffffUL, NORP(0), 0x1f000);

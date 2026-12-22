@@ -24,31 +24,44 @@ to run a single program instead, copy it to the card as `SDBOOT.BIN` directly.
 (libdataplus numbers): 0x34 create, 0x35 delete, 0x3d write, 0x3f/0x40/0x41 findfirst/next/close.
 
 ## WHOAMI — show owner name + password (read-only)
-Shows the current owner name and the 4-digit owner-name password, read from the live settings copy in RAM
-(name @0x8C0F8F78, password @0x8C0F8F93). Writes nothing. Useful for a second-hand unit whose previous owner's
+Shows the current owner name and the 4-digit owner-name password, read from the live owner record in RAM (name at
++0x4C, password at +0x67). Each shows `(none set)` when blank. The record address is per firmware: XD-A4800 (CY104)
+0x8C0F8F2C, XD-N4800 (CY468) 0x8C1535F4. WHOAMI checks which firmware it is on and says so if it doesn't know it; add
+new models to the `fw[]` table in `whoami.c`. Writes nothing. Useful for a second-hand unit whose previous owner's
 password is unknown. See `../../XD-A4800/NOR_findings/owner_name.md`.
 
     sh-elf-gcc $F -c whoami.c && sh-elf-gcc $F -T sdboot.ld whoami.o -lgcc -o whoami.elf
     sh-elf-objcopy -O binary whoami.elf WHOAMI.BIN
 
 ## NAMESET — set the owner name (no keyboard)
-Reads the new name from `\\crd0\OWNER.TXT` (first line, up to 26 chars), backs up `sysram.dat` and
-`\\drv0\data\funcset.dat` to `\\crd0\SYSRAM.BAK` / `FUNCSET.BAK`, writes the name into the owner record
-(0x8C0F8F78, the RAM copy of `funcset.dat`) and the settings block (0x8C000024), then saves both files with the OS's
-own routines (0x802C52AA for `funcset.dat`, file-service #19 via thunk 0x80350E68 for `sysram.dat`; see `ossave.h`).
-v2 and v3 never saved `funcset.dat`, so their name reverted after a battery swap. Because it writes raw bytes it bypasses the
-4-digit menu password and allows **spaces and lowercase**, which the built-in editor refuses. The password byte and
-the flag bytes after the name are not touched.
+Runs on the XD-A4800 (CY104) and XD-N4800 (CY468). Reads the new name from `\\crd0\OWNER.TXT` (first line, up to 26
+chars), backs up `sysram.dat` and `\\drv0\data\funcset.dat` to `\\crd0\SYSRAM.BAK` / `FUNCSET.BAK`, writes the name into
+the owner record (the RAM copy of `funcset.dat`) and the settings block (0x8C000024), marks the name as registered (so it
+also works on a unit with no name set), then saves both files with the OS's own routines. Per-model addresses and the
+firmware check are in `ossave.h`:
+
+| | XD-A4800 (CY104) | XD-N4800 (CY468) |
+|---|---|---|
+| Owner record in RAM, size | `0x8C0F8F2C`, 0xBC | `0x8C1535F4`, 0xE0 |
+| Save routine for `funcset.dat` | `0x802C52AA` | `0x802F3226` |
+| Save thunk for `sysram.dat` (file service #19) | `0x80350E68` | `0x8037A504` |
+| "OK to save" thunk | `0x80350EA4` | `0x8037A534` |
+
+v2 and v3 never saved `funcset.dat`, so their name reverted after a battery swap. Because it writes raw bytes it bypasses
+the 4-digit menu password and allows **spaces and lowercase**, which the built-in editor refuses. The password and the
+title (Mr./Ms.) are not touched.
 
     sh-elf-gcc $F -c nameset.c sys.S && sh-elf-gcc $F -T sdboot.ld nameset.o sys.o -lgcc -o nameset.elf
     sh-elf-objcopy -O binary nameset.elf NAMESET.BIN
 
 ## RSTNAME — restore the owner name
-Puts the old name from `\\crd0\FUNCSET.BAK` (or `SYSRAM.BAK`) back into both RAM copies and saves both files with
-the same OS calls as NAMESET. Safety net for NAMESET.
+Puts the old name (or "no name") from `\\crd0\FUNCSET.BAK` (or `SYSRAM.BAK`) back into both RAM copies and saves both
+files with the same OS calls as NAMESET. Safety net for NAMESET. The backup names are the same on every unit, so use a
+separate card per unit, or move the `.BAK` files off the card first.
 
-`ossave.h` checks the two OS thunks byte-for-byte and the tools refuse on any firmware other than CY104 OS 01.01.
-v4 is built but not yet run on hardware.
+`ossave.h` checks the OS code and constants first, and both tools refuse on any other firmware. v4 was confirmed on the
+XD-A4800 (name survives a battery swap, 2026-12-21). v5 adds the XD-N4800; it passes in an emulator against both NOR
+dumps but hasn't been run on hardware yet.
 
     sh-elf-gcc $F -c rstname.c sys.S && sh-elf-gcc $F -T sdboot.ld rstname.o sys.o -lgcc -o rstname.elf
     sh-elf-objcopy -O binary rstname.elf RSTNAME.BIN
