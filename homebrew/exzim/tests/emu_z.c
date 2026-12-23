@@ -3,6 +3,8 @@
 #include <string.h>
 #include <stdint.h>
 typedef uint32_t u32; typedef uint16_t u16; typedef uint8_t u8; typedef int32_t s32;
+/* With N4800=<C468_NOR.BIN> in the environment the OS code for the small panel runs for real, against the models of the panel's
+ * controller, touch layer and ADC from ../../sdload/demos/tests/emu_subscr.c. PANEL_ON=1: the panel is on when EXZIM starts. */
 static u8 *rom,*ram,win_[0x8000]; static u8 font[96*12];
 static unsigned long long icount;static u32 minsp=0xffffffff;static u32 R[16],PR,PC,MACL,MACH,T; static int N4;
 typedef struct{char n[64];u8 d[200000];int sz,used;}file; static file fs[16]; static struct{file*f;int pos,mode,on;}fd[16];
@@ -14,9 +16,19 @@ static int rs=1,cmd; static u16 fb[320][528],X[4],Y[4]; static int na,px,py;
 static void lcdw(u16 v){if(!rs){cmd=v;na=0;if(v==0x2c){px=X[0]<<8|X[1];py=(Y[0]<<8|Y[1])-0x28;}return;}
  if(cmd==0x2a){X[na++&3]=v;return;} if(cmd==0x2b){Y[na++&3]=v;return;}
  if(cmd==0x2c){int x2=X[2]<<8|X[3],y2=(Y[2]<<8|Y[3])-0x28;if(py>y2||py>319||px>527){printf("LCD OVERRUN\n");exit(2);}fb[py][px]=v;if(++px>x2){px=X[0]<<8|X[1];py++;}}}
+/* small panel: index/data port at 0xB8000000, register select = bit 2 of port 0xA405013C */
+#define FB 0x1ac96
+static int pn; static u8 io[0x20000]; static u16 reg[256],gram[99][256]; static int idx,gx,gy,badpix,toff,ton; static int pnx=-1,pny,adcleft;
+static u32 SR=0x40000000,Q,M; static u16 csr,csr2,adcch; static u32 miscw[8];
+static void panel(u16 v){if(!(io[0x1013c]&4)){idx=v&0xff;if(idx==0x22){gy=reg[0x20];gx=reg[0x21];}return;}
+ if(idx!=0x22){reg[idx]=v;return;} if(gx<6||gx>249||gy>98){badpix++;return;} gram[gy][gx]=v; if(++gx>reg[0x53]){gx=reg[0x52];if(++gy>reg[0x51])gy=reg[0x50];}}
+static int rawx(void){return 90+(pnx+3)*37/10;} static int rawy(void){return 120+(pny+2)*8;}
+static u32 ramw(u32 a){return ram[a]<<8|ram[a+1];}
 static u16 host_kbd_w(int w);
 static u8*mem(u32 x,int w){u32 p=x&0x1fffffff;
  if(x>=0x74000000&&x<0x74008000)return win_+(x-0x74000000);
+ if(pn&&x>=0xa4040000&&x<0xa4060000)return io+(x-0xa4040000);
+ if(w&&pn&&p>=0x0c000000+FB&&p<0x0c000000+FB+244*99*2){printf("OS PICTURE WRITTEN pc %08x\n",PC);exit(2);}
  if(p<0x2000000&&x>=0x80000000){if(w){printf("ROM WRITE %08x pc %08x\n",x,PC);exit(2);}return rom+p;}
  if(p>=0x0c000000&&p<0x0c800000&&x>=0x80000000)return ram+(p-0x0c000000);
  printf("BAD ADDR %08x pc %08x\n",x,PC);exit(2);}
@@ -25,12 +37,20 @@ static u8*mem(u32 x,int w){u32 p=x&0x1fffffff;
 #define FCSYS 0xf0000200u
 #define RET   0xf0000300u
 static u32 rd(u32 x,int n){
- if(x==0xa405013c)return rs?0x10:0; if((x>>16)==0xa413)return rsec; if((x>>16)==0xa44b)return host_kbd_w((x&15)/2);
+ if(pn){if(x==0xa4050134)return pnx>=0?0:2; if(x==0xb8000000)return 0;
+  if((x>>16)==0xa461){switch(x&0xff){case 0x8a:if(adcleft&&!--adcleft)csr&=~0x2000;return csr;case 0x88:return csr2;case 0x8c:return adcch;
+   case 0x80:return pnx<0?0:rawy()<<6;case 0x82:return pnx<0?0x7fc0:(0x3ff-rawy()+3)<<6;case 0x84:return pnx<0?0:rawx()<<6;case 0x86:return pnx<0?0x7fc0:(0x3ff-rawx()+3)<<6;}}
+  if((x>>16)==0xa408||(x>>16)==0xa414||(x>>16)==0xa415)return miscw[(x>>16)&7];}
+ else if(x==0xa405013c)return rs?0x10:0;
+ if((x>>16)==0xa413)return rsec; if((x>>16)==0xa44b)return host_kbd_w((x&15)/2);
  if(x==0xfd800334)return FC334; if(x==0xfd800344)return FC344; if(x==0xfd800f6c)return 0; if(x==0xfd800f60)return 1;
  if(x&(n-1)){printf("UNALIGNED %08x\n",x);exit(2);}
  u8*p=mem(x,0);return n==1?p[0]:n==2?p[0]<<8|p[1]:(u32)p[0]<<24|p[1]<<16|p[2]<<8|p[3];}
 static void wr(u32 x,u32 v,int n){
- if(x==0xb4000000){lcdw(v);return;} if(x==0xa405013c){rs=(v>>4)&1;return;}
+ if(x==0xb4000000){lcdw(v);return;} if(x==0xa405013c){rs=(v>>4)&1;if(!pn)return;}
+ if(pn){if(x==0xb8000000){panel(v);return;}
+  if((x>>16)==0xa461){switch(x&0xff){case 0x8a:if(v&0x4000){printf("ADC INTERRUPT ON pc %08x\n",PC);exit(2);}if((v&0x2000)&&!(csr&0x2000)){if(adcch!=0x8000){printf("ADC NOT ON THE PANEL\n");exit(2);}adcleft=40;}csr=v;return;case 0x88:csr2=v;return;case 0x8c:adcch=v;return;case 0x8e:return;}}
+  if((x>>16)==0xa408||(x>>16)==0xa414||(x>>16)==0xa415){miscw[(x>>16)&7]=v;return;}}
  if(x&(n-1)){printf("UNALIGNED %08x\n",x);exit(2);}
  u8*p=mem(x,1);if(n==1)p[0]=v;else if(n==2){p[0]=v>>8;p[1]=v;}else{p[0]=v>>24;p[1]=v>>16;p[2]=v>>8;p[3]=v;}}
 static void str(u32 x,char*o){while((*o++=rd(x++,1)));}
@@ -41,7 +61,10 @@ static const u32 osf[5]={0x80040898,0x8003fa80,0x8009abc0,0x8009ac2c,0x8009abf6}
 static const u16 osw[5][4]={{0x4f22,0xb921,9,0x2008},{0x4f22,0xd69a,0x6060,0xc801},{0x4f22,0xd280,0x420b,0xe400},{0x2fe6,0x4f22,0xbf6d,0xee01},{0x4f22,0xd272,0x420b,0xe400}};
 static void plant(void){for(int i=0;i<5;i++)for(int k=0;k<4;k++){u8*p=rom+(osf[i]&0x1fffffff)+k*2;p[0]=osw[i][k]>>8;p[1]=osw[i][k];}}
 static int hook(void){s32 r;char s[128];int k;
- for(k=0;k<5;k++)if(PC==osf[k]){r=0;if(k==0)wakes++;if(k==2)pendet=1;if(k==4)pendet=0;if(k==3){pens++;if(!pendet){printf("PEN READ WITHOUT DETECT\n");exit(2);}r=pen();}
+ if(pn){r=0;k=1;if(PC==0x80035e76||PC==0x80039f7a);else if(PC==0x80099bf0){toff++;ram[0x26d32]=0;}else if(PC==0x80099c70){ton++;ram[0x26d32]=1;}else k=0;
+  if(k){for(k=1;k<8;k++)R[k]=0xdeadbee0+k;R[0]=0;PC=PR;return 1;}}
+ if(pn&&PC==0x8009ac2c)pens++,host_kbd_w(0);          /* a pad read moves the script on, then the OS code runs */
+ for(k=0;k<(pn?2:5);k++)if(PC==osf[k]){r=0;if(k==0)wakes++;if(k==2)pendet=1;if(k==4)pendet=0;if(k==3){pens++;if(!pendet){printf("PEN READ WITHOUT DETECT\n");exit(2);}r=pen();}
   for(k=1;k<8;k++)R[k]=0xdeadbee0+k;R[0]=r;PC=PR;return 1;}
  static const u32 os[2][4]={{0x802b316e,0x802b30dc,0x802b3544,0x802b328c},{0x802dcaaa,0x802dca1e,0x802dce9e,0x802dcb3a}};
  static const u32 lo[2][3]={{0x80040490,0x800406c4,0x80040934},{0x800414d2,0x800417a8,0x80041b22}};
@@ -66,6 +89,9 @@ static void br(u32 t,int d){u32 pc=PC;if(d){PC=pc+2;step(1);}PC=t;}
 static void step(int slot){u32 pc=PC;u16 o=rd(pc,2);int n=o>>8&15,m=o>>4&15,d=o&15;u32 t,v;s32 i8=(int8_t)o;
 #define NX PC=pc+2
 #define BAD {printf("OP %04x @%08x\n",o,pc);exit(2);}
+ if((o&0xf0ff)==0x0002){R[n]=SR|T;PC=pc+2;return;} if((o&0xf0ff)==0x400e){SR=R[n]&~1u;T=R[n]&1;PC=pc+2;return;}
+ if((o&0xf00f)==0x2007){Q=R[n]>>31;M=R[m]>>31;T=Q^M;PC=pc+2;return;} if(o==0x19){Q=M=T=0;PC=pc+2;return;}
+ if((o&0xf00f)==0x3004){u32 q0=Q,r0;Q=R[n]>>31;R[n]=R[n]<<1|T;r0=R[n];if(q0==M){R[n]-=R[m];v=R[n]>r0;}else{R[n]+=R[m];v=R[n]<r0;}Q=Q^M^v;T=Q==M;PC=pc+2;return;}
  switch(o>>12){
  case 0:switch(d){case 4:wr(R[n]+R[0],R[m],1);break;case 5:wr(R[n]+R[0],R[m],2);break;case 6:wr(R[n]+R[0],R[m],4);break;case 7:MACL=R[n]*R[m];break;
   case 0xc:R[n]=(int8_t)rd(R[m]+R[0],1);break;case 0xd:R[n]=(int16_t)rd(R[m]+R[0],2);break;case 0xe:R[n]=rd(R[m]+R[0],4);break;
@@ -114,19 +140,30 @@ static void dump(int n)
 	char s[64]; FILE *f; int x, y; sprintf(s, "eframes/f%03d.ppm", n); f = fopen(s, "wb"); fprintf(f, "P6 528 320 255\n");
 	for (y = 0; y < 320; y++) for (x = 0; x < 528; x++) { u16 c = fb[y][x]; fputc((c >> 11) << 3, f); fputc(((c >> 5) & 63) << 2, f); fputc((c & 31) << 3, f); }
 	fclose(f);
+	if (!pn) return;
+	sprintf(s, "eframes/p%03d.ppm", n); f = fopen(s, "wb"); fprintf(f, "P6 240 96 255\n");
+	for (y = 0; y < 96; y++) for (x = 0; x < 240; x++) { u16 c = gram[y + 1][x + 8]; fputc((c >> 11) << 3, f); fputc(((c >> 5) & 63) << 2, f); fputc((c & 31) << 3, f); }
+	fclose(f);
 }
-
 static int pen(void){host_kbd_w(0);return touch;}
 static unsigned long long li;static int turn;
 static void on_idle(void){fprintf(stderr,"turn %d: %llu instructions\n",turn++,icount-li);li=icount;}
-static u16 host_kbd_w(int w){if(idle){if(!(--idle%18))rsec++;return kbd[w];}if(++phase>=18){int k=next_key()*2;phase=0;touch=k==96;memset(kbd,0,sizeof kbd);if(k>=0&&!touch)kbd[k>>4]=1<<(k&15);}else if(phase==9){touch=0;memset(kbd,0,sizeof kbd);}return kbd[w];}
-int main(int c,char**v){int i;rom=calloc(1,0x2000000);ram=calloc(1,0x800000);plant();
+static int tapping;                /* as in host.h */
+static u16 host_kbd_w(int w){if(tapping){tapping--;touch=tapping>=30&&tapping<60;pnx=touch?100:-1;return kbd[w];}if(idle){if(!(--idle%18))rsec++;return kbd[w];}if(++phase>=18){int k=next_key()*2;phase=0;memset(kbd,0,sizeof kbd);if(k==96){tapping=90;return 0;}if(k>=0)kbd[k>>4]=1<<(k&15);}else if(phase==9){memset(kbd,0,sizeof kbd);}return kbd[w];}
+int main(int c,char**v){int i;rom=calloc(1,0x2000000);ram=calloc(1,0x800000);
+ if(getenv("N4800")){FILE*f=fopen(getenv("N4800"),"rb");if(!f||fread(rom,1,0x2000000,f)!=0x2000000){printf("dump?\n");return 1;}fclose(f);pn=1;
+  io[0x1013a]=2;io[0x1013c]=0x14;ram[0x65]=3;for(i=0;i<244*99*2;i++)ram[FB+i]=i*7+(i>>8);
+  if(getenv("PANEL_ON")){ram[0x26953]=3;ram[0x26d32]=1;}
+  {static const u32 cal[4]={90,120,947,2048};for(i=0;i<16;i++)ram[0x44+i]=cal[i/4]>>(24-i%4*8);}
+ }else plant();
  for(i=2;i<c;i++){FILE*f=fopen(v[i],"rb");char n[64];const char*b=strrchr(v[i],'/');sprintf(n,"\\\\crd0\\%s\\%s",strstr(b,"KEYMAP")?"HOMEBREW":"GAMES",b+1);file*q=ff(n,1);q->sz=fread(q->d,1,sizeof q->d,f);fclose(f);}
  FILE*f=fopen(v[1],"rb");memset(win_,0xa5,sizeof win_);int sz=fread(win_+0x800,1,0x7800,f);printf("image %d bytes\n",sz);
  win_[0]=FCSYS>>24;win_[1]=FCSYS>>16;win_[2]=FCSYS>>8;win_[3]=0;R[15]=0x8c700000;PC=0x74000810;PR=RET;for(i=8;i<15;i++)R[i]=0x1000+i;
  while(PC!=RET){if(!hook())step(0);icount++;if(R[15]<minsp)minsp=R[15];}
  for(i=8;i<15;i++)if(R[i]!=0x1000u+i)printf("r%d NOT PRESERVED\n",i);
  for(i=0;i<16;i++)if(fd[i].on)printf("LEAKED FD\n");
+ if(pn){int x,y,on=getenv("PANEL_ON")!=0;for(i=y=0;y<99;y++)for(x=0;x<244;x++)i+=gram[y][x+6]!=ramw(FB+(y*244+x)*2);
+  printf("panel: %s\n",i?"OS PICTURE NOT BACK":badpix?"PIXELS OUTSIDE":((ram[0x26953]&2)!=0)!=on||ram[0x26d32]!=on||toff!=on||ton!=on?"STATE NOT BACK":SR&0x10000000?"INTERRUPTS MASKED":"OS picture and state back");}
  printf("returned %d, stack used %u bytes, %d wake calls, %d pad reads\n",(int)R[0],0x8c700000-minsp,wakes,pens);
  for(i=0;i<16;i++)if(fs[i].used&&(strstr(fs[i].n,".SAV")||strstr(fs[i].n,"KEYMAP"))){char o[80];sprintf(o,"eframes/%s",strrchr(fs[i].n,'\\')+1);f=fopen(o,"wb");fwrite(fs[i].d,1,fs[i].sz,f);fclose(f);printf("%s %d\n",fs[i].n,fs[i].sz);}
  return 0;}

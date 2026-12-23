@@ -47,6 +47,7 @@ These are in [`homebrew/hbl/sdcard/HOMEBREW/`](/homebrew/hbl/sdcard/HOMEBREW). N
 | [`DEMO`](/homebrew/sdload/demos) | Graphics demo: plasma, bouncing balls, starfield | nothing |
 | [`SNAKE`](/homebrew/sdload/demos) | Snake, steered with the cursor keys | nothing |
 | [`KEYVIEW`](/homebrew/sdload/demos) | Shows key codes as you press keys (hold 訳/決定 for 3 s to exit) | nothing |
+| [`SUBSCR`](/homebrew/sdload/demos) | Test card and sketch pad on the small touch panel above the keyboard (XD-N4800; XD-B and XD-D support is new and [not yet run on a real unit](/XD-N4800/NOR_findings/sub_screen.md#which-models)) | nothing |
 | [`EXPLR`](/homebrew/explr) | File explorer with hex, text and picture viewers | nothing |
 | [`EXPLRCP`](/homebrew/explr) | EXPLR plus copying a file to the SD card | SD card |
 | [`WHOAMI`](/homebrew/sdload/README.md#whoami--show-owner-name--password-read-only) | Shows the owner name and passcode (XD-A4800 and XD-N4800) | nothing |

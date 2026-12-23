@@ -12,6 +12,7 @@ Nothing is written to the unit by the launcher itself.
     HOMEBREW/DEMO.BIN      <- plasma / bouncing balls / starfield (demo thread, ../sdload/demos)
     HOMEBREW/SNAKE.BIN     <- snake game (demo thread)
     HOMEBREW/KEYVIEW.BIN   <- live key-scan viewer (demo thread)
+    HOMEBREW/SUBSCR.BIN    <- XD-B, XD-D and XD-N: test card and sketch pad on the small touch panel (../sdload/demos)
     HOMEBREW/WHOAMI.BIN    <- show owner name + 4-digit password (read-only)
     HOMEBREW/NAMESET.BIN   <- set the owner name from OWNER.TXT (spaces + lowercase OK)
     HOMEBREW/RSTNAME.BIN   <- restore the owner name from FUNCSET.BAK / SYSRAM.BAK (NAMESET's backups)
@@ -41,4 +42,4 @@ If a load fails, the stub returns -2 to the OS instead. Scratch: names at 0x7400
 ## Build
 Run `./build.sh` (needs `gcc-sh-elf`). It builds `HBL.BIN` and
 copies it to `sdcard/SDBOOT.BIN`. The programs are built in `../sdload/` (WHOAMI, NAMESET, RSTNAME),
-`../sdload/demos/` (DEMO, SNAKE, KEYVIEW) and `../explr/` (EXPLR, EXPLRCP); copy their `.BIN`s into `sdcard/HOMEBREW/`.
+`../sdload/demos/` (DEMO, SNAKE, KEYVIEW, SUBSCR) and `../explr/` (EXPLR, EXPLRCP); copy their `.BIN`s into `sdcard/HOMEBREW/`.

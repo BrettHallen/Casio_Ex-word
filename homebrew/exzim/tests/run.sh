@@ -12,8 +12,6 @@ both() {   # name, script file, extra files on the emulator's card
 	for f in eframes/*.ppm; do cmp "$f" "frames/$(basename $f)" && echo "$n: $f same"; done
 }
 printf '~F~F ' > nomap.txt; both "no key map" nomap.txt
-python3 -I -c "import sys; sys.stdout.buffer.write(bytes(i*2 for i in range(32))+b'K')" > $G/ZKEYS.DAT
-printf '~F~N~N~N~F\n' > zkeys.txt; both "old ZKEYS.DAT" zkeys.txt $G/ZKEYS.DAT; rm $G/ZKEYS.DAT
 python3 -I -c "import sys; sys.stdout.buffer.write(bytes(75 if i==32 else i*2 for i in range(43)))" > $K
 printf '~Z~Z~Z~Z~Z~F ' > wrongmap.txt; both "wrong key map" wrongmap.txt $K
 python3 -I -c "import sys; sys.stdout.buffer.write(bytes(96 if i==26 else 75 if i==32 else i*2 for i in range(43)))" > $K
@@ -21,4 +19,15 @@ printf '\nopen~Omailbox\n~Fread~Oleaflet\n~F~T~u\n~F' > pad.txt; both "pad as sp
 python3 -I -c "import sys; sys.stdout.buffer.write(bytes(75 if i==32 else i*2 for i in range(43)))" > $K
 both "game" session.txt $K
 for i in 1 2 3; do python3 -I cmp.py $G/ZORK$i.Z3 $((i-1)) z$i; done
-rm -f pad.txt nomap.txt zkeys.txt wrongmap.txt
+rm -f pad.txt nomap.txt wrongmap.txt
+
+# The XD-N4800's small panel: status and inventory, with the OS's own code from the dump driving the panel in the emulator.
+# Once with the panel on at the start and a key as space, once with it off and the touch pad (which is this panel) as space.
+# Expected: every main screen (f) and panel (p) picture "same" and "OS picture and state back".
+DUMP=../../../XD-N4800/NOR/C468_NOR.BIN
+if [ -f $DUMP ]; then
+	export N4800=$DUMP PANEL=1
+	PANEL_ON=1; export PANEL_ON; both "panel" panel.txt $K; unset PANEL_ON
+	python3 -I -c "import sys; sys.stdout.buffer.write(bytes(96 if i==26 else 75 if i==32 else i*2 for i in range(43)))" > $K
+	sed "s/ /~O/g" panel.txt > padpanel.txt; both "panel, pad as space" padpanel.txt $K; rm padpanel.txt
+fi

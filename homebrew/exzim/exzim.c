@@ -7,13 +7,16 @@
  * RAM; everything else is read from the card through a small page cache that gets whatever RAM is left.
  *
  * Keyboard: read from the shared key map that KEYMAP.BIN makes (../keymap/keymap.h); without one EXZIM asks you to run
- * KEYMAP and leaves. SAVE writes \\crd0\GAMES\<story>.SAV. Nothing else is ever written.
+ * KEYMAP and leaves. On models with the small touch panel (XD-N4800; XD-B and XD-D not tried) it shows the status line and what you are carrying; see "small panel". SAVE writes \\crd0\GAMES\<story>.SAV. Nothing else is ever written.
  */
 #ifdef HOST
 #include "tests/host.h"
+#define exzim_main entry
 #else
 #include "lcd.h"
-__asm__(".section .sdhdr,\"a\"\n.ascii \"EXWSDBOOT1\\0\\0\\0\\0\\0\\0\"\n.text\n");
+/* The entry point only jumps to exzim_main(): with all the C code in one section the linker can shorten the calls (-mrelax) */
+__asm__(".section .sdhdr,\"a\"\n.ascii \"EXWSDBOOT1\\0\\0\\0\\0\\0\\0\"\n"
+        ".section .text.entry,\"ax\"\n.align 2\n.global _entry\n_entry:\tmov.l 1f,r0\n\tjmp @r0\n\tnop\n\t.align 2\n1:\t.long _exzim_main\n.text\n");
 int sys_open(const char *, int); int sys_close(int); int sys_read(int, void *, int); int sys_get_filesize(int);
 int sys_seek(int, int, int); int sys_create(const char *, int); int sys_delete(const char *);
 int sys_write(int, const void *, int);
@@ -24,18 +27,22 @@ extern char heap[];
 #endif
 #include "../keymap/keymap.h"
 #include "../sdload/oswake.h"
+#define SS_CW 7                /* 34 characters a line: room names can be long */
+#include "../sdload/subscr.h"
 
 typedef signed short s16;
 #define COLS   65
+#define P_COLS 34              /* characters a line on the small panel */
 #define ROWS   26              /* row 0 = status line, 1..25 = text */
-#define PGSH   9
+#define PGSH   8               /* small pages: far fewer card reads when a big story leaves room for only a few */
 #define PGSZ   (1 << PGSH)
 #define MAXPG  32
 #define MINPG  3
 #define STKW   640             /* Z-machine stack, words (Zork I-III peak is far below this, see README) */
 #define WORDMAX 64
 #define DIR    "\\\\crd0\\GAMES\\"
-#define MAXGAMES 12
+#define MAXGAMES 200           /* story list: 16 bytes each, in the memory a running game would use */
+#define LISTROWS 14            /* list lines on screen; with the title and help this stays below the [MORE] limit */
 
 typedef struct {
 	/* small fields first: SH-4 reaches the first 60 bytes with short instructions */
@@ -51,10 +58,13 @@ typedef struct {
 	int a[4];                  /* operands */
 	u16 ign[6], prev[6]; int pen;  /* pen > 0: the touch pad is (or just was) touched */
 	u8 keymap[KM_SIZE];        /* see keymap.h */
+	u8 panel; subscr ss;       /* panel = 1: the small panel is ours */
+	u8 me, moved;              /* the player's object (0 = not known) and the first one moved since the last prompt */
+	char *cap, *capend;        /* cap set: outc() writes there instead of on the screen */
 	char name[16];             /* story file name */
 	char word[WORDMAX];
 	char last[COLS];           /* last command, for Up */
-	u16 pgno[MAXPG]; u32 pgage[MAXPG];
+	u16 pgno[MAXPG], pgage[MAXPG];
 	char scr[ROWS][COLS];      /* the text on screen; only drawn when the program waits for a key */
 	u16 stk[STKW];
 #ifdef HOST
@@ -128,6 +138,7 @@ static void flush_word(void)
 }
 static void outc(int c)
 {
+	if (Z.cap) { if (Z.cap < Z.capend) *Z.cap++ = (char)c; return; }
 #ifdef HOST
 	if (!host_quiet) putchar(c == 13 ? 10 : c);
 #endif
@@ -149,6 +160,25 @@ static char *numstr(char *e, int v)    /* writes backwards from e, returns the s
 }
 static void outn(int v) { char b[12]; outs(numstr(b + 12, v)); }
 static void fatal(const char *s) { if (!Z.halt) { Z.halt = 1; outs("\n** "); outs(s); outs(" **\n"); } }
+
+/* ---------- small panel (what ../sdload/subscr.h supports; Z.panel stays 0 on other models): two status lines, then the inventory ---------- */
+#define P_TOP 29
+static void p_draw(const char *room, const char *score, char *inv)      /* cuts inv up unless it is empty */
+{
+	int y, n, i;
+	ss_fill(0, 0, SS_W, P_TOP - 1, C_SEL);
+	ss_text(1, 2, room, C_FG, C_SEL); ss_text(SS_W - 24 * SS_CW - 1, 15, score, C_FG, C_SEL);
+	ss_fill(0, P_TOP - 1, SS_W, SS_H - P_TOP + 1, C_BG);
+	for (y = P_TOP + 2; *inv; y += 13) {
+		for (n = i = 0; inv[i] && i < P_COLS; i++) if (inv[i] == ' ') n = i;
+		if (!inv[i] || !n) n = i;
+		else if (y > SS_H - 26) { scpy(inv + (n > P_COLS - 3 ? P_COLS - 3 : n), "..."); n = P_COLS; }      /* the last line, and there is more */
+		i = inv[n]; inv[n] = 0;
+		ss_text(1, y, inv, C_FG, C_BG);
+		if (!i || y > SS_H - 26) break;
+		inv += n + (i == ' '); if (i != ' ') *inv = (char)i;
+	}
+}
 
 /* ---------- keys ---------- */
 /* bits already set when we start are ignored until they read 0 once */
@@ -194,8 +224,7 @@ static int write_file(const char *path, const void *const *p, const int *n, int 
 	sys_close(fd);
 	return ok;
 }
-/* the map KEYMAP saved, or the ZKEYS.DAT that earlier versions of EXZIM made themselves (same layout) */
-static int load_keys(void) { return keymap_load(KM_FILE, Z.keymap) || keymap_load(DIR "ZKEYS.DAT", Z.keymap); }
+static int load_keys(void) { return keymap_load(KM_FILE, Z.keymap); }     /* the map KEYMAP saved */
 
 /* ---------- story memory ---------- */
 static int read_at(u32 off, u8 *d, int n)
@@ -212,7 +241,7 @@ static u8 *page(u32 no)
 	i = old;
 	{
 		u32 off = no << PGSH, n = PGSZ;
-		if (off >= Z.fsize) { fatal("Read past the end of the story"); goto hit; }
+		if (off >= Z.fsize) { memset(Z.pages + (i << PGSH), 0xff, PGSZ); Z.pgno[i] = (u16)no; goto hit; }   /* same Zork III bug: 0xffff ends its bogus string */
 		if (off + n > Z.fsize) n = Z.fsize - off;
 #ifdef HOST
 		Z.misses++;
@@ -222,7 +251,7 @@ static u8 *page(u32 no)
 		Z.pgno[i] = (u16)no;
 	}
 hit:
-	Z.pgage[i] = Z.tick;
+	Z.pgage[i] = (u16)Z.tick;      /* wraps now and then: costs a few extra card reads, nothing else */
 	Z.lastno = no;
 	return Z.lastp = Z.pages + (i << PGSH);
 }
@@ -235,8 +264,7 @@ static int rw(u32 a) { int h = rb(a); return h << 8 | rb(a + 1); }
 static void wb(u32 a, int v)
 {
 	a &= 0xffff;
-	if (a >= (u32)Z.dynsize) { fatal("Write to read-only memory"); return; }
-	Z.dyn[a] = (u8)v;
+	if (a < (u32)Z.dynsize) Z.dyn[a] = (u8)v;   /* else ignore it: TAKE AIR in Zork III has a bug that does this */
 }
 static void ww(u32 a, int v) { wb(a, v >> 8); wb(a + 1, v); }
 
@@ -328,17 +356,18 @@ static u32 zstr(u32 a, int depth)      /* prints the string at a, returns the ad
 enum { PARENT = 4, SIBLING, CHILD };
 static u32 obj(int o) { if (!o) fatal("Object 0 used"); return (u32)Z.objs + 62u + (u32)(o - 1) * 9; }
 static int rel(int o, int f) { return o ? rb(obj(o) + (u32)f) : 0; }
+static void setrel(int o, int f, int v) { wb(obj(o) + (u32)f, v); }
 static void take_out(int o)
 {
 	int p = rel(o, PARENT), c;
 	if (!p) return;
 	c = rel(p, CHILD);
-	if (c == o) wb(obj(p) + CHILD, rel(o, SIBLING));
+	if (c == o) setrel(p, CHILD, rel(o, SIBLING));
 	else {
 		while (c && rel(c, SIBLING) != o) c = rel(c, SIBLING);
-		if (c) wb(obj(c) + SIBLING, rel(o, SIBLING));
+		if (c) setrel(c, SIBLING, rel(o, SIBLING));
 	}
-	wb(obj(o) + PARENT, 0); wb(obj(o) + SIBLING, 0);
+	setrel(o, PARENT, 0); setrel(o, SIBLING, 0);
 }
 static void print_obj(int o) { if (o) zstr((u32)rw(obj(o) + 7) + 1, 0); }
 /* address of the size byte of property p, or of the first property lower than p */
@@ -351,41 +380,46 @@ static u32 prop(int o, int p)
 }
 
 /* ---------- status line, input ---------- */
+/* the object holding x (or x itself) that is directly in the current room, or 0 */
+static int in_room(int x)
+{
+	int n, p, here = getv(16);
+	for (n = 0; x && n < 16; n++) { p = rel(x, PARENT); if (p && p == here) return x; x = p; }
+	return 0;
+}
+/* Version 3 has no fixed place for "the player". But games start by putting the player in the first room, and going somewhere
+ * moves the player first, so take the first object moved. If we ever got it wrong, that object gets left behind and we look again. */
+static void find_me(void)
+{
+	int t;
+	if (!in_room(Z.me) && (t = in_room(Z.moved))) Z.me = (u8)t;
+	Z.moved = 0;
+}
+static void inventory(void)
+{
+	char b[P_COLS * 5 + 8]; int o = rel(Z.me, CHILD);
+	Z.cap = b; Z.capend = b + sizeof b - 1;
+	if (Z.me) outs(o ? "Carrying: " : "Carrying nothing");
+	while (o) { print_obj(o); o = rel(o, SIBLING); if (o) outs(", "); }
+	*Z.cap = 0; Z.cap = 0;
+	p_draw(Z.scr[0] + 1, Z.scr[0] + COLS - 24, b);
+}
 static void status(void)
 {
-	char b[12], *s; int col, r = getv(16), x = (s16)getv(17), y = getv(18);
-	/* print the room name into the word-wrapper's row 0: borrow the text cursor */
-	char keep[COLS]; int kc = Z.col, kw = Z.win; u32 kd = Z.dirty;
-	flush_word(); kc = Z.col; kd |= Z.dirty;
-	memcpy(keep, Z.scr[ROWS - 1], COLS);
-	memset(Z.scr[ROWS - 1], ' ', COLS);
-	Z.col = 1; Z.win = 0;
-#ifdef HOST
-	host_quiet = 1; print_obj(r); host_quiet = 0;
-#else
-	print_obj(r);
-#endif
-	flush_word();
-	memcpy(Z.scr[0], Z.scr[ROWS - 1], COLS);
-	memcpy(Z.scr[ROWS - 1], keep, COLS);
-	Z.col = kc; Z.win = kw; Z.dirty = kd | 1;
-	col = COLS - 24;
+	char *row = Z.scr[0]; int x = (s16)getv(17), y = getv(18);
+	memset(row, ' ', COLS);
+	Z.capend = row + COLS; Z.cap = row + 1;
+	print_obj(getv(16));
 	if (rb(1) & 2) {                    /* time game */
 		int pm = x >= 12; if (x > 12) x -= 12; if (!x) x = 12;
-		col = COLS - 10;
-		for (s = numstr(b + 12, x); *s; ) Z.scr[0][col++] = *s++;
-		Z.scr[0][col++] = ':';
-		if (y < 10) Z.scr[0][col++] = '0';
-		for (s = numstr(b + 12, y); *s; ) Z.scr[0][col++] = *s++;
-		memcpy(&Z.scr[0][col], pm ? " pm" : " am", 3);
+		Z.cap = row + COLS - 10; outn(x); outc(':'); if (y < 10) outc('0'); outn(y); outs(pm ? " pm" : " am");
 	} else {
-		const char *t;
-		for (t = "Score: "; *t; ) Z.scr[0][col++] = *t++;
-		for (s = numstr(b + 12, x); *s; ) Z.scr[0][col++] = *s++;
-		col = COLS - 13;
-		for (t = "Moves: "; *t; ) Z.scr[0][col++] = *t++;
-		for (s = numstr(b + 12, y); *s && col < COLS; ) Z.scr[0][col++] = *s++;
+		Z.cap = row + COLS - 24; outs("Score: "); outn(x);
+		Z.cap = row + COLS - 13; outs("Moves: "); outn(y);
 	}
+	Z.cap = 0; Z.dirty |= 1;
+	find_me();
+	if (Z.panel) inventory();
 }
 /* Shift + letter A-Z, as printed on the keys where there is a label: Q-P = 1-0, A = . and K = ? */
 static const char syms[] = ".;/$3%&,8\"?'):9014(57+2*6!";
@@ -418,7 +452,7 @@ static int read_line(int max)
 	scroll();
 	return n;
 }
-static int lookup(const char *s, int n) /* dictionary address of the word, or 0 */
+__attribute__((noinline)) static int lookup(const char *s, int n) /* dictionary address of the word, or 0 */
 {
 	u8 z[12]; int i = 0, k = 0, lo, hi, el; u32 key, d = Z.dict;
 	while (k < 6) {
@@ -528,17 +562,17 @@ static void op2(int op)
 	case 1: for (i = 1, v = 0; i < Z.n; i++) if (Z.a[i] == a) v = 1; branch(v); break;
 	case 2: branch(sa < sb); break;
 	case 3: branch(sa > sb); break;
-	case 4: v = (s16)(getvi(a) - 1); setvi(a, v); branch(v < sb); break;
-	case 5: v = (s16)(getvi(a) + 1); setvi(a, v); branch(v > sb); break;
+	case 4: case 5: v = (s16)(getvi(a) + (op == 4 ? -1 : 1)); setvi(a, v); branch(op == 4 ? v < sb : v > sb); break;
 	case 6: branch(rel(a, PARENT) == b); break;
 	case 7: branch((a & b) == b); break;
 	case 8: store(a | b); break;
 	case 9: store(a & b); break;
-	case 10: branch(rb(obj(a) + (u32)(b >> 3)) & (0x80 >> (b & 7))); break;
-	case 11: p = obj(a) + (u32)(b >> 3); wb(p, rb(p) | (0x80 >> (b & 7))); break;
-	case 12: p = obj(a) + (u32)(b >> 3); wb(p, rb(p) & ~(0x80 >> (b & 7))); break;
+	case 10: case 11: case 12:
+		p = obj(a) + (u32)(b >> 3); v = rb(p); i = 0x80 >> (b & 7);
+		if (op == 10) branch(v & i); else wb(p, op == 11 ? v | i : v & ~i);
+		break;
 	case 13: setvi(a, b); break;
-	case 14: take_out(a); wb(obj(a) + SIBLING, rel(b, CHILD)); wb(obj(a) + PARENT, b); wb(obj(b) + CHILD, a); break;
+	case 14: if (!Z.moved) Z.moved = (u8)a; take_out(a); setrel(a, SIBLING, rel(b, CHILD)); setrel(a, PARENT, b); setrel(b, CHILD, a); break;
 	case 15: store(rw((u32)(a + 2 * b) & 0xffff)); break;
 	case 16: store(rb((u32)(a + b) & 0xffff)); break;
 	case 17:
@@ -568,12 +602,10 @@ static void op1(int op)
 	int a = Z.a[0], v;
 	switch (op) {
 	case 0: branch(!a); break;
-	case 1: v = rel(a, SIBLING); store(v); branch(v); break;
-	case 2: v = rel(a, CHILD); store(v); branch(v); break;
+	case 1: case 2: v = rel(a, PARENT + op); store(v); branch(v); break;      /* sibling, child */
 	case 3: store(rel(a, PARENT)); break;
 	case 4: store(a ? (rb((u32)a - 1) >> 5) + 1 : 0); break;
-	case 5: setvi(a, getvi(a) + 1); break;
-	case 6: setvi(a, getvi(a) - 1); break;
+	case 5: case 6: setvi(a, getvi(a) + (op == 5 ? 1 : -1)); break;
 	case 7: zstr((u32)a, 0); break;
 	case 9: take_out(a); break;
 	case 10: print_obj(a); break;
@@ -641,7 +673,7 @@ static void operand(int type)
 	else v = getv(fetch());
 	Z.a[Z.n++] = v & 0xffff;
 }
-static void run(void)
+__attribute__((noinline)) static void run(void)       /* smaller this way */
 {
 	while (!Z.halt) {
 		int op = fetch(), t, s;
@@ -665,7 +697,7 @@ static int open_story(void)
 {
 	char path[40]; char *top; u8 h[64]; int room;
 	scpy(scpy(path, DIR), Z.name);
-	Z.halt = 0; Z.dynsize = 0; Z.wlen = 0; Z.tick = 0; Z.last[0] = 0; Z.win = 0;
+	Z.halt = 0; Z.dynsize = 0; Z.wlen = 0; Z.tick = 0; Z.last[0] = 0; Z.win = 0; Z.me = Z.moved = 0;
 	Z.fd = sys_open(path, 1);
 	if (Z.fd < 0) { fatal("Can't open the story file"); return 0; }
 	Z.fsize = (u32)sys_get_filesize(Z.fd);
@@ -693,33 +725,47 @@ static void no_keys(const char *why)
 	     "card for EXZIM and other programs.\n\nPress any key to go back to the launcher.");
 	flush_word(); get_key();
 }
-/* list the stories; returns 1 with Z.name set, or 0 to leave */
+static int before(const char *a, const char *b) { while (*a && *a == *b) { a++; b++; } return (u8)*a < (u8)*b; }
+/* list the stories by name; returns 1 with Z.name set, or 0 to leave */
 static int pick(void)
 {
-	char (*g)[16] = (char (*)[16])Z.stk, nm[64]; int n = 0, h, i, l, sel = 0, k, bad = 0; u32 attr = 0;   /* no game is running: borrow the stack */
+	char (*g)[16] = (char (*)[16])(heap + ((sizeof(zstate) + 3) & ~3u)), nm[64];   /* no game is running: borrow its memory */
+	int n = 0, h, i, l, sel = 0, top, k, bad = 0; u32 attr = 0;
 	if (sys_findfirst(DIR "*.*", &h, nm, &attr) == 0) {
 		do {
 			for (l = 0; nm[l]; l++) ;
-			if (l > 3 && l < 13 && nm[0] != '.' && nm[0] != '_' && nm[l - 3] == '.' && (nm[l - 2] | 32) == 'z' && nm[l - 1] == '3' && n < MAXGAMES)
-				scpy(g[n++], nm);
+			if (l > 3 && l < 13 && nm[0] != '.' && nm[0] != '_' && nm[l - 3] == '.' && (nm[l - 2] | 32) == 'z' && nm[l - 1] == '3' && n < MAXGAMES) {
+				for (i = n++; i && before(nm, g[i - 1]); i--) memcpy(g[i], g[i - 1], 16);
+				scpy(g[i], nm);
+			}
 			attr = 0;
 		} while (sys_findnext(h, nm, &attr) == 0);
 		sys_findclose(h);
 	}
+	while (sel < n && before(g[sel], Z.name)) sel++;     /* start at the game you just left */
 	for (;;) {
+		/* entry n is "back". The choice stays in the middle except near the ends of the list */
+		top = sel - LISTROWS / 2;
+		if (top > n + 1 - LISTROWS) top = n + 1 - LISTROWS;
+		if (top < 0) top = 0;
 		cls();
+		if (Z.panel) p_draw("EXZIM", "", (char *)"");
 		outs("EXZIM - Infocom text adventures on the EX-word\n\n");
 		if (!n) outs("No stories found. Put .Z3 files in the GAMES folder on the card.\n\n");
-		for (i = 0; i < n + 1; i++) {
-			outs(i == sel ? ">" : "."); outc(' ');
-			outs(i < n ? g[i] : "[ Back to launcher ]"); outc(13);
+		for (i = top; i <= n && i < top + LISTROWS; i++) {
+			outs(i == sel ? "> " : ". ");
+			outs(i < n ? g[i] : "[ Back to launcher ]");
+			if ((i == top && top) || (i == top + LISTROWS - 1 && i < n)) outs("  (more)");
+			outc(13);
 		}
-		outs("\nUP / DOWN = choose, ENTER = start\n\nIn a game: SHIFT then Q-P = 1-0, SHIFT A = . SHIFT K = ? UP = last "
+		outs("\nUP / DOWN = choose, LEFT / RIGHT = page, ENTER = start\n\nIn a game: SHIFT then Q-P = 1-0, SHIFT A = . SHIFT K = ? UP = last "
 		     "command, DOWN = clear the line. SAVE keeps one file per story. QUIT ends.");
 		flush_word(); Z.lines = 0;
 		k = get_key();
 		if (k == K_UP) sel = sel ? sel - 1 : n;
 		else if (k == K_DOWN) sel = sel < n ? sel + 1 : 0;
+		else if (k == K_LEFT || k == K_PGUP) { sel -= LISTROWS; if (sel < 0) sel = 0; }
+		else if (k == K_RIGHT || k == K_PGDN) { sel += LISTROWS; if (sel > n) sel = n; }
 		else if (k == K_ENTER) {
 			if (sel < n) { scpy(Z.name, g[sel]); return 1; }
 			return 0;
@@ -728,8 +774,8 @@ static int pick(void)
 		if (k >= 0) bad = 0; else if (++bad == 5) { no_keys("These keys aren't in the card's key map."); return 0; }
 	}
 }
-int entry(u32 *os_arg, u32 dispatcher) __attribute__((section(".text.entry")));
-int entry(u32 *os_arg, u32 dispatcher)
+int exzim_main(u32 *os_arg, u32 dispatcher) __attribute__((used));
+int exzim_main(u32 *os_arg, u32 dispatcher)
 {
 #ifndef HOST
 	zstate *os_r13 = zp;
@@ -740,7 +786,7 @@ int entry(u32 *os_arg, u32 dispatcher)
 	Z.fd = -1; Z.rnd = *RSEC;
 	fill(0, 0, 528, 320, C_BG);
 	keys_start();
-	cls();
+	Z.panel = (u8)ss_open(&Z.ss);
 	if (!load_keys()) no_keys("There is no key map on this card yet.");
 	else while (pick()) {
 		cls();
@@ -750,6 +796,7 @@ int entry(u32 *os_arg, u32 dispatcher)
 		outs("\n[Press a key]"); flush_word();
 		get_key();
 	}
+	if (Z.panel) ss_close(&Z.ss);
 	fill(0, 0, 528, 320, C_BG);
 #ifndef HOST
 	zp = os_r13;

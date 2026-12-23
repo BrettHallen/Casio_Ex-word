@@ -10,6 +10,6 @@ SECTIONS
     .bss : { *(.bss*) *(COMMON) }
     ASSERT(SIZEOF(.bss) == 0, "No .bss (not zeroed by the loader)")
     _heap = .;   /* everything from here to 0x74008000 is working memory */
-    ASSERT(_heap <= 0x74003800, "EXZIM image too big: no room left for the game")
+    ASSERT(_heap <= 0x74004000, "EXZIM image too big: no room left for the game")
     /DISCARD/ : { *(.comment) *(.note*) *(.eh_frame*) }
 }

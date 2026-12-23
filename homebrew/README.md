@@ -12,6 +12,7 @@ their source. Setup steps are in the [main README](../README.md#running-homebrew
 | [`explr/`](explr) | EXPLR and EXPLRCP, the file explorer |
 | [`keymap/`](keymap) | KEYMAP, which records where each key is and saves a key map other programs can read. Runs on the XD-N4800 |
 | [`exzim/`](exzim) | EXZIM, which plays Zork I-III and seven other free text adventures. Not run on an EX-word yet, so it isn't on the ready-made card; see its README |
+| [`ramtest/`](ramtest) | RAMTEST, which checks whether the XD-N4800 has 2 MB of RAM free for bigger programs such as a BASIC. On an XD-N4800 all 2 MB passed. **It may freeze the unit until RESET**; see its README |
 
 The other way to start the launcher is to patch a built-in dictionary in the firmware flash. That is in
 [`NOR_Patch/`](../NOR_Patch), and it uses the same loader and the same card.
@@ -25,7 +26,14 @@ is hard to film. The colours are in [`sdload/colors.h`](sdload/colors.h). To cha
 The OS dims the screen after 60 seconds because it never sees the keys our programs read. [`sdload/oswake.h`](sdload/oswake.h)
 has the calls that brighten it again, and one that reads the touch pad, for the XD-A4800 and XD-N4800.
 
-## The small screen on the XD-N4800
+## The small screen on the XD-B, XD-D and XD-N
 [`sdload/subscr.h`](sdload/subscr.h) draws on the 240 x 96 colour touch panel above the keyboard and reads where it is touched. The
-`SUBSCR` demo in [`sdload/demos/`](sdload/demos) uses it. Not run on a unit yet; the details are in
+`SUBSCR` demo in [`sdload/demos/`](sdload/demos) uses it. The details are in
 [`XD-N4800/NOR_findings/sub_screen.md`](../XD-N4800/NOR_findings/sub_screen.md).
+
+| Model | Small screen support |
+|---|---|
+| XD-N4800 | first version confirmed on the unit; the current one is emulator-only so far |
+| XD-B6800, XD-D4850, XD-D6100 | emulator-only, on images of sister models. **Each needs a test on the real unit** |
+| XD-D5900MED | expected to work like the other XD-D models, but **don't test on it**: it stays stock |
+| XD-A4800 | has no such panel; the code switches itself off |

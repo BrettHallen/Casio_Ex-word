@@ -35,7 +35,7 @@ that dictionary starts the **Homebrew Launcher** from the SD card. The playbook 
   Homebrew Launcher files on the SD card in slot 1. The `.d01` must be named after the add-in id in lower case
   (`sdldr.d01` for `SDLDR`); with any other name the add-in bounces straight back to the Library.
 - **Small touch panel:** how the OS draws on it and reads it is in [`NOR_findings/sub_screen.md`](NOR_findings/sub_screen.md), with a
-  test program (`SUBSCR`) that hasn't been run on the unit yet.
+  test program (`SUBSCR`). Its first version worked on the unit. The current one, which also covers the XD-B and XD-D, still needs a run here.
 
 The phases below were written before any of this was known and are kept for reference.
 

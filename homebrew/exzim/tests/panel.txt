@@ -1,0 +1,22 @@
+~F
+~Fopen mailbox
+take leaflet
+~Finventory
+north
+east
+open window
+west
+take all
+~Fwest
+take all
+~Ftake lamp
+~Fdrop sword
+~Fsave
+drop all
+~Frestore
+~Finventory
+~Fopen case
+quit
+y
+~F ~F~U
+~Z

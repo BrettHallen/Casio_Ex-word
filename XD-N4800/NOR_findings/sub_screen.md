@@ -1,13 +1,27 @@
-# XD-N4800: drawing on the small touch panel
+# Drawing on the small touch panel (XD-N4800, XD-B, XD-D)
 
 The colour panel above the keyboard (2.6", 240 x 96) can be driven from homebrew. The OS keeps a picture of it in ordinary
 RAM and has simple routines to send that picture to the panel, and it reads the panel's touch layer with the CPU's own ADC.
 
-**Status (2026-12-23):** worked out from the C468 NOR dump. The test program
-[`SUBSCR`](../../homebrew/sdload/demos/subscr.c) passes in an SH-4 emulator running the real OS code from the dump.
-**Nothing here has run on a real unit yet**; see [what to check](#what-to-check-on-the-unit).
+**Status (2026-12-23):** worked out from the C468 NOR dump. The first version of the test program
+[`SUBSCR`](../../homebrew/sdload/demos/subscr.c) **worked on a real XD-N4800** (run by Brett). The current version also supports the
+XD-B and XD-D generations. It passes in an SH-4 emulator running real OS code, and **has not been run on any unit yet**.
 
-NOR offset = address - `0x80000000`. All addresses are for the XD-N4800 (CY468, OS 01.01).
+NOR offset = address - `0x80000000`. Unless it says otherwise, addresses are for the XD-N4800 (CY468, OS 01.01).
+
+## Which models
+
+| Model | Code | Status |
+|---|---|---|
+| XD-N4800 | CY468 | First version **confirmed on the unit**. Current version: emulator only, needs one more run |
+| XD-B6800 | CY163 | **Needs a test on a real unit.** No dump. Nearest images tested: CY167, CY197 |
+| XD-D4850 | CY425 | **Needs a test on a real unit.** No dump. Nearest images tested: CY405, CY410, CY413, CY436 |
+| XD-D6100 | CY423 | **Needs a test on a real unit.** No dump. Same images as the XD-D4850 |
+| XD-D5900MED | CY419 | Should be covered like the other XD-D models, but **do not test on it**: this unit stays stock |
+| XD-A4800 and other XD-A | CY104, 102, 113, 126 | Different panel. The code switches itself off (checked in the emulator) |
+
+The nearest images come from [dictdump](https://github.com/dictdump/dictdump): CY167 (XD-B9800), CY197 (E-B800), CY405 (XD-D10000),
+CY410 (XD-D9800), CY413 (XD-D7300) and CY436 (E-D800).
 
 ## In short
 
@@ -107,39 +121,84 @@ off and `0x80099C70` back on. It covers both touch panels.
 ## Our code
 
 - [`homebrew/sdload/subscr.h`](../../homebrew/sdload/subscr.h): `ss_open`, `ss_line`, `ss_fill`, `ss_text`, `ss_touch`,
-  `ss_close`. It compares the first code words of all 18 OS routines it calls and does nothing on any other firmware.
-- [`homebrew/sdload/demos/subscr.c`](../../homebrew/sdload/demos/subscr.c) (`SUBSCR.BIN`, 6 KB): a test card, then a sketch pad.
+  `ss_close`. It finds the OS routines itself, see [other models](#other-models), and does nothing on firmware it doesn't recognise.
+- [`homebrew/sdload/demos/subscr.c`](../../homebrew/sdload/demos/subscr.c) (`SUBSCR.BIN`, 7 KB): a test card, then a sketch pad.
   It writes nothing to flash, internal storage or the card.
-- `homebrew/sdload/demos/tests/run_subscr.sh`: the emulator test. The panel controller, touch layer and ADC are models
-  written from the code above, so the test shows that the program and the OS code fit together. It can't show that the
-  hardware behaves the way we read it. Delays, the wake calls and the driver on / off pair are stubbed.
+- [`homebrew/exzim`](../../homebrew/exzim): EXZIM shows its status line and what the player carries there (not run on a unit yet).
+- `homebrew/sdload/demos/tests/run_subscr.sh`: the emulator test, for the dumps in this repository or any others you give it. The panel controller, touch layer and ADC are models
+  written from the code above, so the test shows that the program and the OS code fit together. It can't show how the
+  hardware behaves; only a run on the unit does. Delays, the wake calls and the driver on / off pair are stubbed.
 
 ![Test card and sketch pad in the emulator](../../homebrew/sdload/demos/subscr_preview.png)
 
-## What to check on the unit
+## Running the demo
 
-Copy `SUBSCR.BIN` to `\HOMEBREW\` on the card and start it from the launcher.
+`SUBSCR.BIN` is on the ready-made card (`homebrew/hbl/sdcard/`). Start it from the launcher. Any key, or a touch on the panel, goes from
+the test card to the sketch pad. EXIT on the panel or 訳/決定 leaves.
 
-1. The first lines on the main screen: was the panel on, was the OS touch driver on, and the four calibration numbers.
-2. Test card: is the red frame visible on all four sides? This checks the (2, 1) offset.
-3. Are the bars red, green, blue, cyan, pink, yellow, black, white in that order? Is the grey ramp smooth or in a few steps?
-   Casio's own pictures here use at most 16 colours, so the panel's real colour depth is unknown.
-4. Sketch pad: does the ink appear under the stylus, all the way to the corners? If touch does nothing but drawing works,
-   the likely cause is waiting for the ADC without its interrupt.
-5. After 訳/決定, does the OS's picture come back, and do both touch screens still work in the menus?
+- **Main screen:** whether the panel and the OS touch driver were on, the four calibration numbers, the firmware code (such as `C163`)
+  and the six addresses the search found.
+- **Test card:** a red frame on the edge of the visible area, bars in red, green, blue, cyan, pink, yellow, black and white,
+  and a grey ramp.
+- **Sketch pad:** draws under the stylus in five colours, with CLEAR and EXIT buttons.
+- **On exit:** the OS's picture comes back.
 
-If something goes wrong, RESET is enough: only RAM and the panel's registers are changed.
+### Testing a new model
+
+The launcher has to run first. Its SDLDR add-in is confirmed on the XD-N4800 only, so on the XD-B6800, XD-D4850 and XD-D6100 that is
+part of the test. If the launcher starts but its keys don't work, copy `SUBSCR.BIN` to the card root as `SDBOOT.BIN`: SUBSCR needs no keys.
+
+1. Take a photo of the main screen while the test card is showing. It has everything needed to tell what happened.
+2. Check that the red frame shows on all four sides of the panel and that the colours match their labels.
+3. On the sketch pad, check that the ink is under the stylus, also near the edges.
+4. Leave with EXIT and check that the OS's picture is back and its touch buttons still work.
+
+If it says "This firmware's panel code isn't one it knows", nothing was called or changed. The photo then shows which parts were
+missing (`00000000`), and the next step is a NOR dump of that unit.
+
+Result on the XD-N4800 with the first version, 2026-12-23: "worked perfectly". Not noted at the time: the calibration numbers, and
+whether the grey ramp is smooth or in steps. Casio's own pictures here use at most 16 colours, so the panel's real colour depth is
+still unknown.
+
+If a program of yours leaves the panel in a bad state, RESET is enough: only RAM and the panel's registers are changed.
 
 ## Other models
 
-The same driver is in the XD-B and XD-D generations. In the public
-[dictdump](https://github.com/dictdump/dictdump) images of CY167 (XD-B9800), CY197 (E-B800), CY405 (XD-D10000) and CY413
-(XD-D7300), the controller set-up table is byte-identical and the display service table is there with the main drawing
-routines at the same numbers. The addresses differ. This should carry over to the XD-B6800, XD-D4850, XD-D5900MED and XD-D6100, but there is no
-dump of those yet.
+The XD-B and XD-D generations have the same driver at other addresses. Checked in all six dictdump images above against C468:
 
-The numbers offer a way to avoid per-model addresses: the pointer at `0xFD800328` leads to a dispatcher that takes the number
-in r0 and the arguments in r4-r7, which is how Casio's application code calls these routines. The opening
-instructions of 61, 62, 65, 69, 70, 74 and 95 match in all five dumps. Those of 64 (display on) and 71 (bitmap) don't, and why
-hasn't been looked into. The one-row routine and the touch routines have no number, so a version for all models would
-write rows to the panel port itself. Not built yet.
+- The controller set-up table is byte-identical, and the calibration is at the same address (`0x8C000044`).
+- Set-up, display off, send picture, touch driver on / off, pen detection and ADC set-up are the same instruction for instruction,
+  with the same hardware addresses. Only the addresses of other functions and of variables differ.
+- The one-row routine is a little different in CY167 and CY197 but takes the same arguments.
+- Display on (64) differs because the XD-N4800 adds a check of one more variable. That had been an open question.
+
+### Why not the service numbers
+
+The OS has a table of display services with the same numbers on every one of these models. The pointer at `0xFD800328` leads to a dispatcher
+that takes the number in r0 and the arguments in r4-r7. It isn't enough here, for two reasons:
+
+- The one-row routine and all the touch routines have no number.
+- The XD-A generation has the same dispatcher and also a model flag `0x40`, but a different panel behind it. A number alone doesn't show which
+  driver will answer.
+
+### What we do instead
+
+`ss_open()` searches the OS in flash (`0x80020000`-`0x800C0000`) for six pieces of code. Each is recognised by a hash of 32 to 100
+instructions and the hardware constants they load, leaving out the parts that differ between models. The rest follows from those six:
+the one-row routine is the one "send picture" calls, and the variables are the ones the code itself loads. All six must be found
+exactly once, or nothing is called. The search is about 15 million instructions, so expect a short pause when a program starts.
+
+| | setup | off | send | touch | pen | adc |
+|---|---|---|---|---|---|---|
+| CY167 | `80066618` | `8006673A` | `80066BF2` | `80080E08` | `80081BD4` | `800256CA` |
+| CY197 | `80066860` | `80066982` | `80066E3A` | `80081028` | `80081DF4` | `800256CA` |
+| CY405 | `80073D44` | `80073E66` | `8007431E` | `800920D8` | `80092EAC` | `80024C42` |
+| CY410, CY413 | `80076958` | `80076A7A` | `80076F32` | `80094F4C` | `80095D20` | `80024C52` |
+| CY436 | `80076980` | `80076AA2` | `80076F5A` | `80094F58` | `80095D2C` | `80024C52` |
+| CY468 | `80079808` | `80079936` | `80079DF2` | `80099BF0` | `8009ABC0` | `80024CC2` |
+
+The set-up, off and send addresses match entries 62, 65 and 69 of each image's display service table. In the emulator all seven images
+pass with the panel on and off at the start, and SUBSCR leaves the panel alone if the unit has none. It also refuses the four XD-A images, an image
+with one hardware address changed and one with a second copy of a routine.
+
+Not covered on the XD-B and XD-D: `os_wake()` in `oswake.h` doesn't know their addresses yet, so both screens dim after a minute as usual.

@@ -1,7 +1,7 @@
 # Games on the EXZIM card
 
 Ten games are in [`sdcard/GAMES`](sdcard/GAMES). All are Z-machine version 3, and each may be redistributed under the licence shown.
-EXZIM can run a story with up to 13,760 bytes of dynamic memory (the part that changes during play), and it lists at most 12 stories.
+EXZIM can run a story with up to 14,264 bytes of dynamic memory (the part that changes during play), and it lists up to 200 stories.
 
 | File | Game | File size | Dynamic memory | Licence | Source |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Nothing here has been run on an EX-word yet. For the seven new games:
 - At least three runs of 500 random commands each on the PC build ended without an EXZIM error. The stack peaked at 185 of 640 words.
 - Only Cloak of Darkness was played to a win.
 
-Adventure and Tristam Island will be the slowest, averaging about 60 and 90 card reads per command in the random runs, with a worst case of 461.
+Adventure and Tristam Island will be the slowest, averaging about 70 and 90 card reads per command in the random runs, with a worst case of about 600.
 
 ## The change to Adventure
 
@@ -42,6 +42,11 @@ Each turn now runs in its own routine, which clears them. The change is marked i
 To rebuild it, compile with ZILF commit 0d43be7: `zilf build -I <zilf>/zillib advent.zil advent.z3`.
 The two PunyInform samples were built from commit 293843d with Inform 6.45 (DavidKinder/Inform6):
 `inform6 +<PunyInform>/lib -v3es '$OMIT_SYMBOL_TABLE=1' cloak.inf`.
+
+## A bug in Zork III
+
+Commands such as `take air` and `take north` make this release write outside its own memory. Frotz stops with "Store out of dynamic memory".
+EXZIM ignores the write, prints a line of nonsense and carries on.
 
 ## Left out
 

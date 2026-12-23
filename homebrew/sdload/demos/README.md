@@ -9,7 +9,7 @@ They only draw on the LCD and read the keys: no syscalls, no writes to flash, in
 | `SCREEN.BIN` | Visible-area test: red border = full 528x320 frame, labelled lines every 10 px. The last y label you can see is the visible height | 訳/決定 |
 | `SNAKE.BIN` | Snake game steered with the cursor keys (map in `keys.h`): eat red dots to grow, speeds up as you score. UP = play again after a crash | 訳/決定 at any time |
 | `KEYVIEW.BIN` | Live view of the key scan words KEYSC[0..5] at 0xA44B0000, with a log of each press as `W<word> B<bit>` (訳/決定 = W3 B6) | hold 訳/決定 for 3 s |
-| `SUBSCR.BIN` | XD-N4800 only: a test card, then a sketch pad, on the small touch panel above the keyboard ([how it works](../../../XD-N4800/NOR_findings/sub_screen.md)). Not run on a unit yet, so it isn't on the ready-made card | 訳/決定 twice |
+| `SUBSCR.BIN` | XD-B, XD-D and XD-N models: a test card, then a sketch pad, on the small touch panel above the keyboard ([how it works, and how to test a new model](../../../XD-N4800/NOR_findings/sub_screen.md)). The first version worked on the XD-N4800; this one has only run in an emulator. Not for the XD-D5900MED, which stays stock | any key or a touch, then EXIT on the panel or 訳/決定 |
 
 ## Run one
 1. Copy the file to the root of the SD card and rename it `SDBOOT.BIN` (replace the old one).

@@ -24,10 +24,15 @@ static void win(u16 x, u16 y, u16 w, u16 h)
 { if (x + w > 528 || y + h > 320 || !w || !h) { fprintf(stderr, "bad window\n"); exit(1); } wx0 = px_ = x; wy0 = py_ = y; wx1 = x + w; wy1 = y + h; }
 static void lw(u16 v) { if (py_ >= wy1) { fprintf(stderr, "write past window\n"); exit(1); } fb[py_][px_] = v; if (++px_ >= wx1) { px_ = wx0; py_++; } }
 static void fill(u16 x, u16 y, u16 w, u16 h, u16 c) { u32 n = (u32)w * h; win(x, y, w, h); while (n--) lw(c); }
+static u16 sfb[96][240];        /* the small panel, only there if PANEL is set */
 static void dump(int n)
 {
 	char s[64]; FILE *f; int x, y; sprintf(s, "frames/f%03d.ppm", n); f = fopen(s, "wb"); fprintf(f, "P6 528 320 255\n");
 	for (y = 0; y < 320; y++) for (x = 0; x < 528; x++) { u16 c = fb[y][x]; fputc((c >> 11) << 3, f); fputc(((c >> 5) & 63) << 2, f); fputc((c & 31) << 3, f); }
+	fclose(f);
+	if (!getenv("PANEL")) return;
+	sprintf(s, "frames/p%03d.ppm", n); f = fopen(s, "wb"); fprintf(f, "P6 240 96 255\n");
+	for (y = 0; y < 96; y++) for (x = 0; x < 240; x++) { u16 c = sfb[y][x]; fputc((c >> 11) << 3, f); fputc(((c >> 5) & 63) << 2, f); fputc((c & 31) << 3, f); }
 	fclose(f);
 }
 /* Keyboard script on stdin. Key i of ../../keymap/keymap.h (its K_ code) sits at scan code i * 2.
@@ -54,15 +59,21 @@ static int next_key(void)
 	fprintf(stderr, "no key for %c\n", c); exit(1);
 }
 static u8 rsec_v;
+static int tapping;                /* a tap: 30 reads up (EXZIM wants to see the pen up first), 30 down, 30 up */
 static u16 *host_kbd(void)
 {
+	if (tapping) { tapping--; touch = tapping >= 30 && tapping < 60; return kbd; }
 	if (idle) { if (!(--idle % 18)) rsec_v++; return kbd; }
-	if (++phase >= 18) { int k = next_key() * 2; phase = 0; touch = k == 96; memset(kbd, 0, sizeof kbd); if (k >= 0 && !touch) kbd[k >> 4] = (u16)(1 << (k & 15)); }
-	else if (phase == 9) { int i; touch = 0; for (i = 0; i < 6; i++) kbd[i] = 0; }
+	if (++phase >= 18) { int k = next_key() * 2; phase = 0; memset(kbd, 0, sizeof kbd); if (k == 96) { tapping = 90; return kbd; } if (k >= 0) kbd[k >> 4] = (u16)(1 << (k & 15)); }
+	else if (phase == 9) { int i; for (i = 0; i < 6; i++) kbd[i] = 0; }
 	return kbd;
 }
 #define KEYSC host_kbd()
 #define RSEC (&rsec_v)
+/* what ../../sdload/subscr.h leaves to PC builds */
+#define ss_open(s) (getenv("PANEL") != 0)
+#define ss_close(s) ((void)0)
+static void ss_line(int x, int y, int w, const u16 *p) { if (x < 0 || y < 0 || w < 1 || x + w > 240 || y > 95) { fprintf(stderr, "outside the panel\n"); exit(1); } while (w--) sfb[y][x++] = *p++; }
 /* files */
 static FILE *fds[16]; static int nreads; static long nbytes;
 static void map(const char *p, char *o) { sprintf(o, "%s/", getenv("ZROOT") ? getenv("ZROOT") : "card"); o += strlen(o); while (*p == '\\') p++; for (; *p; p++) *o++ = *p == '\\' ? '/' : *p; *o = 0; }
