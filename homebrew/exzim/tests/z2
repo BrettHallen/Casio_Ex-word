@@ -1,0 +1,20 @@
+version
+$verify
+look
+take all
+south
+south
+south
+turn on lamp
+southwest
+inventory
+southeast
+look
+examine sword
+ne
+score
+wait
+drop sword
+take sword
+quit
+y

@@ -1,0 +1,132 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+typedef uint32_t u32; typedef uint16_t u16; typedef uint8_t u8; typedef int32_t s32;
+static u8 *rom,*ram,win_[0x8000]; static u8 font[96*12];
+static unsigned long long icount;static u32 minsp=0xffffffff;static u32 R[16],PR,PC,MACL,MACH,T; static int N4;
+typedef struct{char n[64];u8 d[200000];int sz,used;}file; static file fs[16]; static struct{file*f;int pos,mode,on;}fd[16];
+static int failsave=0,notready=0,sawjournal=0;
+static file*ff(const char*n,int mk){for(int i=0;i<16;i++)if(fs[i].used&&!strcmp(fs[i].n,n))return&fs[i];if(mk)for(int i=0;i<16;i++)if(!fs[i].used){fs[i].used=1;fs[i].sz=0;strcpy(fs[i].n,n);return&fs[i];}return 0;}
+static int done, idle; static u8 rsec; static u8 scr[1];
+/* LCD: plain framebuffer */
+static int rs=1,cmd; static u16 fb[320][528],X[4],Y[4]; static int na,px,py;
+static void lcdw(u16 v){if(!rs){cmd=v;na=0;if(v==0x2c){px=X[0]<<8|X[1];py=(Y[0]<<8|Y[1])-0x28;}return;}
+ if(cmd==0x2a){X[na++&3]=v;return;} if(cmd==0x2b){Y[na++&3]=v;return;}
+ if(cmd==0x2c){int x2=X[2]<<8|X[3],y2=(Y[2]<<8|Y[3])-0x28;if(py>y2||py>319||px>527){printf("LCD OVERRUN\n");exit(2);}fb[py][px]=v;if(++px>x2){px=X[0]<<8|X[1];py++;}}}
+static u16 host_kbd_w(int w);
+static u8*mem(u32 x,int w){u32 p=x&0x1fffffff;
+ if(x>=0x74000000&&x<0x74008000)return win_+(x-0x74000000);
+ if(p<0x2000000&&x>=0x80000000){if(w){printf("ROM WRITE %08x pc %08x\n",x,PC);exit(2);}return rom+p;}
+ if(p>=0x0c000000&&p<0x0c800000&&x>=0x80000000)return ram+(p-0x0c000000);
+ printf("BAD ADDR %08x pc %08x\n",x,PC);exit(2);}
+#define FC334 0xf0000000u
+#define FC344 0xf0000100u
+#define FCSYS 0xf0000200u
+#define RET   0xf0000300u
+static u32 rd(u32 x,int n){
+ if(x==0xa405013c)return rs?0x10:0; if((x>>16)==0xa413)return rsec; if((x>>16)==0xa44b)return host_kbd_w((x&15)/2);
+ if(x==0xfd800334)return FC334; if(x==0xfd800344)return FC344; if(x==0xfd800f6c)return 0; if(x==0xfd800f60)return 1;
+ if(x&(n-1)){printf("UNALIGNED %08x\n",x);exit(2);}
+ u8*p=mem(x,0);return n==1?p[0]:n==2?p[0]<<8|p[1]:(u32)p[0]<<24|p[1]<<16|p[2]<<8|p[3];}
+static void wr(u32 x,u32 v,int n){
+ if(x==0xb4000000){lcdw(v);return;} if(x==0xa405013c){rs=(v>>4)&1;return;}
+ if(x&(n-1)){printf("UNALIGNED %08x\n",x);exit(2);}
+ u8*p=mem(x,1);if(n==1)p[0]=v;else if(n==2){p[0]=v>>8;p[1]=v;}else{p[0]=v>>24;p[1]=v>>16;p[2]=v>>8;p[3]=v;}}
+static void str(u32 x,char*o){while((*o++=rd(x++,1)));}
+static s32 f_open(u32 p,int m){char s[128];str(p,s);file*f=ff(s,0);if(!f)return -3;if(m&4)sawjournal++;for(int i=1;i<16;i++)if(!fd[i].on){fd[i].on=1;fd[i].f=f;fd[i].pos=0;fd[i].mode=m;return i;}return -9;}
+static s32 f_write(int h,u32 b,int n){if(failsave&&strstr(fd[h].f->n,"drv0"))return -5;for(int i=0;i<n;i++)fd[h].f->d[fd[h].pos++]=rd(b+i,1);if(fd[h].pos>fd[h].f->sz)fd[h].f->sz=fd[h].pos;return n;}
+/* the XD-N4800 OS functions that sdload/oswake.h calls: first code words, planted in the empty ROM and caught when called */
+static const u32 osf[5]={0x80040898,0x8003fa80,0x8009abc0,0x8009ac2c,0x8009abf6}; static int wakes,pens,pendet; static int pen(void);
+static const u16 osw[5][4]={{0x4f22,0xb921,9,0x2008},{0x4f22,0xd69a,0x6060,0xc801},{0x4f22,0xd280,0x420b,0xe400},{0x2fe6,0x4f22,0xbf6d,0xee01},{0x4f22,0xd272,0x420b,0xe400}};
+static void plant(void){for(int i=0;i<5;i++)for(int k=0;k<4;k++){u8*p=rom+(osf[i]&0x1fffffff)+k*2;p[0]=osw[i][k]>>8;p[1]=osw[i][k];}}
+static int hook(void){s32 r;char s[128];int k;
+ for(k=0;k<5;k++)if(PC==osf[k]){r=0;if(k==0)wakes++;if(k==2)pendet=1;if(k==4)pendet=0;if(k==3){pens++;if(!pendet){printf("PEN READ WITHOUT DETECT\n");exit(2);}r=pen();}
+  for(k=1;k<8;k++)R[k]=0xdeadbee0+k;R[0]=r;PC=PR;return 1;}
+ static const u32 os[2][4]={{0x802b316e,0x802b30dc,0x802b3544,0x802b328c},{0x802dcaaa,0x802dca1e,0x802dce9e,0x802dcb3a}};
+ static const u32 lo[2][3]={{0x80040490,0x800406c4,0x80040934},{0x800414d2,0x800417a8,0x80041b22}};
+ static const u32 inner[2]={0x8003d1a4,0x8003db78},rdy[2]={0x80083434,0x8009e140};
+ if(PC==FC334){if(R[0]!=0x13){printf("bad svc\n");exit(2);}PC=inner[N4];return 1;}
+ if(PC==FC344){if(R[0]!=0x0d)exit(2);if(notready){R[0]=0;PC=PR;return 1;}PC=rdy[N4];return 1;}
+ if(PC==os[N4][0]||PC==lo[N4][0])r=f_open(R[4],R[5]);
+ else if(PC==os[N4][1])goto del; else if(PC==os[N4][2]||PC==lo[N4][1])r=f_write(R[4],R[5],R[6]);
+ else if(PC==os[N4][3]||PC==lo[N4][2]){fd[R[4]].on=0;r=0;}
+ else if(PC==FCSYS){k=R[0];switch(k){
+  case 0x34:str(R[4],s);r=ff(s,1)?0:-1;break; case 0x35:del:{str(R[4],s);file*f=ff(s,0);r=-3;if(f){f->used=0;r=0;}}break;
+  case 0x37:r=f_open(R[4],R[5]);break; case 0x38:fd[R[4]].on=0;r=0;break; case 0x3a:r=fd[R[4]].f->sz;break;
+  case 0x3b:fd[R[4]].pos=R[5];r=R[5];break;
+  case 0x3f:case 0x40:{static int it;if(k==0x3f){it=0;wr(R[5],1,4);}else;u32 nm=k==0x3f?R[6]:R[5],at=k==0x3f?R[7]:R[6];r=-1;for(;it<16;it++)if(fs[it].used&&strstr(fs[it].n,"GAMES")){const char*q=fs[it].n+13;do wr(nm++,*q,1);while(*q++);wr(at,1,2);it++;r=0;break;}}break;
+  case 0x41:r=0;break;
+  case 0x3c:{int h=R[4],n=R[6],i;for(i=0;i<n&&fd[h].pos<fd[h].f->sz;i++)wr(R[5]+i,fd[h].f->d[fd[h].pos++],1);r=i;}break;
+  case 0x3d:if(strstr(fd[R[4]].f->n,"drv0")){printf("DIRECT drv0 WRITE\n");exit(2);}r=f_write(R[4],R[5],R[6]);break; default:printf("sys %x\n",k);exit(2);}}
+ else return 0;
+ /* clobber caller-saved like a real call */ for(k=1;k<8;k++)R[k]=0xdeadbee0+k; R[0]=r;PC=PR;return 1;}
+static void step(int);
+static void br(u32 t,int d){u32 pc=PC;if(d){PC=pc+2;step(1);}PC=t;}
+static void step(int slot){u32 pc=PC;u16 o=rd(pc,2);int n=o>>8&15,m=o>>4&15,d=o&15;u32 t,v;s32 i8=(int8_t)o;
+#define NX PC=pc+2
+#define BAD {printf("OP %04x @%08x\n",o,pc);exit(2);}
+ switch(o>>12){
+ case 0:switch(d){case 4:wr(R[n]+R[0],R[m],1);break;case 5:wr(R[n]+R[0],R[m],2);break;case 6:wr(R[n]+R[0],R[m],4);break;case 7:MACL=R[n]*R[m];break;
+  case 0xc:R[n]=(int8_t)rd(R[m]+R[0],1);break;case 0xd:R[n]=(int16_t)rd(R[m]+R[0],2);break;case 0xe:R[n]=rd(R[m]+R[0],4);break;
+  case 9:if(o==9)break;if(m==2){R[n]=T;break;}BAD case 8:T=o==0x18;break;case 0xb:if(o==0xb){t=PR;br(t,1);return;}if(o==0xab)break;BAD
+  case 0xa:if(m==1)R[n]=MACL;else if(m==0)R[n]=MACH;else if(m==2)R[n]=PR;else BAD break;
+  case 3:if(m==0){PR=pc+4;br(pc+4+R[n],1);return;}if(m==2){br(pc+4+R[n],1);return;}BAD default:BAD}break;
+ case 1:wr(R[n]+d*4,R[m],4);break;
+ case 2:switch(d){case 0:wr(R[n],R[m],1);break;case 1:wr(R[n],R[m],2);break;case 2:wr(R[n],R[m],4);break;case 4:v=R[m];wr(R[n]-1,v,1);R[n]-=1;break;case 5:v=R[m];wr(R[n]-2,v,2);R[n]-=2;break;case 6:v=R[m];wr(R[n]-4,v,4);R[n]-=4;break;
+  case 7:T=(R[n]^R[m])>>31;break;case 8:T=!(R[n]&R[m]);break;case 9:R[n]&=R[m];break;case 0xa:R[n]^=R[m];break;case 0xb:R[n]|=R[m];break;case 0xc:v=R[n]^R[m];T=!(v&0xff)||!(v&0xff00)||!(v&0xff0000)||!(v>>24);break;case 0xd:R[n]=R[m]<<16|R[n]>>16;break;case 0xe:MACL=(u16)R[n]*(u16)R[m];break;case 0xf:MACL=(int16_t)R[n]*(int16_t)R[m];break;default:BAD}break;
+ case 3:switch(d){case 0:T=R[n]==R[m];break;case 2:T=R[n]>=R[m];break;case 3:T=(s32)R[n]>=(s32)R[m];break;case 6:T=R[n]>R[m];break;case 7:T=(s32)R[n]>(s32)R[m];break;case 8:R[n]-=R[m];break;case 0xa:{uint64_t q=(uint64_t)R[n]-R[m]-T;R[n]=q;T=q>>32&1;}break;case 0xc:R[n]+=R[m];break;
+  case 0xe:{uint64_t q=(uint64_t)R[n]+R[m]+T;R[n]=q;T=q>>32&1;}break;case 5:{uint64_t q=(uint64_t)R[n]*R[m];MACH=q>>32;MACL=q;}break;default:BAD}break;
+ case 4:if(d==0xc||d==0xd){s32 s=R[m];if(s>=0)R[n]<<=s&31;else if(!(s&31))R[n]=d==0xc?(u32)((s32)R[n]>>31):0;else R[n]=d==0xc?(u32)((s32)R[n]>>(-s&31)):R[n]>>(-s&31);break;}
+  switch(o&0xff){case 0x00:case 0x20:T=R[n]>>31;R[n]<<=1;break;case 0x01:T=R[n]&1;R[n]>>=1;break;case 0x21:T=R[n]&1;R[n]=(s32)R[n]>>1;break;case 0x08:R[n]<<=2;break;case 0x18:R[n]<<=8;break;case 0x28:R[n]<<=16;break;case 0x09:R[n]>>=2;break;case 0x19:R[n]>>=8;break;case 0x29:R[n]>>=16;break;
+  case 0x10:T=--R[n]==0;break;case 0x11:T=(s32)R[n]>=0;break;case 0x15:T=(s32)R[n]>0;break;case 0x22:R[n]-=4;wr(R[n],PR,4);break;case 0x26:PR=rd(R[n],4);R[n]+=4;break;case 0x02:R[n]-=4;wr(R[n],MACH,4);break;case 0x06:MACH=rd(R[n],4);R[n]+=4;break;case 0x12:R[n]-=4;wr(R[n],MACL,4);break;case 0x16:MACL=rd(R[n],4);R[n]+=4;break;
+  case 0x0b:t=R[n];PR=pc+4;br(t,1);return;case 0x2b:t=R[n];br(t,1);return;case 0x04:T=R[n]>>31;R[n]=R[n]<<1|T;break;case 0x05:T=R[n]&1;R[n]=R[n]>>1|T<<31;break;case 0x24:v=R[n]>>31;R[n]=R[n]<<1|T;T=v;break;case 0x25:v=R[n]&1;R[n]=R[n]>>1|T<<31;T=v;break;default:BAD}break;
+ case 5:R[n]=rd(R[m]+d*4,4);break;
+ case 6:switch(d){case 0:R[n]=(int8_t)rd(R[m],1);break;case 1:R[n]=(int16_t)rd(R[m],2);break;case 2:R[n]=rd(R[m],4);break;case 3:R[n]=R[m];break;case 4:v=(int8_t)rd(R[m],1);R[m]++;R[n]=v;break;case 5:v=(int16_t)rd(R[m],2);R[m]+=2;R[n]=v;break;case 6:v=rd(R[m],4);R[m]+=4;R[n]=v;break;case 7:R[n]=~R[m];break;case 8:v=R[m];R[n]=(v&0xffff0000)|(v&0xff)<<8|(v>>8&0xff);break;case 9:R[n]=R[m]<<16|R[m]>>16;break;case 0xa:{uint64_t q=0ull-R[m]-T;R[n]=q;T=q>>32&1;}break;case 0xb:R[n]=-R[m];break;case 0xc:R[n]=(u8)R[m];break;case 0xd:R[n]=(u16)R[m];break;case 0xe:R[n]=(int8_t)R[m];break;case 0xf:R[n]=(int16_t)R[m];break;}break;
+ case 7:R[n]+=i8;break;
+ case 8:switch(n){case 0:wr(R[m]+d,R[0],1);break;case 1:wr(R[m]+d*2,R[0],2);break;case 4:R[0]=(int8_t)rd(R[m]+d,1);break;case 5:R[0]=(int16_t)rd(R[m]+d*2,2);break;case 8:T=R[0]==(u32)i8;break;
+  case 9:PC=T?pc+4+i8*2:pc+2;return;case 0xb:PC=!T?pc+4+i8*2:pc+2;return;case 0xd:case 0xf:{int tk=n==0xd?T:!T;if(tk){br(pc+4+i8*2,1);return;}}break;default:BAD}break;
+ case 9:R[n]=(int16_t)rd(pc+4+(o&255)*2,2);break;
+ case 0xa:case 0xb:{s32 q=(s32)((u32)o<<20)>>20;if(o>>12==0xb)PR=pc+4;br(pc+4+q*2,1);return;}
+ case 0xc:switch(n){case 7:R[0]=((pc+4)&~3)+(o&255)*4;break;case 8:T=!(R[0]&(o&255));break;case 9:R[0]&=o&255;break;case 0xa:R[0]^=o&255;break;case 0xb:R[0]|=o&255;break;default:BAD}break;
+ case 0xd:R[n]=rd(((pc+4)&~3)+(o&255)*4,4);break;
+ case 0xe:R[n]=i8;break; default:BAD}
+ (void)slot;NX;}
+static u16 kbd[6]; static int phase, frame_no, touch;   /* same key script as host.h */
+static void on_idle(void);static void dump(int);
+static int next_key(void)
+{
+	static const char sh[] = ".;/$3%&,8\"?'):9014(57+2*6!"; static int pend = -1; int c; const char *p;
+	if (pend >= 0) { c = pend; pend = -1; return c; }
+	c = getchar();
+	if (c == EOF) { on_idle(); exit(0); }
+	if (c == '~') { c = getchar(); if (c == 'F') { dump(frame_no++); return next_key(); } if (c == 'T') { idle = 200 * 18; return -1; }
+		if (!(p = strchr("D.SUN.LRPQBAunlrZ    O", c))) exit(1); return 27 + (int)(p - "D.SUN.LRPQBAunlrZ    O"); }
+	if (c == '\n') { on_idle(); return 28; }
+	if (c == ' ') return 26;
+	if (c == '-') { pend = 26; return 29; }
+	if (c >= 'a' && c <= 'z') return c - 'a';
+	if ((p = strchr(sh, c))) { pend = (int)(p - sh); return 29; }
+	fprintf(stderr, "no key for %c\n", c); exit(1);
+}
+static void dump(int n)
+{
+	char s[64]; FILE *f; int x, y; sprintf(s, "eframes/f%03d.ppm", n); f = fopen(s, "wb"); fprintf(f, "P6 528 320 255\n");
+	for (y = 0; y < 320; y++) for (x = 0; x < 528; x++) { u16 c = fb[y][x]; fputc((c >> 11) << 3, f); fputc(((c >> 5) & 63) << 2, f); fputc((c & 31) << 3, f); }
+	fclose(f);
+}
+
+static int pen(void){host_kbd_w(0);return touch;}
+static unsigned long long li;static int turn;
+static void on_idle(void){fprintf(stderr,"turn %d: %llu instructions\n",turn++,icount-li);li=icount;}
+static u16 host_kbd_w(int w){if(idle){if(!(--idle%18))rsec++;return kbd[w];}if(++phase>=18){int k=next_key()*2;phase=0;touch=k==96;memset(kbd,0,sizeof kbd);if(k>=0&&!touch)kbd[k>>4]=1<<(k&15);}else if(phase==9){touch=0;memset(kbd,0,sizeof kbd);}return kbd[w];}
+int main(int c,char**v){int i;rom=calloc(1,0x2000000);ram=calloc(1,0x800000);plant();
+ for(i=2;i<c;i++){FILE*f=fopen(v[i],"rb");char n[64];const char*b=strrchr(v[i],'/');sprintf(n,"\\\\crd0\\%s\\%s",strstr(b,"KEYMAP")?"HOMEBREW":"GAMES",b+1);file*q=ff(n,1);q->sz=fread(q->d,1,sizeof q->d,f);fclose(f);}
+ FILE*f=fopen(v[1],"rb");memset(win_,0xa5,sizeof win_);int sz=fread(win_+0x800,1,0x7800,f);printf("image %d bytes\n",sz);
+ win_[0]=FCSYS>>24;win_[1]=FCSYS>>16;win_[2]=FCSYS>>8;win_[3]=0;R[15]=0x8c700000;PC=0x74000810;PR=RET;for(i=8;i<15;i++)R[i]=0x1000+i;
+ while(PC!=RET){if(!hook())step(0);icount++;if(R[15]<minsp)minsp=R[15];}
+ for(i=8;i<15;i++)if(R[i]!=0x1000u+i)printf("r%d NOT PRESERVED\n",i);
+ for(i=0;i<16;i++)if(fd[i].on)printf("LEAKED FD\n");
+ printf("returned %d, stack used %u bytes, %d wake calls, %d pad reads\n",(int)R[0],0x8c700000-minsp,wakes,pens);
+ for(i=0;i<16;i++)if(fs[i].used&&(strstr(fs[i].n,".SAV")||strstr(fs[i].n,"KEYMAP"))){char o[80];sprintf(o,"eframes/%s",strrchr(fs[i].n,'\\')+1);f=fopen(o,"wb");fwrite(fs[i].d,1,fs[i].sz,f);fclose(f);printf("%s %d\n",fs[i].n,fs[i].sz);}
+ return 0;}

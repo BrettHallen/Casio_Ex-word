@@ -128,12 +128,12 @@ are just files on the card.
 new unit. The recovery net (Test Menu OS-UPDATE reachable, BIOS/boot untouched) carries over as long as you
 obey the rule: **never write NOR `0x0`–`0x1FFFF`, never chip-erase, only patch post-boot code.**
 
-### 7. Homebrew Launcher + programs — `NOR_Patch/hbl/` + `sdload/` (carries over)
+### 7. Homebrew Launcher + programs — `homebrew/` (carries over)
 
-Copy `hbl/sdcard/` to the card root and open the patched dictionary. SDLOAD loads `\\crd0\SDBOOT.BIN`
+Copy `homebrew/hbl/sdcard/` to the card root and open the patched dictionary. SDLOAD loads `\\crd0\SDBOOT.BIN`
 (the launcher `HBL`), which lists `\\crd0\HOMEBREW\*.BIN` — cursor to choose, 訳/決定 to run; programs
 return to the list. Included: DEMO, SNAKE, KEYVIEW, WHOAMI, NAMESET, RSTNAME. Program format (plain SDBOOT
-image, entry at `0x74000810`, size limits) is in `sdload/README.md`.
+image, entry at `0x74000810`, size limits) is in `homebrew/sdload/README.md`.
 
 The **plugin ABI** carries over: map `0x70000000`, entry `+0x80`, RAM window `0x74000000` (0x8000),
 syscall dispatcher at `[0x74000000]`, file API 0x37 open / 0x38 close / 0x3A size / 0x3C read, return `-2`
@@ -166,7 +166,7 @@ Or re-find them per model with a read-only RAM dump (MEMDUMP-style) — the pass
 4. From the dump: find plugin lookup table, plugin directory, and a single-use plugin slot (offset + sector).
 5. Set those per-model values in `NOR_Patch`'s target table + model-CRC guard.
 6. Dry-run patch → verify backup → write patch (SDLOAD into the slot).
-7. Copy `hbl/sdcard/`; open the patched dictionary; confirm the launcher + a demo run.
+7. Copy `homebrew/hbl/sdcard/`; open the patched dictionary; confirm the launcher + a demo run.
 8. (Map dictionaries with MAPPER; re-run KEYVIEW if keys differ; owner-name tools if wanted.)
 
 ## Recovery (carries over)
@@ -179,8 +179,8 @@ verified backup.
 
 ## Source docs
 
-- `NOR_Dumper3/README.md`, `NOR_Probe/README.md`, `NOR_Patch/README.md`, `NOR_Patch/sdload/README.md`,
-  `NOR_Patch/hbl/README.md`
+- `NOR_Dumper3/README.md`, `NOR_Probe/README.md`, `NOR_Patch/README.md`, `homebrew/sdload/README.md`,
+  `homebrew/hbl/README.md`
 - `XD-A4800/NOR_findings/firmware_patch_scoping.md` (flash-write path + recovery net), `code_execution_milestone.md`,
   `owner_name.md`, `addin_loader_RE.md`
 - `XD-A4800/Dictionary_Map/DICTIONARY_MAP.md`

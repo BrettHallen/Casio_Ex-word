@@ -4,7 +4,8 @@ Fiddling with Japanese Casio EX-word electronic dictionaries.<br>
 ## Running homebrew (SDLDR + Homebrew Launcher)
 **SDLDR** is a small add-in that you install over USB like any add-on dictionary. Opening it starts our **Homebrew
 Launcher** (HBL) from the SD card, which lists the programs on the card and runs the one you pick. Nothing in the
-firmware is changed, and adding a program is just copying a file to the card.
+firmware is changed, and adding a program is just copying a file to the card. The loader, launcher, programs and their
+source are all in [`homebrew/`](/homebrew).
 
 > **Tested on two models only so far:** the **XD-N4800** (Dataplus 7, CY468), using SDLDR as described here, and the
 > **XD-A4800** (Dataplus 5, CY104), where the same launcher and programs run through the older
@@ -14,17 +15,17 @@ firmware is changed, and adding a program is just copying a file to the card.
 ### What you need
 - [`exword` from my libexword fork](https://github.com/BrettHallen/libexword), built from the current source. Builds from
   before 22 Dec 2026 corrupt add-ins on 64-bit machines, and the add-in then drops straight back to the Library.
-- The SDLDR add-in: [`XD-N4800/addin/SDLDR/`](/XD-N4800/addin/SDLDR)
-- A FAT32 SD card with the launcher files: [`NOR_Patch/hbl/sdcard/`](/NOR_Patch/hbl/sdcard)
+- The SDLDR add-in: [`homebrew/SDLDR/`](/homebrew/SDLDR)
+- A FAT32 SD card with the launcher files: [`homebrew/hbl/sdcard/`](/homebrew/hbl/sdcard)
 
 ### Install and run
-1. **Prepare the card.** Copy the *contents* of `NOR_Patch/hbl/sdcard/` to the card root, so that `SDBOOT.BIN` and the
+1. **Prepare the card.** Copy the *contents* of `homebrew/hbl/sdcard/` to the card root, so that `SDBOOT.BIN` and the
    `HOMEBREW` folder are at the top level. Put the card in the dictionary (slot 1 on the XD-N4800).
 2. **Connect over USB.** On the dictionary open ライブラリー (Library) → パソコン接続 (PC connection), plug in the cable
    and press 訳/決定 (Enter). There are [step-by-step pictures](/XD-D4850/USB_Connection_Steps.md) from the XD-D4850.
 3. **Install SDLDR.** Start `exword` from the folder that contains `SDLDR`:
    ```
-   cd XD-N4800/addin
+   cd homebrew
    exword
    connect
    dict auth <username>
@@ -39,23 +40,23 @@ firmware is changed, and adding a program is just copying a file to the card.
 If the unit freezes, press RESET. To uninstall, connect again, run `dict auth <username>`, then `dict remove SDLDR`.
 
 ### Programs included
-These are in [`NOR_Patch/hbl/sdcard/HOMEBREW/`](/NOR_Patch/hbl/sdcard/HOMEBREW). Not every program has been checked on both models.
+These are in [`homebrew/hbl/sdcard/HOMEBREW/`](/homebrew/hbl/sdcard/HOMEBREW). Not every program has been checked on both models.
 
 | Program | What it does | Writes to |
 |---|---|---|
-| [`DEMO`](/NOR_Patch/sdload/demos) | Graphics demo: plasma, bouncing balls, starfield | nothing |
-| [`SNAKE`](/NOR_Patch/sdload/demos) | Snake, steered with the cursor keys | nothing |
-| [`KEYVIEW`](/NOR_Patch/sdload/demos) | Shows key codes as you press keys (hold 訳/決定 for 3 s to exit) | nothing |
-| [`EXPLR`](/NOR_Patch/explr) | File explorer with hex, text and picture viewers | nothing |
-| [`EXPLRCP`](/NOR_Patch/explr) | EXPLR plus copying a file to the SD card | SD card |
-| [`WHOAMI`](/NOR_Patch/sdload/README.md#whoami--show-owner-name--password-read-only) | Shows the owner name and passcode (XD-A4800 and XD-N4800) | nothing |
-| [`NAMESET`](/NOR_Patch/sdload/README.md#nameset--set-the-owner-name-no-keyboard) | Sets the owner name from `OWNER.TXT` (XD-A4800; XD-N4800 support is new and not yet run on a real unit) | **internal memory**, SD card backup |
-| [`RSTNAME`](/NOR_Patch/sdload/README.md#rstname--restore-the-owner-name) | Undoes NAMESET from its backup (same models as NAMESET) | **internal memory** |
+| [`DEMO`](/homebrew/sdload/demos) | Graphics demo: plasma, bouncing balls, starfield | nothing |
+| [`SNAKE`](/homebrew/sdload/demos) | Snake, steered with the cursor keys | nothing |
+| [`KEYVIEW`](/homebrew/sdload/demos) | Shows key codes as you press keys (hold 訳/決定 for 3 s to exit) | nothing |
+| [`EXPLR`](/homebrew/explr) | File explorer with hex, text and picture viewers | nothing |
+| [`EXPLRCP`](/homebrew/explr) | EXPLR plus copying a file to the SD card | SD card |
+| [`WHOAMI`](/homebrew/sdload/README.md#whoami--show-owner-name--password-read-only) | Shows the owner name and passcode (XD-A4800 and XD-N4800) | nothing |
+| [`NAMESET`](/homebrew/sdload/README.md#nameset--set-the-owner-name-no-keyboard) | Sets the owner name from `OWNER.TXT` (XD-A4800; XD-N4800 support is new and not yet run on a real unit) | **internal memory**, SD card backup |
+| [`RSTNAME`](/homebrew/sdload/README.md#rstname--restore-the-owner-name) | Undoes NAMESET from its backup (same models as NAMESET) | **internal memory** |
 
 The three owner-name tools refuse to run on any other model, because the addresses they use are per-model.
 
 To add your own, put a `<NAME>.BIN` in `HOMEBREW` on the card. The format and size limit are in the
-[launcher README](/NOR_Patch/hbl/README.md).
+[launcher README](/homebrew/hbl/README.md).
 
 ### Alternative: firmware patch (XD-A4800)
 Before SDLDR worked, we started the launcher by patching one built-in dictionary slot (`cj136m`, 類語例解辞典) with the same
@@ -82,10 +83,10 @@ Some information about loading compressed music files.
 Step-by-step guide: [`Owner_Name/`](/Owner_Name).
 
 These home-brew tools can be used for modifying a device's username & passcode. They run from the Homebrew Launcher
-above (they're already on the card in [`NOR_Patch/hbl/sdcard/HOMEBREW/`](/NOR_Patch/hbl/sdcard/HOMEBREW)).
-- [**WHOAMI**](/NOR_Patch/sdload/README.md#whoami--show-owner-name--password-read-only): show the current username & passcode (read-only) · [`WHOAMI.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/WHOAMI.BIN) · [source](/NOR_Patch/sdload/whoami.c)
-- [**NAMESET**](/NOR_Patch/sdload/README.md#nameset--set-the-owner-name-no-keyboard): patch the username, including spaces and lower case. Put the new name on the first line of `OWNER.TXT` on the card root · [`NAMESET.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/NAMESET.BIN) · [source](/NOR_Patch/sdload/nameset.c)
-- [**RSTNAME**](/NOR_Patch/sdload/README.md#rstname--restore-the-owner-name): undo NAMESET, restoring the name from the backups it made (`FUNCSET.BAK` / `SYSRAM.BAK`) · [`RSTNAME.BIN`](/NOR_Patch/hbl/sdcard/HOMEBREW/RSTNAME.BIN) · [source](/NOR_Patch/sdload/rstname.c)
+above (they're already on the card in [`homebrew/hbl/sdcard/HOMEBREW/`](/homebrew/hbl/sdcard/HOMEBREW)).
+- [**WHOAMI**](/homebrew/sdload/README.md#whoami--show-owner-name--password-read-only): show the current username & passcode (read-only) · [`WHOAMI.BIN`](/homebrew/hbl/sdcard/HOMEBREW/WHOAMI.BIN) · [source](/homebrew/sdload/whoami.c)
+- [**NAMESET**](/homebrew/sdload/README.md#nameset--set-the-owner-name-no-keyboard): patch the username, including spaces and lower case. Put the new name on the first line of `OWNER.TXT` on the card root · [`NAMESET.BIN`](/homebrew/hbl/sdcard/HOMEBREW/NAMESET.BIN) · [source](/homebrew/sdload/nameset.c)
+- [**RSTNAME**](/homebrew/sdload/README.md#rstname--restore-the-owner-name): undo NAMESET, restoring the name from the backups it made (`FUNCSET.BAK` / `SYSRAM.BAK`) · [`RSTNAME.BIN`](/homebrew/hbl/sdcard/HOMEBREW/RSTNAME.BIN) · [source](/homebrew/sdload/rstname.c)
 
 How it works (where the name lives, why the passcode shows up in RAM): [`XD-A4800/NOR_findings/owner_name.md`](/XD-A4800/NOR_findings/owner_name.md).
 

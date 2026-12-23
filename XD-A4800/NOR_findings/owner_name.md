@@ -49,7 +49,7 @@ The 4-digit password is **not** kept in `sysram.dat` (nor any dumped `\\drv0` fi
 
 The password is **not** stored in plaintext in `sysram.dat` or any dumped `\\drv0` file. It is loaded into
 **live RAM**, right next to the active copy of the owner name. A full 1 MB RAM dump
-(`\\crd0\MEMDUMP.BIN`, RAM `0x8C000000`–`0x8C0FFFFF`; read-only tool `NOR_Patch/sdload/memdump.c`) contained
+(`\\crd0\MEMDUMP.BIN`, RAM `0x8C000000`–`0x8C0FFFFF`; read-only tool `_archive/NOR_Patch/sdload/memdump.c`) contained
 **exactly one** 4-digit ASCII value in the entire megabyte:
 
 ```
@@ -111,7 +111,7 @@ so the new name showed until the batteries came out; a cold boot then reloaded t
 `0x802C52AA` for `funcset.dat` (with the OS's own path string at `0x8035FE81`) and thunk `0x80350E68` for
 `sysram.dat`. Backups go to `\\crd0\FUNCSET.BAK` and `\\crd0\SYSRAM.BAK` first. NAMESET checks that the name in
 `funcset.dat` matches RAM `0x8C0F8F78` before touching anything, and both tools check the OS code bytes and refuse
-on any other firmware. Helper: `NOR_Patch/sdload/ossave.h`. Status: **confirmed on hardware 2026-12-21**
+on any other firmware. Helper: `homebrew/sdload/ossave.h`. Status: **confirmed on hardware 2026-12-21**
 (name survives a battery swap). v5 adds the XD-N4800 and units with no name set, by also setting the "name registered" flag
 at record `+0x48` (`+0x44` is the title). The menu only shows the name while that flag is 1; 削除 clears it and fills the
 name and password with spaces.
@@ -122,7 +122,7 @@ The on-device name entry on the XD-A4800 is **uppercase-only and has no space ke
 記号 key, シフト+記号 and the ？ key all fail to insert a space). The manual shows the space only as a key icon that
 isn't reproducible, and on this model nothing enters one.
 
-`NAMESET.BIN` (`NOR_Patch/sdload/nameset.c`) sets the owner name **without the keyboard**: it reads the new name
+`NAMESET.BIN` (`homebrew/sdload/nameset.c`) sets the owner name **without the keyboard**: it reads the new name
 from `\\crd0\OWNER.TXT` and writes 26 bytes into the live settings region in RAM (`0x8C000024`) and the display
 copy (`0x8C0F8F78`, really the `funcset.dat` owner record). v4 backs up both files to the card, then saves
 `funcset.dat` and `sysram.dat` with the OS's own routines so the name should survive a battery swap (v2 and v3

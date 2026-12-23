@@ -30,10 +30,12 @@ that dictionary starts the **Homebrew Launcher** from the SD card. The playbook 
   [`NOR/SLOTS.txt`](NOR/SLOTS.txt). Builds are ready in `../NOR_Patch/sdcard/c468/` for cj371m (化学反応式), cap035
   (cj013 カタカナ語), cap026 (cj109 NHK アクセント) and cap034 (cj179 コロケーション). The PC harness patched cj371m in a copy of the
   dump: one sector erased, everything else unchanged. None of these has been run on the unit; a write still needs Brett's go-ahead.
-- **SD loader as an add-in (no flash write) WORKS:** `addin/SDLDR` packages SDLOAD as an add-in (`dicapl="700"`,
+- **SD loader as an add-in (no flash write) WORKS:** [`homebrew/SDLDR`](../homebrew/SDLDR) packages SDLOAD as an add-in (`dicapl="700"`,
   `sdldr.d01`, built with `-DSLOT_LABEL='"add-in"'`). Install it with `dict install SDLDR` and open it with the
   Homebrew Launcher files on the SD card in slot 1. The `.d01` must be named after the add-in id in lower case
   (`sdldr.d01` for `SDLDR`); with any other name the add-in bounces straight back to the Library.
+- **Small touch panel:** how the OS draws on it and reads it is in [`NOR_findings/sub_screen.md`](NOR_findings/sub_screen.md), with a
+  test program (`SUBSCR`) that hasn't been run on the unit yet.
 
 The phases below were written before any of this was known and are kept for reference.
 
@@ -114,7 +116,7 @@ Which dictionary a `cjNNN`/`czNNN` folder is can be read from the dump's menu da
 
 Same as the A4800 (`NOR_Patch/README.md`): dry-run build first (checks + sector backup to `PATCHLOG.BIN`, never
 writes), verify the backup against the dump, then the write build (hold 訳/決定 3 s) puts SDLOAD into the slot.
-Then copy `NOR_Patch/hbl/sdcard/` to the card and open the patched dictionary.
+Then copy `homebrew/hbl/sdcard/` to the card and open the patched dictionary.
 
 After that: re-run KEYVIEW if keys behave differently. WHOAMI, NAMESET and RSTNAME v5 support this unit
 (older NAMESET/RSTNAME versions refuse to run on it): the owner record is at `0x8C1535F4` here (name

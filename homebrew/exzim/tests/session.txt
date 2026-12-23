@@ -1,0 +1,30 @@
+~F
+~Fopen mailbox
+read leaflet
+south
+east
+open window
+enter house
+w
+take lamp
+take sword
+move rug
+open trap door
+turn on lamp
+down
+n
+kill troll with sword
+kill troll with sword
+kill troll with sword
+kill troll with sword
+inventory
+score
+~Fverbose
+save
+look
+restore
+~Flook
+quit
+y
+~F
+~F ~F~U

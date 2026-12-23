@@ -1,0 +1,7 @@
+*.o
+*.elf
+tests/zhost
+tests/emu
+tests/frames/
+tests/eframes/
+tests/card/

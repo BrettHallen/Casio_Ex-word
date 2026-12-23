@@ -61,6 +61,6 @@ safe homebrew tools came out of this:
 - `XD-A4800/NOR_findings/code_execution_milestone.md` — the SDLOAD / first-code-run write-up.
 - `XD-A4800/NOR_findings/firmware_patch_scoping.md` — the flash-write route and safety net.
 - `XD-A4800/NOR_findings/owner_name.md` — owner-name storage, the password finding, WHOAMI/NAMESET.
-- `NOR_Patch/` — the patcher, SDLOAD, the Homebrew Launcher and the tools.
+- `NOR_Patch/` — the patcher. `homebrew/` — SDLOAD, the Homebrew Launcher and the tools.
 
 *Hardware verified: XD-A4800 (CY104). Not yet tried on the DP6/DP7 variants that already run add-ins.*

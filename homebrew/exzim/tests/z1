@@ -1,0 +1,54 @@
+version
+$verify
+open mailbox
+read leaflet
+drop leaflet
+examine mailbox
+take all
+south
+east
+open window
+enter house
+open sack
+take garlic
+take all from sack
+eat lunch
+xyzzy
+look under table
+w
+examine case
+open case
+take lamp, sword
+put sword in case
+take sword
+move rug
+look
+open trap door
+turn on lamp
+inventory
+diagnose
+again
+wait
+score
+go to blorb
+take the the
+say "hello sailor"
+read the lamp with the sword
+up
+down
+e
+up
+take rope, knife
+down
+w
+down
+s
+look
+east
+take painting
+north
+up
+inventory
+score
+quit
+y

@@ -29,4 +29,4 @@ Unit: XD-A4800 (CY104, BIOS 01.00 2009/12/21, OS 01.01, PVOS 600). Backup: `XD-A
   The gate sits earlier and hasn't been found yet. It no longer matters for running code, because built-in plugin slots work.
 
 ## Sources
-`NOR_Patch/` (patcher, logs, sdload/ = SDLOAD + HELLOSD + MAPPERs). The BARE and PROBE2 test plugins are in `_archive/NOR_Patch/` (bare/, bare2/). No Casio firmware bytes are included.
+`NOR_Patch/` (patcher, logs) and `homebrew/sdload/` (SDLOAD). HELLOSD and the MAPPERs are in `_archive/NOR_Patch/sdload/`. The BARE and PROBE2 test plugins are in `_archive/NOR_Patch/` (bare/, bare2/). No Casio firmware bytes are included.

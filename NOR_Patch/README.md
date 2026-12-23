@@ -12,14 +12,14 @@ The whole path to run homebrew on this unit:
 
 1. **Patch once.** Flash **SDLOAD** into the unused `cj136m` plugin slot (the 類語例解辞典 dictionary) using the
    Test Menu OS-UPDATE steps below. This is the only step that writes flash, and it erases just one 128 KB sector.
-2. **Copy the SD card.** Put the contents of `hbl/sdcard/` on the card root: the **Homebrew Launcher**
+2. **Copy the SD card.** Put the contents of `../homebrew/hbl/sdcard/` on the card root: the **Homebrew Launcher**
    (`SDBOOT.BIN`) plus the programs in `HOMEBREW/`.
 3. **Run.** Open **類語例解辞典** on the device. SDLOAD loads the launcher, which lists `\crd0\HOMEBREW\*.BIN` —
    cursor up/down to choose, 訳/決定 to run. A program returns to the list when it exits.
 
 Included programs: **DEMO** (graphics), **SNAKE**, **KEYVIEW** (key-code viewer), **WHOAMI** (owner name +
 password), **NAMESET** (set the owner name), **RSTNAME** (restore the name backup). Add your own by dropping a
-`HOMEBREW/<NAME>.BIN` on the card (format in `sdload/README.md`). Launcher details: `hbl/README.md`.
+`HOMEBREW/<NAME>.BIN` on the card (format in `../homebrew/sdload/README.md`). Launcher details: `../homebrew/hbl/README.md`.
 
 ## Why add-ins bounce, and what this does about it
 
@@ -32,7 +32,7 @@ The descriptor sets the content code: `dicapl="412"` gives `0x412`. The `addin="
 
 The built-in plugins are files in the internal `sys0` file system, in the same format as `hello.d01` (magic, `*(u16*)(hdr+0x22)==0`, code at 0x70000000, RAM at 0x74000000). The CY104's built-in content uses only `cap###`/`cj###m` plugins; **no built-in content uses any `dap###`**.
 
-NOR Patch overwrites one built-in plugin file (a single slot, inside one 128 KB erase sector) with a plugin image from the SD card. The working setup is **`cj136m`** (used only by 類語例解辞典) holding **SDLOAD** (`sdload/`), which then runs any program you put on the card as `SDBOOT.BIN`. See `../XD-A4800/NOR_findings/code_execution_milestone.md`.
+NOR Patch overwrites one built-in plugin file (a single slot, inside one 128 KB erase sector) with a plugin image from the SD card. The working setup is **`cj136m`** (used only by 類語例解辞典) holding **SDLOAD** (`../homebrew/sdload/`), which then runs any program you put on the card as `SDBOOT.BIN`. See `../XD-A4800/NOR_findings/code_execution_milestone.md`.
 
 ## Targets (v1.1)
 
@@ -88,7 +88,7 @@ Test Menu → `8 OS UPDATE`. Expect `DRY RUN OK: all checks passed`. Then check 
 
 **Step 2: write.** Swap in the files from `sdcard/cj136m/write/` and make a fresh `PATCHLOG.BIN`. Run OS UPDATE and hold 訳/決定 when asked. Expect `PATCHED and verified.` Keep the `PATCHLOG.BIN` from every run (ours are in `logs/`).
 
-**Step 3: run.** Copy the contents of `hbl/sdcard/` to the card root (the Homebrew Launcher + the `HOMEBREW/` programs) and open 類語例解辞典 ([F] in メニュー 国語系). The launcher lists `\\crd0\HOMEBREW\*.BIN`; cursor up/down to choose, 訳/決定 to run. See `hbl/README.md` and `sdload/README.md`.
+**Step 3: run.** Copy the contents of `../homebrew/hbl/sdcard/` to the card root (the Homebrew Launcher + the `HOMEBREW/` programs) and open 類語例解辞典 ([F] in メニュー 国語系). The launcher lists `\\crd0\HOMEBREW\*.BIN`; cursor up/down to choose, 訳/決定 to run. See `../homebrew/hbl/README.md` and `../homebrew/sdload/README.md`.
 
 **Undo** (any target): `python3 tools/make_restore.py ../XD-A4800/NOR/C104_NOR.BIN "/Volumes/NO NAME/PATCH.BIN" --target <target>`, make a fresh `PATCHLOG.BIN`, and run that target's write build. That puts the byte-exact original plugin back.
 
@@ -98,5 +98,5 @@ If the unit ever freezes in the middle of a write, remove the batteries for a mi
 
 ## Build
 
-`cp Makefile.dist Makefile && make` (needs `gcc-sh-elf`). The SDLOAD plugin and SDBOOT programs: see `sdload/README.md`. `make test [TGT=cap026] [DRYRUN=1]` builds the PC harness:
+`cp Makefile.dist Makefile && make` (needs `gcc-sh-elf`). The SDLOAD plugin and SDBOOT programs: see `../homebrew/sdload/README.md`. `make test [TGT=cap026] [DRYRUN=1]` builds the PC harness:
 `tests/harness C104_NOR.BIN card.img PATCH.BIN PATCHLOG.BIN out_nor.bin` (`DRYRUN=1 make test` for the dry-run build; `SIM_FAIL_PROGRAM=n,m` injects program failures).

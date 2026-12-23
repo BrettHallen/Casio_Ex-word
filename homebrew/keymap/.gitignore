@@ -1,0 +1,7 @@
+tests/khost
+tests/emu
+tests/script
+tests/frames/
+tests/eframes/
+tests/card/
+*.elf
