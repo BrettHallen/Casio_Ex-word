@@ -1,7 +1,8 @@
 /*
  * HBL - Homebrew Launcher (XD-A4800). An SDBOOT.BIN: copy it to the card root as SDBOOT.BIN and open 類語例解辞典.
  * Lists the SDBOOT-format programs in \\crd0\HOMEBREW\*.BIN and runs the chosen one.
- * Controls: cursor up/down = move, page up/down = jump a page, 訳/決定 = run. Last item = back to the menu.
+ * Controls: cursor up/down = move, page up/down = jump a page, a letter = first program starting with it, 訳/決定 = run.
+ * Last item = back to the menu. Letters need \\crd0\HOMEBREW\KEYMAP.DAT (made by KEYMAP.BIN); the other keys don't.
  * Key bits (from KEYVIEW, KEYSC u16 words at 0xA44B0000): up W3 B14, down W3 B7, left W3 B15, right W4 B7,
  * page up W1 B15, page down W2 B7, 訳/決定 W3 B6. A key counts as pressed when its bit reads 1. Bits that
  * already read 1 when the launcher starts are ignored until they read 0 once (a program can leave KEYSC stale).
@@ -15,6 +16,7 @@
 __asm__(".section .sdhdr,\"a\"\n.ascii \"EXWSDBOOT1\\0\\0\\0\\0\\0\\0\"\n.text\n");
 int sys_open(const char *, int); int sys_close(int); int sys_read(int, void *, int); int sys_get_filesize(int);
 int sys_findfirst(const char *, int *, char *, u32 *); int sys_findnext(int, char *, u32 *); int sys_findclose(int);
+#include "../keymap/keymap.h"
 
 #define DIR       "\\\\crd0\\HOMEBREW"
 #define NAMES     ((char *)0x74006000)   /* 64 x 32 bytes scratch (image must stay below) */
@@ -62,6 +64,14 @@ static void draw(int n, int sel, int first)
 	}
 }
 
+/* the first program whose name starts with letter l (0-25), or -1 */
+static int find_letter(int n, int l)
+{
+	int i;
+	for (i = 0; i < n; i++) if ((NAMES[i * 32] & 0xdf) == 'A' + l) return i;
+	return -1;
+}
+
 static void message(const char *a, const char *b, u16 col)
 {
 	clear_row(TOP + ROWS + 1); clear_row(TOP + ROWS + 2);
@@ -69,34 +79,38 @@ static void message(const char *a, const char *b, u16 col)
 	if (b) text(TOP + ROWS + 2, b, C_FG);
 }
 
-enum { K_NONE, K_UP, K_DOWN, K_PGUP, K_PGDN, K_OK };
+enum { N_NONE, N_UP, N_DOWN, N_PGUP, N_PGDN, N_OK, N_LETTER };     /* N_LETTER + 0-25 = A-Z */
 static const unsigned char kw[] = { 0, 3, 3, 1, 2, 3 }, kb[] = { 0, 14, 7, 15, 7, 6 };
 
 static u16 ign[6] DATA = { 0 };            /* bits ignored until they read 0 once */
+static u8 keymap[KM_SIZE] DATA = { 0 };     /* only the letters are used, see ../keymap/keymap.h */
 static int down(int k)
 {
-	u16 v = KEYSC[kw[k]], m = (u16)(1 << kb[k]);
-	ign[kw[k]] &= v;
-	return (v & m) && !(ign[kw[k]] & m);
+	int w, b; u16 v, m;
+	if (k >= N_LETTER) { w = keymap[K_A + k - N_LETTER]; b = w & 15; w >>= 4; if (w > 5) return 0; }     /* not mapped */
+	else { w = kw[k]; b = kb[k]; }
+	v = KEYSC[w]; m = (u16)(1 << b);
+	ign[w] &= v;
+	return (v & m) && !(ign[w] & m);
 }
 
 #include "../sdload/oswake.h"
 
-/* waits for a new key press (K_*) or `secs` seconds of no input (K_NONE).
- * Holding up/down repeats. 訳/決定 is reported after it is released. */
+/* waits for a new key press (N_*, N_LETTER + 0-25) or `secs` seconds of no input (N_NONE).
+ * Holding a key repeats, except 訳/決定. 訳/決定 is reported after it is released. */
 static int get_key(int secs)
 {
 	static int rep DATA = 0;
 	int s = 0, k; u8 last = *RSEC; u32 i;
 	for (;;) {
-		for (k = K_UP; k <= K_OK; k++)
+		for (k = N_UP; k < N_LETTER + 26; k++)
 			if (down(k)) break;
-		if (k <= K_OK) break;
+		if (k < N_LETTER + 26) break;
 		rep = 0;
-		if (*RSEC != last) { last = *RSEC; if (++s >= secs) return K_NONE; }
+		if (*RSEC != last) { last = *RSEC; if (++s >= secs) return N_NONE; }
 	}
 	if (!rep) os_wake();
-	if (k == K_OK) { while (down(K_OK)) ; for (i = 0; i < 0x80000; i++) ; return K_OK; }
+	if (k == N_OK) { while (down(N_OK)) ; for (i = 0; i < 0x80000; i++) ; return N_OK; }
 	/* first press: wait a bit; held: repeat faster */
 	for (i = 0; i < (rep ? 0x60000u : 0x300000u); i++)
 		if (!down(k)) { rep = 0; for (i = 0; i < 0x40000; i++) ; return k; }
@@ -131,7 +145,12 @@ int hbl_main(u32 *os_arg, u32 dispatcher, u32 *save)
 	fill(0, 0, 528, 320, C_BG);
 	text(0, "HOMEBREW LAUNCHER", C_TITLE);
 	text(1, "Programs in \\\\crd0\\HOMEBREW\\*.BIN", C_DIM);
-	text(TOP + ROWS + 3, "Up/Down: choose  Page: jump  YAKU/KETTEI: run", C_DIM);
+	if (keymap_load(KM_FILE, keymap)) text(TOP + ROWS + 3, "Up/Down: choose  Page, A-Z: jump  YAKU/KETTEI: run", C_DIM);
+	else {
+		for (i = 0; i < KM_SIZE; i++) keymap[i] = KM_NONE;     /* not a key map: don't use what was read */
+		text(TOP + ROWS + 3, "Up/Down: choose  Page: jump  YAKU/KETTEI: run", C_DIM);
+		text(2, "Run KEYMAP once to jump to programs by letter", C_DIM);
+	}
 
 	if (sys_findfirst(DIR "\\*.*", &h, name, &attr) == 0) {
 		do {
@@ -151,12 +170,17 @@ int hbl_main(u32 *os_arg, u32 dispatcher, u32 *save)
 	draw(n, sel, first);
 	for (;;) {
 		in = get_key(180);
-		if (in == K_NONE) return -2;         /* idle 3 minutes: back to menu */
-		if (in != K_OK) {
-			if (in == K_UP) sel = sel > 0 ? sel - 1 : n;
-			else if (in == K_DOWN) sel = sel < n ? sel + 1 : 0;
-			else if (in == K_PGUP) sel = sel > ROWS ? sel - ROWS : 0;
-			else if (in == K_PGDN) sel = sel + ROWS < n ? sel + ROWS : n;
+		if (in == N_NONE) return -2;         /* idle 3 minutes: back to menu */
+		if (in != N_OK) {
+			if (in >= N_LETTER) {
+				i = find_letter(n, in - N_LETTER);
+				if (i < 0 || i == sel) continue;
+				sel = i;
+			}
+			else if (in == N_UP) sel = sel > 0 ? sel - 1 : n;
+			else if (in == N_DOWN) sel = sel < n ? sel + 1 : 0;
+			else if (in == N_PGUP) sel = sel > ROWS ? sel - ROWS : 0;
+			else if (in == N_PGDN) sel = sel + ROWS < n ? sel + ROWS : n;
 			if (sel < first) first = sel;
 			if (sel >= first + ROWS) first = sel - ROWS + 1;
 			message("", 0, 0);

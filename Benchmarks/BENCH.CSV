@@ -1,0 +1,2 @@
+bench_version,model,firmware,score,score_cpu,score_memory,score_screen,score_card,clock_mhz,sieve_runs_s,crc32_kb_s,muldiv_1000_s,cache_copy_mb_s,ram_read_mb_s,ram_write_mb_s,flash_read_mb_s,fill_fps,fill_nowait_fps,text_chars_s,card_write_kb_s,card_read_kb_s,card_small_reads_s,clock_set_mhz,bus_set_mhz,ram_mb,frqcr_start,frqcr_end,pllcr,fllfrq,pvr,prr
+1,XD-N4800,C468,100,98,100,100,106,48.2,220.0,724.0,621.7,69.7,31.5,55.1,7.7,22.0,57.0,18368.0,1260.3,1993.5,1410.5,49.2,49.2,16,0x0F111112,0x0F111112,0x00005000,0x000042EE,0x10300B00,0x00002C00

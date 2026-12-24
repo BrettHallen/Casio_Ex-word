@@ -190,7 +190,8 @@ Code sizes are from compiling for our processor type (`-m4a-nofpu`, big-endian, 
 - Memory is read and written a byte at a time where we looked, which should suit our big-endian processor.
 - The repo includes recorded sessions we can replay in our emulator to check a port.
 
-**Risks.** It is very new (last change 22 December 2026) with one author and no track record. Its test results are the author's claim. We haven't run them.
+**Risks.** It is very new (last change 22 December 2026) with one author and no track record. Its test results are the author's claim. We haven't run its test
+suite, but it does run DONKEY.BAS on a PC (see [the target](#target-donkeybas)).
 
 ## (d) What a first version would do
 
@@ -212,9 +213,24 @@ straight to the screen. Programs could be up to roughly 10 KB.
 | Step | What | Size | Touches flash? |
 |---|---|---|---|
 | 1 | **RAM test program** for `0x8CA00000`-`0x8CBFFFFF`: check that the RAM exists, save it, write patterns, restore, log to SD. Then leave a pattern there, use the unit, and see whether the OS changes it. **Done: [`homebrew/ramtest/`](../homebrew/ramtest), passed on an XD-N4800** | Small | No |
-| 2 | **Big-program loader**: a small SDBOOT program that loads a larger one from SD into that RAM | Small to medium | No |
-| 3 | **GW-BASIC, text only**, tested in our emulator with the recorded sessions first | Medium to large | No |
-| 4 | Graphics, then sound, then MSX extras | Medium each | No |
+| 2 | **Big-program loader**: a small SDBOOT program that loads a larger one from SD into that RAM. **Done: [`homebrew/big/`](../homebrew/big), passed on an XD-N4800** | Small to medium | No |
+| 3 | **GW-BASIC, text only**, tested in our emulator with the recorded sessions first. **Built: [`homebrew/gwbasic/`](../homebrew/gwbasic), runs on an XD-N4800** | Medium to large | No |
+| 4 | **Graphics, with `SOUND` keeping time but silent.** Done when DONKEY.BAS is playable on the unit. **Built, full screen, runs on an XD-N4800** | Medium | No |
+| 5 | Real sound: DONKEY.BAS with its sound effects. **Built, with [`homebrew/sound/`](../homebrew/sound) to test it. The sound test passed on an XD-N4800; GW-BASIC with sound has only run in the emulator** | Medium | No |
+| 6 | MSX extras | Medium | No |
+
+### Target: DONKEY.BAS
+
+Brett's target (2026-12-23) is that GW-BASIC runs [DONKEY.BAS](https://github.com/coding-horror/donkey.bas), the 1981 IBM PC game. It lands in **step 4**.
+
+- **The port already runs it on a PC.** We built the core on Linux with a stand-in for the screen and keys. The unmodified game showed its title, drew the road, moved the
+  car and donkey, changed lanes on Space and played the crash. This says nothing yet about the EX-word build or its speed.
+- **Step 3 (text)** should show the title screen. The game then needs `SCREEN 1`, `DRAW`, `PAINT`, `GET` and `PUT`, which are step 4.
+- **`SOUND` sets the speed.** The game loop has no delay of its own: it waits on `SOUND 20000,1`, a tone almost nobody can hear, about 18 times a second. So step 4
+  needs `SOUND` and `PLAY` to take the right time even while they are silent. The two message pauses are empty `FOR` loops, so they need a speed setting.
+- **Keys:** only Space and Esc. 戻る can be Esc.
+- **Screen:** its 320 x 200 picture fits the 528 x 320 screen at normal size with a border.
+- **Copyright:** the listing is marked IBM 1981 and we found no licence, so it shouldn't go in the repo. Copy your own to `\BASIC\` on the card.
 
 Start on the **XD-N4800**: it has the symbol pad and an unpatched way in. The XD-A4800 should follow, but run the RAM test there too, because a program started from the
 patched dictionary slot may find memory in a different state.

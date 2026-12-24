@@ -1,0 +1,4 @@
+bench_version,model,firmware,clock_mhz,sieve_runs_s,crc32_kb_s,muldiv_1000_s,cache_copy_mb_s,ram_read_mb_s,ram_write_mb_s,flash_read_mb_s,fill_fps,fill_nowait_fps,text_chars_s,card_write_kb_s,card_read_kb_s,card_small_reads_s,clock_set_mhz,bus_set_mhz,ram_mb,frqcr_start,frqcr_end,pllcr,fllfrq,pvr,prr
+1,XD-N4800,C468,48.2,230.0,725.0,625.3,71.1,31.5,55.3,7.7,22.0,57.0,18496.0,1057.0,1993.5,1412.5,49.2,49.2,16,0x0F111112,0x0F111112,0x00005000,0x000042EE,0x10300B00,0x00002C00
+1,XD-A4800,C104,48.2,230.0,725.0,625.3,71.1,31.5,55.3,7.7,22.0,57.0,18496.0,,,,49.2,49.2,16,0x0F111112,0x0F111112,0x00005000,0x000042EE,0x10300B00,0x00002C00
+1,XD-N4800,C468,48.2,230,725,625.3,71.1,31.5,55.3,7.7,22,57,18496,1057,1993.5,1412.5,49.2,49.2,16,0x0F111112,0x0F111112,0x00005000,0x000042EE,0x10300B00,0x00002C00
