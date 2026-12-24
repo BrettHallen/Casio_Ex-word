@@ -1,0 +1,44 @@
+# HP-15C program, written by RPN15 on a Casio EX-word
+#T:Prime factors
+#D:Type a whole number of up to 8 digits and press A. The program stops at each prime factor: R/S gives the next one. When R/S would only start over (Line shows 000), that was the last.
+#D:
+#D:Example: 5278 A gives 2, then R/S 7, R/S 13, R/S 29.
+#L-1:first factor of the number in X
+#R0:what is left of the number
+#R1:the divisor being tried
+
+   000 {             } 
+   001 {    42 21 11 } LBL A
+   002 {       44  0 } STO 0
+   003 {           2 } 2
+   004 {       44  1 } STO 1
+   005 {    42 21  0 } LBL 0
+   006 {       45  0 } RCL 0
+   007 {       45  1 } RCL 1
+   008 {       43 11 } x²
+   009 {    43 30  7 } x>y
+   010 {       22  2 } GTO 2
+   011 {       45  0 } RCL 0
+   012 {       45  1 } RCL 1
+   013 {          10 } ÷
+   014 {       42 44 } FRAC
+   015 {    43 30  0 } x≠0
+   016 {       22  1 } GTO 1
+   017 {       45  1 } RCL 1
+   018 {    44 10  0 } STO ÷ 0
+   019 {          31 } R/S
+   020 {       22  0 } GTO 0
+   021 {    42 21  1 } LBL 1
+   022 {       45  1 } RCL 1
+   023 {           2 } 2
+   024 {    43 30  5 } x=y
+   025 {       22  3 } GTO 3
+   026 {    44 40  1 } STO + 1
+   027 {       22  0 } GTO 0
+   028 {    42 21  3 } LBL 3
+   029 {           1 } 1
+   030 {    44 40  1 } STO + 1
+   031 {       22  0 } GTO 0
+   032 {    42 21  2 } LBL 2
+   033 {       45  0 } RCL 0
+   034 {       43 32 } RTN

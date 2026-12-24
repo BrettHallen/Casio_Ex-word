@@ -1,0 +1,53 @@
+# HP-15C program, written by RPN15 on a Casio EX-word
+#T:Quadratic equation
+#D:Solves a x² + b x + c = 0. Type a ENTER b ENTER c, then press A.
+#D:Two real roots: one in X, the other in Y (x≷y shows it).
+#D:Two complex roots: C is on at the top, X is the real part and Im X the imaginary part. The other root has the same parts with a minus before the imaginary one.
+#D:
+#D:Example: 1 ENTER 3 CHS ENTER 10 CHS, A gives 5, and x≷y gives -2.
+#L-1:a, b, c in Z, Y, X: the roots
+#R0:a
+#R1:b
+#R2:c
+#R3:-b / 2a
+#R4:the square root
+
+   000 {             } 
+   001 {    42 21 11 } LBL A
+   002 {    43  5  8 } CF 8
+   003 {       44  2 } STO 2
+   004 {          33 } R↓
+   005 {       44  1 } STO 1
+   006 {          33 } R↓
+   007 {       44  0 } STO 0
+   008 {       45  1 } RCL 1
+   009 {          16 } CHS
+   010 {       45  0 } RCL 0
+   011 {           2 } 2
+   012 {          20 } ×
+   013 {          10 } ÷
+   014 {       44  3 } STO 3
+   015 {       43 11 } x²
+   016 {       45  2 } RCL 2
+   017 {       45  0 } RCL 0
+   018 {          10 } ÷
+   019 {          30 } -
+   020 {    43 30  2 } x<0
+   021 {       22  1 } GTO 1
+   022 {          11 } √x
+   023 {       44  4 } STO 4
+   024 {       45  3 } RCL 3
+   025 {       45  4 } RCL 4
+   026 {          30 } -
+   027 {       45  3 } RCL 3
+   028 {       45  4 } RCL 4
+   029 {          40 } +
+   030 {       43 32 } RTN
+   031 {    42 21  1 } LBL 1
+   032 {          16 } CHS
+   033 {          11 } √x
+   034 {       44  4 } STO 4
+   035 {       45  3 } RCL 3
+   036 {       45  4 } RCL 4
+   037 {       42 25 } I
+   038 {       43 32 } RTN

@@ -1,0 +1,26 @@
+# HP-15C program, written by RPN15 on a Casio EX-word
+#T:Root and area of a function
+#D:The function is at label 0. Here it is cos x - x, in radians. Change it in program mode: it finds x in X, Y, Z and T, and leaves f(x) in X.
+#D:
+#D:Root: type two guesses, first ENTER second, and press A. Example: 0 ENTER 1 A gives 0.7391. Error 0 means that no root was found.
+#D:Area under the curve: type the two ends and press B. Example: 0 ENTER 1 B gives 0.3415. More digits in the display (FIX 6) make it more exact and slower. x≷y shows how much it may be off.
+#L-1:SOLVE between Y and X
+#L-2:integral from Y to X
+#L0:the function
+
+   000 {             } 
+   001 {    42 21 11 } LBL A
+   002 {       43  8 } RAD
+   003 {    42 10  0 } SOLVE 0
+   004 {       43 32 } RTN
+   005 {           0 } 0
+   006 {          15 } 1/x
+   007 {    42 21 12 } LBL B
+   008 {       43  8 } RAD
+   009 {    42 20  0 } ∫ 0
+   010 {       43 32 } RTN
+   011 {    42 21  0 } LBL 0
+   012 {          24 } COS
+   013 {          34 } x≷y
+   014 {          30 } -
+   015 {       43 32 } RTN

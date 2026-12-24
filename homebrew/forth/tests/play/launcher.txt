@@ -1,0 +1,1 @@
+{.16}{F}{ENTER}{.32}{F}6 7 * .{ENTER}{T}BYE{ENTER}{.24}{F}{DOWN}{ENTER}

@@ -16,6 +16,8 @@ their source. Setup steps are in the [main README](../README.md#running-homebrew
 | [`ramtest/`](ramtest) | RAMTEST, which checks whether the XD-N4800 has 2 MB of RAM free for bigger programs such as a BASIC. On an XD-N4800 all 2 MB passed. **It may freeze the unit until RESET**; see its README |
 | [`big/`](big) | Loader for programs up to 2 MB instead of 30 KB, with BIGTEST to try it. XD-N4800 only. BIGTEST passed on an XD-N4800 |
 | [`gwbasic/`](gwbasic) | GW-BASIC: type, run, save and load BASIC programs, with graphics, sound, and symbols on the touch pad. Needs a key map from KEYMAP. XD-N4800 only, and it works there, sound included |
+| [`forth/`](forth) | Forth (pForth): type words, write programs in an editor on the unit, save and load them. Needs a key map from KEYMAP. XD-N4800 only; emulator-only so far |
+| [`rpn15/`](rpn15) | RPN15, a programmable RPN calculator modelled on the HP-15C, which runs published HP-15C programs (`.15c` files). Needs a key map from KEYMAP. XD-N4800 only; emulator-only so far |
 | [`sound/`](sound) | SNDTEST, which plays beeps and a tune to test the sound code in [`sdload/sound.h`](sdload/sound.h). XD-N4800 only, and it passed there |
 
 The ready-made card has the programs from `sdload/`, `sdload/demos/` (except SCREEN) and `explr/`. The others have to be copied over; the
