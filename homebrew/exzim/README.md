@@ -4,7 +4,7 @@ EXZIM runs Infocom-style text adventures (Z-machine version 3) from the Homebrew
 Zork I, II and III, Adventure (Colossal Cave), Tristam Island and five smaller free games. [GAMES.md](GAMES.md) lists them
 with their licences and sources.
 
-**Status (2026-12-23): tested on a PC and in an SH-4 emulator only. Not run on an EX-word yet.**
+**Status (2026-12-24): works on an XD-N4800.** Also tested on a PC and in an SH-4 emulator.
 
 ![Zork I in the PC build](preview.png)
 
@@ -49,7 +49,7 @@ the first room. That is right for nine of the ten games here. Dark Pit doesn't k
 space stays empty and you have to type `inventory`.
 
 EXZIM puts the OS's picture back when it ends. On models without the panel the code stays off and nothing else changes.
-**Not tried on a unit yet.** Worth checking there: that the panel is still drawn after the screen has dimmed and woken, and that the OS's
+Still worth checking on a unit: that the panel is still drawn after the screen has dimmed and woken, and that the OS's
 picture is back after leaving.
 
 ## Limits

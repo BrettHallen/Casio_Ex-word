@@ -37,6 +37,10 @@ source are all in [`homebrew/`](/homebrew).
 4. **Run it.** In the Library, open **SD Loader (Homebrew Launcher)**. Cursor up/down chooses a program, 訳/決定 runs it,
    and the program returns to the list when it exits. "[ Back to menu ]" leaves the launcher.
 
+With a longer list, page up/down moves a page and **pressing a letter jumps to the first program starting with it**, so G
+goes to GWBASIC. The letters need the key map that [KEYMAP](#more-programs) saves on the card; the other keys work without
+it. The letter jump is confirmed on the XD-N4800.
+
 If the unit freezes, press RESET. To uninstall, connect again, run `dict auth <username>`, then `dict remove SDLDR`.
 
 ### Programs included
@@ -56,8 +60,27 @@ These are in [`homebrew/hbl/sdcard/HOMEBREW/`](/homebrew/hbl/sdcard/HOMEBREW). N
 
 The three owner-name tools refuse to run on any other model, because the addresses they use are per-model.
 
-To add your own, put a `<NAME>.BIN` in `HOMEBREW` on the card. The format and size limit are in the
-[launcher README](/homebrew/hbl/README.md).
+### More programs
+These aren't on the ready-made card yet, so copy them over yourself. Each program's own README has the steps.
+
+| Program | What it does | Copy to the card | Status | Writes to |
+|---|---|---|---|---|
+| [`KEYMAP`](/homebrew/keymap) | Asks you to press each key once and saves a key map that other programs read. **Run it first**: GW-BASIC, EXZIM and the launcher's letter jump need it. Run it again if the card moves to another model | `KEYMAP.BIN` to `HOMEBREW` | Works on the XD-N4800 | `HOMEBREW/KEYMAP.DAT` |
+| [`GWBASIC`](/homebrew/gwbasic) | Microsoft's GW-BASIC: type, run, save and load programs, with full-screen graphics, sound, and symbols on the small touch panel. Example programs included | contents of [`gwbasic/card/`](/homebrew/gwbasic/card) | Works on the XD-N4800, including graphics and sound. XD-N4800 only | `BASIC` folder |
+| [`EXZIM`](/homebrew/exzim) | Plays Zork I-III and [seven other free text adventures](/homebrew/exzim/GAMES.md) | contents of [`exzim/sdcard/`](/homebrew/exzim/sdcard) (includes KEYMAP) | Works on the XD-N4800 | saved games in `GAMES` |
+| [`BENCH`](/homebrew/bench) | Measures CPU, memory, screen and card speed and gives an overall score, to compare models (our XD-N4800 = 100) | `BENCH.BIN` to `HOMEBREW` | Works on the XD-N4800 ([results](/Benchmarks/BENCH.CSV)); other models to be tested | `BENCH.CSV` |
+| [`SNDTEST`](/homebrew/sound) | Plays beeps and a short tune to test the sound code | contents of [`sound/card/`](/homebrew/sound/card) | Works on the XD-N4800. XD-N4800 only | nothing |
+| [`RAMTEST`](/homebrew/ramtest) | Checks that 2 MB of RAM is free for bigger programs. **It may freeze the unit until RESET** | `RAMTEST.BIN` to `HOMEBREW` | Passed on the XD-N4800. XD-N4800 only | nothing (RAM only) |
+| [`BIGTEST`](/homebrew/big) | Tests the big-program loader, below | contents of [`big/card/`](/homebrew/big/card) | Passed on the XD-N4800. XD-N4800 only | nothing |
+
+### Writing your own
+Put a `<NAME>.BIN` in `HOMEBREW` on the card and it shows up in the launcher. The format is in the
+[launcher README](/homebrew/hbl/README.md), and [`homebrew/`](/homebrew) lists the shared code for the screen, keys, small
+touch panel and sound.
+
+The launcher gives a program 30 KB. On the XD-N4800, the [**big-program loader**](/homebrew/big) raises that to 2 MB for
+code, data and stack. A big program is two files, `<NAME>.BIN` (the loader) and `<NAME>.BIG` (the program). GW-BASIC is
+built on it.
 
 ### Alternative: firmware patch (XD-A4800)
 Before SDLDR worked, we started the launcher by patching one built-in dictionary slot (`cj136m`, 類語例解辞典) with the same

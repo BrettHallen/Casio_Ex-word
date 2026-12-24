@@ -3,7 +3,7 @@
 Runs the same short tests on any EX-word that can start our programs, shows the results and adds them as one line to `BENCH.CSV` on the card.
 Run it on several units with the same card and the file becomes the comparison table.
 
-**Status (2026-12-23): BENCH 1.0 ran on an XD-N4800.** BENCH 1.1 adds the scores and has the same tests. It has only run in the emulator so far.
+**Status (2026-12-24): BENCH 1.1 works on an XD-N4800.** It scored 100 there ([results](../../Benchmarks/BENCH.CSV)). 1.1 adds the scores to BENCH 1.0 and has the same tests.
 
 ![The results screen, with emulator numbers](preview.png)
 
@@ -92,7 +92,7 @@ RAM, flash and clock registers alone and only does the other tests.
 
 | Model | BENCH |
 |---|---|
-| XD-N4800 | BENCH 1.0 works. BENCH 1.1 to be tested |
+| XD-N4800 | works (1.0 and 1.1) |
 | XD-A4800 | **to be tested.** The emulator tests also ran with its firmware image, and the XD-N4800's |
 | XD-B6800, XD-D4850, XD-D6100 | **to be tested.** There is no dump of these, and the loader and launcher haven't been confirmed on them either |
 | XD-D5900MED | don't run it; that unit stays stock |

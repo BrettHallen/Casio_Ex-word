@@ -24,7 +24,7 @@ licence as covering them.
 
 ## Tests (2026-12-23)
 
-Nothing here has been run on an EX-word yet. For the seven new games:
+EXZIM works on an XD-N4800, but the tests below were done on a PC and in an emulator. For the seven new games:
 
 - Each one starts, plays a short script, saves and restores in the PC build and in `EXZIM.BIN` in the SH-4 emulator. The screens were identical.
 - The text matched Frotz to the end of the script for Tristam Island, Calypso, Library of Horror, Cloak and Tic Tac. Adventure and

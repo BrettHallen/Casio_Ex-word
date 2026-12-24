@@ -3,8 +3,8 @@
 Microsoft's GW-BASIC running on the **XD-N4800**. You can type, edit, run, save and load programs, with symbols on the small touch screen. Graphics fill
 the screen, and `SOUND`, `PLAY` and `BEEP` play on the built-in speaker.
 
-**Status (2026-12-24): runs on an XD-N4800,** including full-screen graphics. Sound came after that. Its sound code
-works on the unit ([SNDTEST](../sound)), but `SOUND`, `PLAY` and `BEEP` themselves have only been tested in an SH-4 emulator so far.
+**Status (2026-12-24): runs on an XD-N4800,** including full-screen graphics and sound
+(`SOUND`, `PLAY` and `BEEP`).
 
 ![GW-BASIC and its touch pad](preview.png)
 

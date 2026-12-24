@@ -3,8 +3,8 @@
 The key codes differ between EX-word models. KEYMAP asks you to press each key once and saves the answers on the SD card,
 where any homebrew program can read them. EXZIM is the first to use it.
 
-**Status: the first version ran on an XD-N4800 (2026-12-23). The second set of cursor keys, the speaker key, the touch pad
-space bar and the XD-N4800 dimming fix came after that and are tested in a PC build and an SH-4 emulator only.**
+**Status (2026-12-24): works on an XD-N4800,** including the second set of cursor keys, the speaker key, the touch pad
+space bar and the dimming fix, which came after the first version.
 
 ![KEYMAP asking for Q](preview.png)
 
