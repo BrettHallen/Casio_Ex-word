@@ -68,7 +68,7 @@ These aren't on the ready-made card yet, so copy them over yourself. Each progra
 | [`KEYMAP`](/homebrew/keymap) | Asks you to press each key once and saves a key map that other programs read. **Run it first**: GW-BASIC, EXZIM and the launcher's letter jump need it. Run it again if the card moves to another model | `KEYMAP.BIN` to `HOMEBREW` | Works on the XD-N4800 | `HOMEBREW/KEYMAP.DAT` |
 | [`GWBASIC`](/homebrew/gwbasic) | Microsoft's GW-BASIC: type, run, save and load programs, with full-screen graphics, sound, and symbols on the small touch panel. Example programs included | contents of [`gwbasic/card/`](/homebrew/gwbasic/card) | Works on the XD-N4800, including graphics and sound. XD-N4800 only | `BASIC` folder |
 | [`FORTH`](/homebrew/forth) | A standard Forth (pForth) with an editor, so you can write, save and run programs on the unit. Text only so far. Example programs included | contents of [`forth/card/`](/homebrew/forth/card) | Works in the emulator; not yet run on a unit. XD-N4800 only | `FORTH` folder |
-| [`RPN15`](/homebrew/rpn15) | A programmable RPN calculator modelled on the HP-15C. It runs published HP-15C programs (`.15c` files), and the touch panel has the 15C's 40 keys. Three example programs included | contents of [`rpn15/card/`](/homebrew/rpn15/card) | Works in the emulator; not yet run on a unit. XD-N4800 only | `RPN15` folder |
+| [`RPN15`](/homebrew/rpn15) | A programmable RPN calculator modelled on the HP-15C. It runs published HP-15C programs (`.15c` files), and the touch panel has the 15C's 40 keys. Three example programs included | contents of [`rpn15/card/`](/homebrew/rpn15/card) | Runs on an XD-N4800; touch on the main screen only in the emulator so far. XD-N4800 only | `RPN15` folder |
 | [`EXZIM`](/homebrew/exzim) | Plays Zork I-III and [seven other free text adventures](/homebrew/exzim/GAMES.md) | contents of [`exzim/sdcard/`](/homebrew/exzim/sdcard) (includes KEYMAP) | Works on the XD-N4800 | saved games in `GAMES` |
 | [`BENCH`](/homebrew/bench) | Measures CPU, memory, screen and card speed and gives an overall score, to compare models (our XD-N4800 = 100) | `BENCH.BIN` to `HOMEBREW` | Works on the XD-N4800 ([results](/Benchmarks/BENCH.CSV)); other models to be tested | `BENCH.CSV` |
 | [`SNDTEST`](/homebrew/sound) | Plays beeps and a short tune to test the sound code | contents of [`sound/card/`](/homebrew/sound/card) | Works on the XD-N4800. XD-N4800 only | nothing |
@@ -100,7 +100,7 @@ This fork has been updated (Dec 2026) to work on Apple Silicon - tested on Tahoe
 An open-source/portable version of Casio's ```MDSR2.dll``` library decryptor.
 
 ## [Electronic Dictionary Firmware Tools](https://github.com/dictscript/dictscript)
-Tools for dumping firmware & loading home brew.  The "transfer NDUMP via USB as an add-in" process now works on my XD-N4800 with the fixed libexword. Before that fix I used the OS UPDATE via SD card route ([`NOR_Dumper/`](/NOR_Dumper)).
+Tools for dumping firmware & loading home brew.  The "transfer NDUMP via USB as an add-in" process now works on my XD-N4800 with the fixed libexword. Before that fix I used the OS UPDATE via SD card route ([`NOR_Dumper/`](/NOR_Dumper)). A version of NDUMP that shows its progress on the screen is in [`homebrew/ndump/`](/homebrew/ndump); it works on the XD-N4800 (32 MB in 29 seconds).
 
 ## [Loading MP3 Files](https://note.com/yumayuma34/n/n98a1e1be0da0?hl=en)
 Some information about loading compressed music files.
