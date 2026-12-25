@@ -18,7 +18,8 @@ that dictionary starts the **Homebrew Launcher** from the SD card. The playbook 
 - **Add-ins run on this unit.** The HELLO add-in ran once libexword was fixed (`_crypt()` in `src/dict.c` used
   `long`, 8 bytes on a 64-bit Mac, which corrupted every `.htm` uploaded by `dict install`). That bug, not a lock on
   the device, is why add-ins bounced before. A plain add-in is now the easiest way to run code here; the NOR patch is optional.
-- **Firmware dumped** with the stock NDUMP add-in (`addin/NDUMP`). `NOR/C468_NOR.BIN` stays local (never commit it);
+- **Firmware dumped** with the stock NDUMP add-in (`addin/NDUMP`). A version with a progress display is in
+  [`homebrew/ndump`](../homebrew/ndump) and works on this unit (32 MB in 29 seconds, 2026-12-25). `NOR/C468_NOR.BIN` stays local (never commit it);
   its hash is in [`NOR/SHA256SUMS.txt`](NOR/SHA256SUMS.txt). 32 MB, R header `CASIODICS04R` model `C468`,
   BIOS CRC32 (0-0x1F000) `CAE0C5CF`, PVOS 7.00 and 7.10.
 - **OS UPDATE header differs from DP5/DP6:** the Test Menu loader wants `CASIO CY46x ADDIN MODULE FOR RELEASE ROM`.
