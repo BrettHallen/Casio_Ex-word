@@ -7,6 +7,7 @@ their source. Setup steps are in the [main README](../README.md#running-homebrew
 |---|---|
 | [`SDLDR/`](SDLDR) | The add-in you install over USB (`dict install SDLDR`). It starts `SDBOOT.BIN` from the SD card |
 | [`hbl/`](hbl) | Homebrew Launcher, which lists the programs on the card and runs the one you pick. With a key map from KEYMAP, pressing a letter jumps to the first program starting with it (confirmed on the XD-N4800). **[`hbl/sdcard/`](hbl/sdcard) is the ready-made SD card**: copy its contents to the card root |
+| [`ndump/`](ndump) | NDUMP, an add-in that copies the unit's firmware flash to a file, with a progress display. Works on the XD-N4800 (32 MB in 29 seconds) |
 | [`sdload/`](sdload) | Source of the SD loader used by SDLDR, plus the owner-name tools (WHOAMI, NAMESET, RSTNAME) and the code that programs share: screen, small touch panel, dimming and sound |
 | [`sdload/demos/`](sdload/demos) | DEMO, SNAKE, KEYVIEW, SCREEN and SUBSCR |
 | [`explr/`](explr) | EXPLR and EXPLRCP, the file explorer |
@@ -17,7 +18,7 @@ their source. Setup steps are in the [main README](../README.md#running-homebrew
 | [`big/`](big) | Loader for programs up to 2 MB instead of 30 KB, with BIGTEST to try it. XD-N4800 only. BIGTEST passed on an XD-N4800 |
 | [`gwbasic/`](gwbasic) | GW-BASIC: type, run, save and load BASIC programs, with graphics, sound, and symbols on the touch pad. Needs a key map from KEYMAP. XD-N4800 only, and it works there, sound included |
 | [`forth/`](forth) | Forth (pForth): type words, write programs in an editor on the unit, save and load them. Needs a key map from KEYMAP. XD-N4800 only; emulator-only so far |
-| [`rpn15/`](rpn15) | RPN15, a programmable RPN calculator modelled on the HP-15C, which runs published HP-15C programs (`.15c` files). Needs a key map from KEYMAP. XD-N4800 only; emulator-only so far |
+| [`rpn15/`](rpn15) | RPN15, a programmable RPN calculator modelled on the HP-15C, which runs published HP-15C programs (`.15c` files). Needs a key map from KEYMAP. XD-N4800 only; runs on the unit; touch on the main screen is emulator-only so far |
 | [`sound/`](sound) | SNDTEST, which plays beeps and a tune to test the sound code in [`sdload/sound.h`](sdload/sound.h). XD-N4800 only, and it passed there |
 
 The ready-made card has the programs from `sdload/`, `sdload/demos/` (except SCREEN) and `explr/`. The others have to be copied over; the
@@ -34,6 +35,7 @@ is hard to film. The colours are in [`sdload/colors.h`](sdload/colors.h). To cha
 ## Screen dimming and the touch pad
 The OS dims the screen after 60 seconds because it never sees the keys our programs read. [`sdload/oswake.h`](sdload/oswake.h)
 has the calls that brighten it again, and one that reads the touch pad, for the XD-A4800 and XD-N4800.
+[`sdload/maintouch.h`](sdload/maintouch.h) reads where the main screen is touched (XD-N4800, emulator only so far; RPN15 uses it).
 
 ## The small screen on the XD-B, XD-D and XD-N
 [`sdload/subscr.h`](sdload/subscr.h) draws on the 240 x 96 colour touch panel above the keyboard and reads where it is touched. The
