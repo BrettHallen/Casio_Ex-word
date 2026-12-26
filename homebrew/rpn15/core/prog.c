@@ -3,6 +3,7 @@
 #include <string.h>
 
 char prog_doc[DOCMAX];
+bool m16;
 
 /* ---- names ---- */
 static const char *const plain[50] = {
@@ -31,9 +32,34 @@ static char *operand(char *o, int k)
 	*o = 0;
 	return o;
 }
+/* the 16C's */
+static const char *const plain16[50] = {
+	"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "\xf6", "A", "B", "C", "D", "E", "F", 0, 0, 0,
+	"\5", "GSB ", "GTO ", "HEX", "DEC", "OCT", "BIN", 0, 0, 0, "-", "R/S", "SST", "R\x19", "x\6y", "BSP", "ENTER", 0, 0, 0,
+	"+", 0, 0, 0, "STO ", "RCL ", 0, 0, ".", "CHS",
+};
+static const char *const f_name16[50] = {
+	0, "1's", "2's", "UNSGN", "SB", "CB", "B?", "MASKL", "MASKR", "RMD", "XOR", "SL", "SR", "RL", "RR", "RLn", "RRn", 0, 0, 0,
+	"AND", "x\6(i)", "x\6I", "SHOW HEX", "SHOW DEC", "SHOW OCT", "SHOW BIN", 0, 0, 0, "NOT", 0, 0, 0, "CLEAR REG", 0, "WINDOW ", 0, 0, 0,
+	"OR", 0, 0, 0, "WSIZE", "FLOAT ", 0, 0, 0, "EEX",
+};
+static const char *const g_name16[50] = {
+	"x\1y", "x\xf3y", "x<0", "x>y", "SF ", "CF ", "F? ", "#B", "ABS", "DBLR", "DBL\xf6", "LJ", "ASR", "RLC", "RRC", "RLCn", "RRCn", 0, 0, 0,
+	"DBL\5", "RTN", "LBL ", "DSZ", "ISZ", "\xfbx", "1/x", 0, 0, 0, "x>0", 0, 0, "R\x18", "PSE", "CLx", "LSTx", 0, 0, 0,
+	"x=0", 0, 0, 0, "<", ">", 0, 0, "x\1" "0", "x=y",
+};
+static void name16(char *o, ins i)
+{
+	int a = (int)(i & 255), b = (int)(i >> 8 & 255), c = (int)(i >> 16 & 255), k = c != 255 ? c : b;
+	o = add(o, a == K_F ? f_name16[b] : a == K_G ? g_name16[b] : plain16[a]);
+	if (k == 255 || ((a == K_F || a == K_G) && c == 255)) return;
+	if (k >= 50) { *o++ = '.'; k = k < 60 ? k - 50 : k - 60 + 11; }
+	add(o, k == J_SST ? "I" : k == J_RS ? "(i)" : plain16[k]);
+}
 void prog_name(char *o, ins i)
 {
 	int a = (int)(i & 255), b = (int)(i >> 8 & 255), c = (int)(i >> 16 & 255);
+	if (m16) { name16(o, i); return; }
 	if (a == K_F || a == K_G) {
 		if (a == K_G && b == K_SUB) { add(o, tests[c]); return; }
 		if (b == K_GTO) { o = add(o, plain[c]); o = add(o, "H"); if (a == K_G) add(o, "\4"); return; }
@@ -97,6 +123,17 @@ static int next_char(struct source *s)                  /* a UTF-8 byte or a UTF
 }
 static bool is_digit(int c) { return c >= '0' && c <= '9'; }
 static bool space(int c) { return c == ' ' || c == '\t' || c == ','; }
+/* adds a key code to an instruction; as calc_key, for either calculator */
+static int add_code(uint8_t *k, int *n, int v)
+{
+	if (!m16) return calc_key(k, n, v);
+	if (*n == 2 && k[1] == J_DOT && (v < 10 || (v >= 11 && v <= 16))) k[1] = (uint8_t)(v < 10 ? 50 + v : 60 + v - 11);          /* .F */
+	else if (*n < 3) k[(*n)++] = (uint8_t)v;
+	else return SEQ_BAD;
+	return calc16_seq(k, *n);
+}
+static int letter(int c) { return !m16 ? 0 : c >= 'A' && c <= 'F' ? c - 'A' + 11 : c >= 'a' && c <= 'f' ? c - 'a' + 11 : 0; }
+static bool code_char(int c) { return is_digit(c) || letter(c); }
 /* key codes such as "42 21 11", "42,21,11", "44 .0", "u 44 11" or "44 11 u", up to `end`. false: something else is there */
 static bool codes(const char *p, const char *end, ins *to)
 {
@@ -104,21 +141,22 @@ static bool codes(const char *p, const char *end, ins *to)
 	while (p < end) {
 		if (space(*p)) {
 			/* ",0" is ".0" in a country with decimal commas; "42,21" is only a list */
-			if (*p == ',' && p + 1 < end && is_digit(p[1]) && !(p + 2 < end && is_digit(p[2])) && n && r == SEQ_MORE && p[-1] == ' ') { r = calc_key(k, &n, K_DOT); if (r == SEQ_BAD) return false; }
+			if (*p == ',' && p + 1 < end && is_digit(p[1]) && !(p + 2 < end && is_digit(p[2])) && n && r == SEQ_MORE && p[-1] == ' ') { r = add_code(k, &n, K_DOT); if (r == SEQ_BAD) return false; }
 			p++;
 			continue;
 		}
 		if (*p == 'u' || *p == 'U') { user = true; p++; continue; }
 		if (n && r != SEQ_MORE) return false;
 		if (*p == '.') { v = K_DOT; p++; }
+		else if ((v = letter(*p))) p++;
 		else if (is_digit(*p)) { v = *p++ - '0'; if (p < end && is_digit(*p)) { v = v * 10 + *p++ - '0'; if (v < 10) return false; } if (p < end && is_digit(*p)) return false; }
 		else return false;
-		r = calc_key(k, &n, v);
+		r = add_code(k, &n, v);
 		if (r == SEQ_BAD) return false;
 	}
 	if (!n || r != SEQ_KEY) return false;
 	*to = calc_pack(k, n);
-	if (user && calc_user(*to)) *to |= USER_BIT;
+	if (user && !m16 && calc_user(*to)) *to |= USER_BIT;
 	return true;
 }
 /* one line of text. 1: a step (*to), 0: nothing for us, -1: wrong */
@@ -141,7 +179,7 @@ static int step(const char *p, int *number, ins *to)
 		for (p++; *p; p = *e ? e + 1 : e) {
 			e = strchr(p, '|');
 			if (!e) e = p + strlen(p);
-			for (q = p; q < e && !is_digit(*q); q++) ;
+			for (q = p; q < e && !code_char(*q); q++) ;
 			if (q < e && codes(p, e, &i)) { *to = i; found = true; }
 		}
 		return found ? 1 : -1;
@@ -150,8 +188,8 @@ static int step(const char *p, int *number, ins *to)
 		p++;
 		if (!n) return 0;
 		while (*p == ' ') p++;
-		for (e = p; is_digit(*e) || *e == ',' || *e == '.' || (*e == ' ' && (is_digit(e[1]) || e[1] == ' ' || e[1] == '.')); e++) ;
-		for (; e > p; e--) if ((e == p || is_digit(e[-1])) && !is_digit(*e) && codes(p, e, to)) return 1;
+		for (e = p; code_char(*e) || *e == ',' || *e == '.' || (*e == ' ' && (code_char(e[1]) || e[1] == ' ' || e[1] == '.')); e++) ;
+		for (; e > p; e--) if ((e == p || code_char(e[-1])) && !is_digit(*e) && codes(p, e, to)) return 1;
 		return -1;
 	}
 	return 0;
@@ -159,7 +197,7 @@ static int step(const char *p, int *number, ins *to)
 int prog_import(const uint8_t *f, int len)
 {
 	static ins got[MAXLINES + 1]; static char doc[DOCMAX], line[512];
-	struct source s = { f, f + len, 0 }; int c, n = 0, row = 0, ndoc = 0, number, lines = 0, r; ins i; bool end = false;
+	struct source s = { f, f + len, 0 }; int c, n = 0, row = 0, ndoc = 0, number, lines = 0, r; ins i; bool end = false; int most = m16 ? LINES16 : MAXLINES;
 	if (len > 1 && f[0] == 0xff && f[1] == 0xfe) { s.wide = 1; s.p += 2; }
 	else if (len > 1 && f[0] == 0xfe && f[1] == 0xff) { s.wide = 2; s.p += 2; }
 	else if (len > 2 && f[0] == 0xef && f[1] == 0xbb && f[2] == 0xbf) s.p += 3;
@@ -175,15 +213,14 @@ int prog_import(const uint8_t *f, int len)
 			memcpy(doc + ndoc, line, (size_t)n); ndoc += n; doc[ndoc++] = '\n';
 		} else if (line[0] != '#') {
 			r = step(line, &number, &i);
-			if (r < 0 || (r && (number != lines + 1 || lines == MAXLINES))) return row;
+			if (r < 0 || (r && (number != lines + 1 || lines == most))) return row;
 			if (r) got[++lines] = i;
 		}
 		n = 0;
 	}
 	if (!lines) return -1;
-	memcpy(C.prog, got, sizeof got);
-	C.lines = (int16_t)lines;
-	calc_goto(0);
+	if (m16) calc16_program(got + 1, lines);
+	else { memcpy(C.prog, got, sizeof got); C.lines = (int16_t)lines; calc_goto(0); }
 	doc[ndoc] = 0;
 	memcpy(prog_doc, doc, sizeof doc);
 	return 0;
@@ -193,18 +230,20 @@ int prog_import(const uint8_t *f, int len)
 static char *number3(char *o, int n) { *o++ = (char)('0' + n / 100); *o++ = (char)('0' + n / 10 % 10); *o++ = (char)('0' + n % 10); return o; }
 int prog_export(char *to, int max)
 {
-	char *o = to, name[16], *q, cell[16]; int n, k, j, len = (int)strlen(prog_doc); unsigned g;
-	static const char head[] = "# HP-15C program, written by RPN15 on a Casio EX-word\n";
-	if (max < (int)sizeof head + len + 40 + C.lines * 64) return -1;
+	char *o = to, name[16], *q, cell[16]; int n, k, j, len = (int)strlen(prog_doc), lines = m16 ? J.lines : C.lines; unsigned g;
+	const char *head = m16 ? "# HP-16C program, written by RPN15 on a Casio EX-word\n" : "# HP-15C program, written by RPN15 on a Casio EX-word\n";
+	if (max < 100 + len + lines * 64) return -1;
 	o = add(o, head); o = add(o, prog_doc);
 	o = add(o, "\n   000 {             } \n");
-	for (n = 1; n <= C.lines; n++) {
-		ins i = C.prog[n];
+	for (n = 1; n <= lines; n++) {
+		ins i = m16 ? J.prog[n] : C.prog[n];
 		for (q = cell, j = 0; j < 3; j++) {
 			k = (int)(i >> (8 * j) & 255);
 			if (k == 255) break;
 			if (j) *q++ = ' ';
-			if (k >= 50) { *q++ = '4'; *q++ = '8'; *q++ = ' '; k -= 50; }
+			if (k >= 50) { *q++ = m16 ? '.' : '4'; if (!m16) { *q++ = '8'; *q++ = ' '; } k = k < 60 ? k - 50 : k - 60 + 11; }
+			if (m16 && k >= 11 && k <= 16) { if (!j || q[-1] != '.') *q++ = ' '; *q++ = (char)('A' + k - 11); continue; }
+			if (j && q[-1] == '.') { *q++ = (char)('0' + k); continue; }
 			*q++ = k > 9 ? (char)('0' + k / 10) : ' '; *q++ = (char)('0' + k % 10);
 		}
 		if (i & USER_BIT) { *q++ = ' '; *q++ = 'u'; }
@@ -237,8 +276,9 @@ int prog_text(int from, char *kind, char *to, int max)
 		if (*kind == 'L' && *p == '-' && is_digit(p[1])) { to[n++] = (char)('A' + p[1] - '1'); p += 2; }
 		else {
 			for (c = 0; is_digit(*p); p++) c = c * 10 + *p - '0';
-			if (c > 9 && c < 20) to[n++] = '.'; else if (c > 9 && *kind == 'R') { to[n++] = (char)('0' + c / 10); }
-			to[n++] = (char)('0' + c % 10);
+			if (m16 && *kind == 'L' && c > 9 && c < 16) { to[n++] = (char)('A' + c - 10); c = -1; }
+			else if (c > 9 && c < 20 && !m16) to[n++] = '.'; else if (c > 9 && *kind == 'R') { to[n++] = (char)('0' + c / 10); }
+			if (c >= 0) to[n++] = (char)('0' + c % 10);
 		}
 		while (*p && *p != ':' && *p != '\n') { if (n < max - 3) to[n++] = *p; p++; }
 		to[n++] = ' ';

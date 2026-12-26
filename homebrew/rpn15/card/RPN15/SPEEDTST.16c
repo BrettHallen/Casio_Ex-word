@@ -1,0 +1,21 @@
+# HP-16C program
+#T:Speed test
+#D:Counts down from 10,000. Use a word size of 16 or more, then GSB 7 and time it.
+#D:
+#D:For comparison: an HP-16C Collector's Edition takes 10 seconds, a SwissMicros DM16L at 48 MHz 81 seconds.
+#D:The index register I is used.
+#L7:start
+
+   000 {             } 
+   001 {     43 22 7 } g LBL 7
+   002 {          24 } DEC
+   003 {           1 } 1
+   004 {           0 } 0
+   005 {           0 } 0
+   006 {           0 } 0
+   007 {           0 } 0
+   008 {       44 32 } STO I
+   009 {     43 22 8 } g LBL 8
+   010 {       43 23 } g DSZ
+   011 {        22 8 } GTO 8
+   012 {       43 21 } g RTN

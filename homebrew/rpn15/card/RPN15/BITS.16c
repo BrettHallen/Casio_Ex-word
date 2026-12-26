@@ -1,0 +1,66 @@
+# HP-16C program, written by RPN15 on a Casio EX-word
+#T:Bit tools for any word size
+#D:They use the word size, base and complement mode that you have set, from 3 to 64 bits. For the examples: HEX, 8, f WSIZE.
+#D:
+#D:A turns the bits of X round, the last one first. Example: 1E, GSB A gives 78.
+#D:B counts the zeros at the right end of X. Example: 50 gives 4. For 0 it gives the word size.
+#D:C gives the word size itself.
+#D:D turns a number into Gray code, and E turns Gray code back. Example: 7 gives 4, and 4 gives 7.
+#D:The index register I is used.
+#L10:reverse the bits
+#L11:zeros at the right end
+#L12:word size
+#L13:to Gray code
+#L14:from Gray code
+
+   000 {             } 
+   001 {    43 22  A } LBL A
+   002 {       21  C } GSB C
+   003 {       44 32 } STO I
+   004 {          33 } R↓
+   005 {           0 } 0
+   006 {          34 } x≷y
+   007 {    43 22  0 } LBL 0
+   008 {       42  B } SR
+   009 {          34 } x≷y
+   010 {       43  C } RLC
+   011 {          34 } x≷y
+   012 {       43 23 } DSZ
+   013 {       22  0 } GTO 0
+   014 {          34 } x≷y
+   015 {       43 21 } RTN
+   016 {    43 22  B } LBL B
+   017 {       43 40 } x=0
+   018 {       22  C } GTO C
+   019 {          36 } ENTER
+   020 {          36 } ENTER
+   021 {           1 } 1
+   022 {          30 } -
+   023 {          34 } x≷y
+   024 {       42 30 } NOT
+   025 {       42 20 } AND
+   026 {       43  7 } #B
+   027 {       43 21 } RTN
+   028 {    43 22  C } LBL C
+   029 {           0 } 0
+   030 {       42 30 } NOT
+   031 {       43  7 } #B
+   032 {       43 21 } RTN
+   033 {    43 22  D } LBL D
+   034 {          36 } ENTER
+   035 {       42  B } SR
+   036 {       42 10 } XOR
+   037 {       43 21 } RTN
+   038 {    43 22  E } LBL E
+   039 {       44 32 } STO I
+   040 {    43 22  1 } LBL 1
+   041 {       45 32 } RCL I
+   042 {       42  B } SR
+   043 {       43 40 } x=0
+   044 {       22  2 } GTO 2
+   045 {       44 32 } STO I
+   046 {       42 10 } XOR
+   047 {       22  1 } GTO 1
+   048 {    43 22  2 } LBL 2
+   049 {          33 } R↓
+   050 {       43 21 } RTN

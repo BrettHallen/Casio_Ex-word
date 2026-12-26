@@ -48,9 +48,26 @@ static int scmpi(const char *a, const char *b)
 static void text(int row, const char *s, u16 col) { cur c; c.x = 0; c.y = row; puts_(&c, s, col); }
 static void clear_row(int row) { fill(0, 4 + row * 12, 528, 12, C_BG); }
 
+/* scroll hint next to the list: a small triangle and "N more above/below"; blank if nothing is hidden on that side.
+ * Counts programs; with only the last item hidden it says so. */
+static void hint(int row, int up, int hidden, int programs)
+{
+	cur c; int i;
+	clear_row(row);
+	if (hidden <= 0) return;
+	for (i = 0; i < 4; i++) fill(12 + (up ? 3 - i : i), 8 + row * 12 + i, up ? 2 + i * 2 : 8 - i * 2, 1, C_HI);
+	c.x = 3; c.y = row;
+	if (programs <= 0) { puts_(&c, "Back to menu below", C_HI); return; }
+	if (programs > 9) putc_(&c, '0' + programs / 10, C_HI);
+	putc_(&c, '0' + programs % 10, C_HI);
+	puts_(&c, up ? " more above" : " more below", C_HI);
+}
+
 static void draw(int n, int sel, int first)
 {
 	int i, r;
+	hint(TOP - 1, 1, first, first);
+	hint(TOP + ROWS, 0, n + 1 - first - ROWS, n - first - ROWS);
 	for (r = 0; r < ROWS; r++) {
 		i = first + r;
 		clear_row(TOP + r);
@@ -143,7 +160,7 @@ int hbl_main(u32 *os_arg, u32 dispatcher, u32 *save)
 	(void)dispatcher;
 	os_wake();                              /* a program may have come back with the screen dimmed */
 	fill(0, 0, 528, 320, C_BG);
-	text(0, "HOMEBREW LAUNCHER", C_TITLE);
+	text(0, "BRETT'S HOMEBREW LAUNCHER", C_TITLE);
 	text(1, "Programs in \\\\crd0\\HOMEBREW\\*.BIN", C_DIM);
 	if (keymap_load(KM_FILE, keymap)) text(TOP + ROWS + 3, "Up/Down: choose  Page, A-Z: jump  YAKU/KETTEI: run", C_DIM);
 	else {
@@ -163,7 +180,7 @@ int hbl_main(u32 *os_arg, u32 dispatcher, u32 *save)
 		for (j = i; j > 0 && scmpi(NAMES + (j - 1) * 32, NAMES + j * 32) > 0; j--) {
 			char t[32]; scpy(t, NAMES + j * 32); scpy(NAMES + j * 32, NAMES + (j - 1) * 32); scpy(NAMES + (j - 1) * 32, t);
 		}
-	if (n == 0) message("No programs found.", "Create a HOMEBREW folder on the card and copy programs (*.BIN) into it.", C_ERR);
+	if (n == 0) message("No programs found.", "Put programs (*.BIN) in a HOMEBREW folder on the card.", C_ERR);
 
 	wait_release();                         /* the press that opened the dictionary */
 	{ for (i = 0; i < 6; i++) ign[i] = KEYSC[i];

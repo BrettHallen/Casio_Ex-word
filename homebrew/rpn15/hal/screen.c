@@ -1,4 +1,4 @@
-/* screen.c - the calculator on the main screen: a display with the stack above it, and a picture of the 15C's keys with the EX-word's key for
+/* screen.c - the calculator on the main screen: a display with the stack above it, and a picture of the 15C's or 16C's keys with the EX-word's key for
  * each. Only what has changed is drawn again. */
 #include "ex.h"
 #include <string.h>
@@ -37,39 +37,60 @@ static void text8(int x, int y, int chars, const char *s, u16 fg, u16 bg)       
 	}
 }
 
-/* ---------- the 15C's keys ---------- */
-const u8 face_code[4][10] = {
-	{ 11, 12, 13, 14, 15, 16, 7, 8, 9, 10 }, { 21, 22, 23, 24, 25, 26, 4, 5, 6, 20 },
-	{ 31, 32, 33, 34, 35, 36, 1, 2, 3, 30 }, { 41, 42, 43, 44, 45, 36, 0, 48, 49, 40 },
-};
-const char *const face[3][40] = {
+/* ---------- the calculator's keys ---------- */
+int face_code(int i)                                    /* row and column, but digits are 0-9. The same places on both calculators */
+{
+	int row = i / 10, col = i % 10;
+	if (i == 35) return K_ENT;
+	if (row < 3 && col > 5 && col < 9) return 7 - 3 * row + col - 6;
+	return i == 36 ? 0 : (row + 1) * 10 + (col + 1) % 10;
+}
+static const char *const face[2][3][40] = { {
 	{ "\xfbx", "e\7", "10\7", "y\7", "1/x", "CHS", "7", "8", "9", "\xf6",  "SST", "GTO", "SIN", "COS", "TAN", "EEX", "4", "5", "6", "\5",
 	  "R/S", "GSB", "R\x19", "x\6y", "\x1b", "ENTER", "1", "2", "3", "-",  "MENU", "f", "g", "STO", "RCL", "ENTER", "0", ".", "\xe4+", "+" },
 	{ "A", "B", "C", "D", "E", "MATRIX", "FIX", "SCI", "ENG", "SOLVE",  "LBL", "HYP", "DIM", "(i)", "I", "RESULT", "x\6", "DSE", "ISG", "\13",
 	  "PSE", "CLR \xe4", "CLR PRGM", "CLR REG", "PREFIX", "RAN#", "\x1aR", "\x1aH.MS", "\x1aRAD", "Re\6Im",  "", "", "", "FRAC", "USER", "", "x!", "\3,r", "L.R.", "Py,x" },
 	{ "x\xfd", "LN", "LOG", "%", "\10%", "ABS", "DEG", "RAD", "GRD", "x\xf3y",  "BST", "HYP\4", "SIN\4", "COS\4", "TAN\4", "\xe3", "SF", "CF", "F?", "x=0",
 	  "P/R", "RTN", "R\x18", "RND", "CLx", "LSTx", "\x1aP", "\x1aH", "\x1a" "DEG", "TEST",  "", "", "", "INT", "MEM", "", "\2", "s", "\xe4-", "Cy,x" },
-};
+}, {
+	{ "A", "B", "C", "D", "E", "F", "7", "8", "9", "\xf6",  "GSB", "GTO", "HEX", "DEC", "OCT", "BIN", "4", "5", "6", "\5",
+	  "R/S", "SST", "R\x19", "x\6y", "\x1b", "ENTER", "1", "2", "3", "-",  "MENU", "f", "g", "STO", "RCL", "ENTER", "0", ".", "CHS", "+" },
+	{ "SL", "SR", "RL", "RR", "RLn", "RRn", "MASKL", "MASKR", "RMD", "XOR",  "x\6(i)", "x\6I", "SHOW HEX", "SHOW DEC", "SHOW OCT", "SHOW BIN", "SB", "CB", "B?", "AND",
+	  "(i)", "I", "CLR PRGM", "CLR REG", "PREFIX", "WINDOW", "1's", "2's", "UNSGN", "NOT",  "", "", "", "WSIZE", "FLOAT", "", "MEM", "STATUS", "EEX", "OR" },
+	{ "LJ", "ASR", "RLC", "RRC", "RLCn", "RRCn", "#B", "ABS", "DBLR", "DBL\xf6",  "RTN", "LBL", "DSZ", "ISZ", "\xfbx", "1/x", "SF", "CF", "F?", "DBL\5",
+	  "P/R", "BST", "R\x18", "PSE", "CLx", "LSTx", "x\xf3y", "x<0", "x>y", "x>0",  "", "", "", "<", ">", "", "x\1y", "x\1" "0", "x=y", "x=0" },
+} };
 /* the EX-word's key for each: "^" means with SHIFT */
-static const char *const pc[40] = { "^R", "^N", "^Y", "^X", "^V", "A", "U", "I", "O", "Z",  "L", "H", "^S", "^O", "^T", "N", "R", "T", "Y", "X",
-	"K", "J", "\x19", "\x1a", "Del", "Ent", "Q", "W", "E", "C",  "Back", "F", "G", "S", "D", "Ent", "P", "B", "M", "V" };
+static const char *const pc[2][40] = { { "^R", "^N", "^Y", "^X", "^V", "A", "U", "I", "O", "Z",  "L", "H", "^S", "^O", "^T", "N", "R", "T", "Y", "X",
+	"K", "J", "\x19", "\x1a", "Del", "Ent", "Q", "W", "E", "C",  "Back", "F", "G", "S", "D", "Ent", "P", "B", "M", "V",
+}, { "^A", "^B", "^C", "^D", "^E", "^F", "U", "I", "O", "Z",  "J", "H", "M", "N", "^M", "^N", "R", "T", "Y", "X",
+	"K", "L", "\x19", "\x1a", "Del", "Ent", "Q", "W", "E", "C",  "Back", "F", "G", "S", "D", "Ent", "P", "B", "A", "V",
+} };
 #define FX 4
 #define FY 126
 #define FW 52
 #define FH 48
 #define GOLD 0x9a00
 #define CAP  0xe71c
-static void put_key(int i)
+void face_key(int i, bool down)
 {
-	int x = FX + i % 10 * FW, y = FY + i / 10 * FH, h = i == 25 ? 22 + FH : 22; u16 bg = i == 31 ? 0xfe8c : i == 32 ? 0xaedf : CAP;
-	const char *k = pc[i];
+	int x = FX + i % 10 * FW, y = FY + i / 10 * FH, h = i == 25 ? 22 + FH : 22; u16 bg = i == 31 ? 0xfe8c : i == 32 ? 0xaedf : CAP, fg = C_FG, dim = C_DIM;
+	const char *k = pc[m16][i];
 	if (i == 35) return;                            /* ENTER is two rows high */
+	if (down) { fg = dim = C_BG; bg = C_FG; }
 	fill((u16)(x + 1), (u16)(y + 12), FW - 3, (u16)h, C_DIM);
 	fill((u16)(x + 2), (u16)(y + 13), FW - 5, (u16)(h - 2), bg);
-	text(x + 5, y + 17, face[0][i], C_FG, bg);
-	{ char s[8]; int l = 0; for (; *k; k++) s[l++] = *k == '^' ? '\x18' : *k; s[l] = 0; text(x + FW - 4 - l * 6, i == 25 ? y + 34 : i == 30 ? y : y + 17, s, C_DIM, i == 30 ? C_BG : bg); }
-	text(x + (FW - (int)strlen(face[1][i]) * 6) / 2, y, face[1][i], GOLD, C_BG);
-	text(x + (FW - (int)strlen(face[2][i]) * 6) / 2, y + 12 + h, face[2][i], C_HI, C_BG);
+	text(x + 5, y + 17, face[m16][0][i], fg, bg);
+	{ char s[8]; int l = 0; for (; *k; k++) s[l++] = *k == '^' ? '\x18' : *k; s[l] = 0; text(x + FW - 4 - l * 6, i == 25 ? y + 34 : i == 30 ? y : y + 17, s, i == 30 ? C_DIM : dim, i == 30 ? C_BG : bg); }
+	text(x + (FW - (int)strlen(face[m16][1][i]) * 6) / 2, y, face[m16][1][i], GOLD, C_BG);
+	text(x + (FW - (int)strlen(face[m16][2][i]) * 6) / 2, y + 12 + h, face[m16][2][i], C_HI, C_BG);
+}
+int face_at(int x, int y)
+{
+	int i;
+	if (x < FX || x >= FX + 10 * FW || y < FY || y >= FY + 4 * FH) return -1;
+	i = (y - FY) / FH * 10 + (x - FX) / FW;
+	return i == 35 ? 25 : i;
 }
 
 /* ---------- the big display ---------- */
@@ -95,7 +116,7 @@ static void make_shapes(void)
 static int parts(char c)
 {
 	static const u8 digit[10] = { 0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f };
-	static const char l[] = "AbCdErounig-"; static const u8 lp[] = { 0x77, 0x7c, 0x39, 0x5e, 0x79, 0x50, 0x5c, 0x1c, 0x54, 0x10, 0x6f, 0x40 };
+	static const char l[] = "AbCdErounig-hFP"; static const u8 lp[] = { 0x77, 0x7c, 0x39, 0x5e, 0x79, 0x50, 0x5c, 0x1c, 0x54, 0x10, 0x6f, 0x40, 0x74, 0x71, 0x73 };
 	const char *p;
 	if (c >= '0' && c <= '9') return digit[c - '0'];
 	if (c == 'B') c = 'b';
@@ -120,7 +141,7 @@ static void big(const char *s)
 }
 
 /* ---------- small fields that remember what they show ---------- */
-static struct field { char s[88]; u16 fg; } was[12];
+static struct field { char s[88]; u16 fg; } was[16];
 static void field(int id, int x, int y, int chars, const char *s, u16 fg, bool wide)
 {
 	if (!strcmp(was[id].s, s) && was[id].fg == fg) return;
@@ -154,8 +175,8 @@ static void codes(char *o, int line)                    /* "001-42,21,11" */
 }
 static void line_text(char *o, int line)
 {
-	char s[24], *p; prog_name(s, C.prog[line]);
-	p = addn(o, line, 3); p = add(p, "  "); if (line) add(p, s); else add(p, C.lines ? "(start)" : "(no program)");
+	char s[24], *p; prog_name(s, m16 ? J.prog[line] : C.prog[line]);
+	p = addn(o, line, 3); p = add(p, "  "); if (line) add(p, s); else add(p, (m16 ? J.lines : C.lines) ? "(start)" : "(no program)");
 }
 static void labelled(char *o, const char *l, num v) { o = add(o, l); calc_number(o, v); }
 
@@ -189,9 +210,83 @@ static void status(void)
 	field(0, 0, 2, 87, s, C_HI, false);
 }
 
+/* ---------- the 16C ---------- */
+static char *title(char *o) { char k, n[50]; int from = 0; if (!*prog_doc) return o; while ((from = prog_text(from, &k, n, sizeof n)) && k != 'T') ; return from ? add(o, n) : o; }
+static void status16(void)
+{
+	char s[120], *o = s; ins t = 0xffffff;
+	o = add(o, in_shift() ? " SHIFT  " : "        ");
+	o = add(o, J.sign == ONES ? "1's compl  " : J.sign == TWOS ? "2's compl  " : "unsigned   ");
+	o = addn(o, J.ws, 2); o = add(o, " bits");
+	o = add(o, J.flt ? "  FLOAT" : "       ");
+	o = add(o, J.flag[4] ? "  C" : "   "); o = add(o, J.flag[5] ? "  G" : "   "); o = add(o, J.prgm ? "  PRGM   " : "         ");
+	if (J.pend || J.shift) {
+		if (J.pend == J_GTO && J.dot) { o = add(o, "GTO line "); if (J.lined) o = addn(o, J.line, J.lined); }
+		else if (J.pend) {
+			t = J.pend2 ? KEY2(J.pend, J.pend2) : KEY1(J.pend);
+			prog_name(o, t); o += strlen(o);
+			if (J.dot) *o++ = '.';
+			*o++ = ' ';
+		}
+		if (J.shift) *o++ = J.shift == J_F ? 'f' : 'g';
+		*o++ = ' '; *o++ = '_'; *o = 0;
+	} else title(o);
+	s[87] = 0;
+	field(0, 0, 2, 87, s, C_HI, false);
+}
+static void names16(char *o, const char *l, uint64_t v)         /* too long in binary: then in hexadecimal */
+{
+	o = add(o, l);
+	if (!J.flt && J.base == 2 && J.ws > 24) { calc16_number(o, v, 16); strcat(o, " h"); }
+	else calc16_number(o, v, J.base);
+}
+static void other_bases(char *o)                                /* X in the bases that the display doesn't show */
+{
+	uint64_t v = J.st[0]; int i;
+	*o = 0;
+	if (J.flt) return;
+	if (J.base != 16) { o = add(o, "HEX "); calc16_number(o, v, 16); o += strlen(o); o = add(o, "   "); }
+	if (J.base != 10) { o = add(o, "DEC "); calc16_number(o, v, 10); o += strlen(o); o = add(o, "   "); }
+	if (J.base == 2 || J.ws > 32) return;
+	o = add(o, "BIN ");
+	for (i = J.ws - 1; i >= 0; i--) { *o++ = (char)('0' + (int)(v >> i & 1)); if (i && i % 4 == 0) *o++ = ' '; }
+	*o = 0;
+}
+static void refresh16(int what)
+{
+	static bool listing; char s[120]; int i;
+	status16();
+	pad_show(J.shift == J_F ? PAD_F : J.shift == J_G ? PAD_G : PAD_PLAIN);
+	if (J.prgm != listing) { listing = J.prgm; fill(12, 20, 504, 43, C_BG); memset(was + 2, 0, sizeof was - 2 * sizeof *was); }
+	if (J.prgm) {
+		for (i = 0; i < 3; i++) {
+			int l = J.pc - 3 + i, m = J.pc + 1 + i;
+			*s = 0; if (l >= 0) line_text(s, l);
+			field(2 + i, 14, 22 + i * 14, 40, s, C_DIM, false);
+			*s = 0; if (m <= J.lines) line_text(s, m);
+			field(5 + i, 282, 22 + i * 14, 40, s, C_DIM, false);
+		}
+	} else if (what != SHOW_RUNNING) {
+		static const char *const n[3] = { "T ", "Z ", "Y " };
+		for (i = 0; i < 3; i++) { names16(s, n[i], J.st[3 - i]); field(2 + i, 14 + i * 172, 22, 28, s, C_FG, false); }
+		names16(s, "LSTx ", J.lx); field(5, 14, 36, 28, s, C_DIM, false);
+		if (J.flt) { uint64_t v = J.I.lo; bool ok = !(v >> 56); for (i = 0; i < 14; i++) if ((v >> (4 * i) & 15) > 9) ok = false; if (ok) calc16_number(add(s, "I "), v, 10); else strcpy(s, "I (a whole number)"); }
+		else names16(s, "I ", J.I.lo & (J.ws == 64 ? ~0ull : (1ull << J.ws) - 1));
+		field(6, 186, 36, 28, s, C_DIM, false);
+		strcpy(s, "Line "); if (J.pc) line_text(s + 5, J.pc); else strcat(s, "000");
+		field(7, 358, 36, 26, s, C_DIM, false);
+		other_bases(s); field(9, 14, 50, 84, s, C_HI, false);
+	}
+	*s = 0; if (J.prgm && J.pc) prog_name(s, J.prog[J.pc]);
+	field(8, 366, 82, 25, s, C_FG, false);
+	if (what == SHOW_RUNNING) strcpy(s, "   running"); else if (J.peek == PEEK_SHOW) strcpy(s, J.peeked); else calc16_display(s);
+	big(s);
+}
+
 void calc_refresh(int what)
 {
 	char s[90], *o; int i, page;
+	if (m16) { refresh16(what); return; }
 	status();
 	page = C.seqn == 1 && C.seq[0] == K_F ? PAD_F : (C.seqn == 1 && C.seq[0] == K_G) || (C.seqn == 2 && C.seq[1] == K_G) ? PAD_G : PAD_PLAIN;
 	if (C.seqn == 1 && C.user && C.seq[0] == K_F) page = PAD_F;
@@ -241,6 +336,6 @@ void calc_screen(void)
 	fill(6, 64, 516, 1, C_DIM); fill(6, 112, 516, 1, C_DIM); fill(6, 64, 1, 49, C_DIM); fill(521, 64, 1, 49, C_DIM);
 	memset(was, 0, sizeof was);
 	memset(big_seen, 0, sizeof big_seen);
-	for (i = 0; i < 40; i++) put_key(i);
-	text(FX + 3, FY - 12, "\x18 = SHIFT  \x18 A-E  L LN  G LOG  Q x\xfd  P \xe3  M MATRIX  H HYP  F FIX  K SOLVE  Z \13  W LBL  U USER", C_DIM, C_BG);
+	for (i = 0; i < 40; i++) face_key(i, false);
+	text(FX + 3, FY - 12, m16 ? "\x18 = SHIFT  L SL  Q SR  O OR  Y AND  X XOR  T NOT  K #B  S WSIZE  U UNSGN  W LBL  \x18\x1b \x18\x1a < >" : "\x18 = SHIFT  \x18 A-E  L LN  G LOG  Q x\xfd  P \xe3  M MATRIX  H HYP  F FIX  K SOLVE  Z \13  W LBL  U USER", C_DIM, C_BG);
 }

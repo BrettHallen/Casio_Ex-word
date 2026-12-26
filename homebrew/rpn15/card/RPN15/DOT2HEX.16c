@@ -1,0 +1,38 @@
+# HP-16C program
+#T:Dotted decimal to hex IP
+#D:Set 32-bit unsigned words first: DEC, 32, f WSIZE, f UNSGN.
+#D:
+#D:DEC, type the four parts of the address with ENTER between them, and GSB 8. The answer is in HEX.
+#D:
+#D:Example: 192 ENTER 168 ENTER 37 ENTER 200, GSB 8 gives C0A825C8. Registers 1 to 3 are used.
+#L8:convert
+
+   000 {             } 
+   001 {     43 22 8 } g LBL 8
+   002 {          24 } DEC
+   003 {        44 3 } STO 3
+   004 {          33 } R↓
+   005 {        44 2 } STO 2
+   006 {          33 } R↓
+   007 {        44 1 } STO 1
+   008 {          33 } R↓
+   009 {           2 } 2
+   010 {           5 } 5
+   011 {           6 } 6
+   012 {          20 } ×
+   013 {        45 1 } RCL 1
+   014 {          40 } +
+   015 {           2 } 2
+   016 {           5 } 5
+   017 {           6 } 6
+   018 {          20 } ×
+   019 {        45 2 } RCL 2
+   020 {          40 } +
+   021 {           2 } 2
+   022 {           5 } 5
+   023 {           6 } 6
+   024 {          20 } ×
+   025 {        45 3 } RCL 3
+   026 {          40 } +
+   027 {          23 } HEX
+   028 {       43 21 } g RTN

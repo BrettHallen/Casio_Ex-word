@@ -1,0 +1,182 @@
+# HP-16C program
+#T:Demo programs: Moon Lander, subnet calculator, CRC-32
+#D:Three programs in one. MOONLAND, SUBNET and CRC32 describe them in full.
+#D:
+#D:Moon Lander: GSB A. Type a burn, 0 to 30, and R/S for each turn.
+#D:Subnet calculator: four parts of an address, GSB B. Prefix length, GSB C, R/S, R/S.
+#D:CRC-32: GSB E, then a byte in HEX and GSB F, for each byte.
+#D:
+#D:Before the last two, and again after Moon Lander: DEC, 32, f WSIZE, f UNSGN. Registers 0 to 3 and I are used.
+#L10:Moon Lander
+#L11:subnet: enter the address
+#L12:subnet: prefix length
+#L13:show X as four decimal numbers
+#L14:CRC-32: start
+#L15:CRC-32: add the byte in X
+
+   000 {             } 
+   001 {     43 22 A } g LBL A
+   002 {           0 } 0
+   003 {          36 } ENTER
+   004 {     42 45 1 } f FLOAT 1
+   005 {           5 } 5
+   006 {           0 } 0
+   007 {           0 } 0
+   008 {        44 0 } STO 0
+   009 {           5 } 5
+   010 {           0 } 0
+   011 {          49 } CHS
+   012 {        44 1 } STO 1
+   013 {           1 } 1
+   014 {           2 } 2
+   015 {           0 } 0
+   016 {        44 2 } STO 2
+   017 {     43 22 0 } g LBL 0
+   018 {        45 0 } RCL 0
+   019 {       43 34 } g PSE
+   020 {        45 1 } RCL 1
+   021 {       43 34 } g PSE
+   022 {        45 2 } RCL 2
+   023 {          31 } R/S
+   024 {        43 8 } g ABS
+   025 {        45 2 } RCL 2
+   026 {        43 3 } g x>y
+   027 {          34 } x⇄y
+   028 {        44 3 } STO 3
+   029 {        45 2 } RCL 2
+   030 {          34 } x⇄y
+   031 {          30 } −
+   032 {        44 2 } STO 2
+   033 {        45 3 } RCL 3
+   034 {           5 } 5
+   035 {          30 } −
+   036 {        44 3 } STO 3
+   037 {           2 } 2
+   038 {          10 } ÷
+   039 {        45 1 } RCL 1
+   040 {          40 } +
+   041 {        45 0 } RCL 0
+   042 {          40 } +
+   043 {        44 0 } STO 0
+   044 {        45 3 } RCL 3
+   045 {        45 1 } RCL 1
+   046 {          40 } +
+   047 {        44 1 } STO 1
+   048 {        45 0 } RCL 0
+   049 {       43 30 } g x>0
+   050 {        22 0 } GTO 0
+   051 {        45 1 } RCL 1
+   052 {       43 34 } g PSE
+   053 {           5 } 5
+   054 {          40 } +
+   055 {        43 2 } g x<0
+   056 {        22 1 } GTO 1
+   057 {          23 } HEX
+   058 {           6 } 6
+   059 {           0 } 0
+   060 {           0 } 0
+   061 {           D } D
+   062 {       43 21 } g RTN
+   063 {     43 22 1 } g LBL 1
+   064 {          23 } HEX
+   065 {           D } D
+   066 {           E } E
+   067 {           A } A
+   068 {           D } D
+   069 {       43 21 } g RTN
+   070 {     43 22 B } g LBL B
+   071 {          24 } DEC
+   072 {        44 3 } STO 3
+   073 {          33 } R↓
+   074 {        44 2 } STO 2
+   075 {          33 } R↓
+   076 {        44 1 } STO 1
+   077 {          33 } R↓
+   078 {        45 1 } RCL 1
+   079 {        21 2 } GSB 2
+   080 {        45 2 } RCL 2
+   081 {        21 2 } GSB 2
+   082 {        45 3 } RCL 3
+   083 {        21 2 } GSB 2
+   084 {        44 0 } STO 0
+   085 {       43 21 } g RTN
+   086 {     43 22 2 } g LBL 2
+   087 {          34 } x⇄y
+   088 {           2 } 2
+   089 {           5 } 5
+   090 {           6 } 6
+   091 {          20 } ×
+   092 {          40 } +
+   093 {       43 21 } g RTN
+   094 {     43 22 C } g LBL C
+   095 {        42 7 } f MASKL
+   096 {        44 1 } STO 1
+   097 {        45 0 } RCL 0
+   098 {       42 20 } f AND
+   099 {        44 2 } STO 2
+   100 {        21 D } GSB D
+   101 {          31 } R/S
+   102 {        45 1 } RCL 1
+   103 {       42 30 } f NOT
+   104 {        44 3 } STO 3
+   105 {        45 2 } RCL 2
+   106 {       42 40 } f OR
+   107 {        21 D } GSB D
+   108 {          31 } R/S
+   109 {        45 3 } RCL 3
+   110 {           1 } 1
+   111 {          30 } −
+   112 {       43 21 } g RTN
+   113 {     43 22 D } g LBL D
+   114 {          24 } DEC
+   115 {           4 } 4
+   116 {       44 32 } STO I
+   117 {          33 } R↓
+   118 {     43 22 3 } g LBL 3
+   119 {           8 } 8
+   120 {        42 E } f RLn
+   121 {          36 } ENTER
+   122 {          36 } ENTER
+   123 {           2 } 2
+   124 {           5 } 5
+   125 {           5 } 5
+   126 {       42 20 } f AND
+   127 {       43 34 } g PSE
+   128 {          33 } R↓
+   129 {       43 23 } g DSZ
+   130 {        22 3 } GTO 3
+   131 {       43 21 } g RTN
+   132 {     43 22 E } g LBL E
+   133 {          23 } HEX
+   134 {           0 } 0
+   135 {       42 30 } f NOT
+   136 {        44 0 } STO 0
+   137 {           E } E
+   138 {           D } D
+   139 {           B } B
+   140 {           8 } 8
+   141 {           8 } 8
+   142 {           3 } 3
+   143 {           2 } 2
+   144 {           0 } 0
+   145 {        44 1 } STO 1
+   146 {       43 21 } g RTN
+   147 {     43 22 F } g LBL F
+   148 {        45 0 } RCL 0
+   149 {       42 10 } f XOR
+   150 {           8 } 8
+   151 {       44 32 } STO I
+   152 {          33 } R↓
+   153 {     43 22 4 } g LBL 4
+   154 {        42 B } f SR
+   155 {      43 6 4 } g F? 4
+   156 {        21 5 } GSB 5
+   157 {       43 23 } g DSZ
+   158 {        22 4 } GTO 4
+   159 {        44 0 } STO 0
+   160 {       42 30 } f NOT
+   161 {       43 21 } g RTN
+   162 {     43 22 5 } g LBL 5
+   163 {        45 1 } RCL 1
+   164 {       42 10 } f XOR
+   165 {       43 21 } g RTN

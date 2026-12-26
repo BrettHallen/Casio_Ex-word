@@ -158,7 +158,15 @@ num n_sqrt(num a)
 	while (bit > v) bit >>= 2;
 	for (; bit; bit >>= 2) if (v >= r + bit) { v -= r + bit; r = (r >> 1) + bit; } else r >>= 1;
 	x = norm(1, r, 17 - 8 + (a.e >> 1));
-	return n_half(n_add(x, n_div(a, x)));
+	x = n_half(n_add(x, n_div(a, x)));
+	/* so close to the middle of two 10-digit numbers that the last digits can't be trusted: the 11 digits of the middle, squared, decide */
+	if (x.m % 100000000 - 49999990 <= 20) {
+		uint64_t t = x.m / 100000000 * 10 + 5;
+		num hi = n_make(1, t / 100000, x.e - 5), lo = n_make(1, t % 100000, x.e - 10);
+		num rest = n_sub(n_sub(n_sub(a, n_mul(hi, hi)), n_mul(n_add(hi, hi), lo)), n_mul(lo, lo));        /* a - t^2: all of it is exact */
+		x.m = t * 10000000 + (uint64_t)(int64_t)rest.s;
+	}
+	return x;
 }
 
 /* ---- exponentials and logarithms ---- */

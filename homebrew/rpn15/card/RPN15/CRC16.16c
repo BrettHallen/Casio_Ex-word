@@ -1,0 +1,46 @@
+# HP-16C program, written by RPN15 on a Casio EX-word
+#T:CRC-16 (CCITT), as used by XMODEM, Bluetooth and many file formats
+#D:A starts: 16 bits, HEX, and FFFF as the first value. Then type a byte and GSB B, for each byte. X shows the CRC so far.
+#D:
+#D:Example: A, then 31, 32, 33, 34, 35, 36, 37, 38, 39 (the text 123456789), each followed by GSB B, gives 29B1.
+#D:XMODEM starts at 0: after A, 0 STO 0.
+#D:The CRC is in register 0, the index register I counts the bits.
+#L10:start
+#L11:add the byte in X
+
+   000 {             } 
+   001 {    43 22  A } LBL A
+   002 {          23 } HEX
+   003 {       42  3 } UNSGN
+   004 {           1 } 1
+   005 {           0 } 0
+   006 {       42 44 } WSIZE
+   007 {           F } F
+   008 {           F } F
+   009 {           F } F
+   010 {           F } F
+   011 {       44  0 } STO 0
+   012 {       43 21 } RTN
+   013 {    43 22  B } LBL B
+   014 {           8 } 8
+   015 {       42  E } RLn
+   016 {       45  0 } RCL 0
+   017 {       42 10 } XOR
+   018 {           8 } 8
+   019 {       44 32 } STO I
+   020 {          33 } R↓
+   021 {    43 22  1 } LBL 1
+   022 {       42  A } SL
+   023 {    43  6  4 } F? 4
+   024 {       21  2 } GSB 2
+   025 {       43 23 } DSZ
+   026 {       22  1 } GTO 1
+   027 {       44  0 } STO 0
+   028 {       43 21 } RTN
+   029 {    43 22  2 } LBL 2
+   030 {           1 } 1
+   031 {           0 } 0
+   032 {           2 } 2
+   033 {           1 } 1
+   034 {       42 10 } XOR
+   035 {       43 21 } RTN

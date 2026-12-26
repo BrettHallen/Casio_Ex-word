@@ -23,6 +23,7 @@ Nothing is written to the unit by the launcher itself.
 Open **SD Loader (Homebrew Launcher)** in the Library, or 類語例解辞典 on a patched XD-A4800. **Cursor up/down = choose, page up/down = jump a page, a letter = jump to the first program starting with it, 訳/決定 = run.**
 The letter keys need the key map that `KEYMAP.BIN` (`../keymap/`) saves as `HOMEBREW/KEYMAP.DAT`: run KEYMAP once per card. Without it
 the launcher says so and the other keys work as before.
+When the list is longer than the screen, "N more above" / "N more below" with a small arrow shows how many programs are out of view.
 The last item, "[ Back to menu ]", exits. The launcher also exits after 3 minutes idle.
 When a program exits you come back to the launcher list.
 

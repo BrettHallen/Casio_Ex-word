@@ -3,7 +3,7 @@
  * to card/ at the end. It stops on writes to any other folder and to memory that is not ours, and on code the caches don't know about.
  * Input, on stdin: capital letters are the letter keys and digits the top row (Q = 1), . is B. Between { and }: ENTER DEL BACK UP DOWN LEFT RIGHT
  * PGUP PGDN AUDIO SHIFT are keys, S-x a key with SHIFT held, H-x a key held for half a second longer, P12 cell 12 of the touch pad,
- * F a picture of both screens, T the text on the main screen (SHOWN and WAS: addresses of those variables), .n wait n/8 seconds,
+ * M x,y the pen on the main screen at that pixel (m: half as long, L: until half a second later, D: until {U}), F a picture of both screens, T the text on the main screen (SHOWN and WAS: addresses of those variables), .n wait n/8 seconds,
  * # a comment. SPEED = instructions a second. KM = the key map for typing when the card has none. FULL=write or create: the card is full.
  * NOFOLDER=1: there is no \\RPN15\\. */
 #include <stdio.h>
@@ -71,17 +71,25 @@ static int soundon(void){return !(cpg[2]&0x100)&&!(cpg[15]&0x100)&&!(cpg[14]&0x2
 static void fplay(void){unsigned long long per=speed/((cpg[2]&0xff)==0x57?16000:8042); if(!soundon()){fat=icount;return;}
  while(icount-fat>=per){fat+=per;int v=0;if(fr_){v=fifo[fn_];fn_=(fn_+1)&255;fr_--;}else dry++;
   if(cpow()&&chip[2]==0xb1&&chip[0]==0xd4&&!(chip[0xe]&0x20)){if(!wav)wav=fopen("sound.raw","wb");fputc(v>>16,wav);fputc(v>>8,wav);played++;}else if(v)badsnd++;}}
+/* the main screen's touch chip, at 0x80 on the same bus. It pulls bit 2 of port 0xA40501FA low while the pen is down and it is watching,
+ * but lets go when a position has been read, until the next one is ready some milliseconds later. The line can only be seen while its pin is set to input
+ * (bits 10-11 of 0xA405011C = 2; 0 = interrupt), as every place in the OS that looks at it does first. (Taken from the ROM's code, not seen on a real unit yet.) The first
+ * readings of a touch are off, later ones have some noise. x and y as pixels, with a calibration at 0x8C000054 like the one in the dump. */
+static const u32 mcal[4]={0x9c,0x173,0x688,0xa83}; static int mx=-1,my,mdev,mrx,mrd,mreg,mwatch,mreads,mcmds; static u8 md[16],creg[32]; static unsigned long long mnext;
+static void msample(void){int a=mcal[0]+(mx*2+1)*(int)mcal[2]/512,b=mcal[1]+(my*2+1)*(int)mcal[3]/512;if(mx<0)a=b=4095;else if(++mreads<2)a+=700,b-=300;else a+=mreads%3*9-9,b-=mreads%2*8-4;
+ memset(md,0,16);md[0]=b>>4;md[1]=b<<4;md[2]=a>>4;md[3]=a<<4;mrd=0;}
 static u32 iord(u32 x){
- if((x>>16)==0xa447){if((x&0xff)==8){return iic[8];}return iic[x&0x1f];}
+ if((x>>16)==0xa447){if(mrx&&(x&0xff)==0){if(mrd>13){printf("TOUCH CHIP READ TOO FAR\n");exit(2);}if(mrd==13)mnext=icount+speed/200;if(mreg<0x80&&mrd==0)return mreg==0x70?2:mreg==0x78?0x49:mreg==0x68?2|mwatch<<6:creg[mreg>>2];return md[mrd++];}if((x&0xff)==8){return iic[8];}return iic[x&0x1f];}
  if((x>>16)==0xfe3c){fplay();x&=0x3ff;if(x==8)return fr_<<8|(fr_?0:1);if(x==0x218)return 0;return fsi[x/4];}
  if((x>>16)==0xa415)return cpg[(x&0xff)/4]; if((x>>16)==0xa408)return intc[(x&0xff)/2];
  if(x==0xa44d00d8)return ~(u32)(icount*58/20); if(x==0xff000028)return evt;
  {int t=((x&0xff)-0x30)>>5,r=x&0x1f;r=(r-0x10)&0x1f;return r==0?tmu[t].go|(tmu[t].go&1)<<1:r==4?tmu[t].cor:r==8?tmu[t].cnt:tmu[t].ctl;}}
 static void iowr(u32 x,u32 v,int n){if(n==1)v&=0xff;if(n==2)v&=0xffff;
- if((x>>16)==0xa447){x&=0x1f;if(x==4){if(v==0x94){iic[8]|=0x11;iic[8]&=~2;ibyte=ifull=spk=0;}else if(v==0x90){spk=1;}iic[4]=v;return;}
+ if((x>>16)==0xa447){x&=0x1f;if(x==4){if(v==0x94){iic[8]|=0x11;iic[8]&=~2;ibyte=ifull=spk=0;mrx=mdev=0;}else if(v==0x81){mrx=ifull&&iic[0]==0x81;if(!mrx){printf("I2C READ OF NOTHING\n");exit(2);}msample();}else if(v==0x90){spk=1;}iic[4]=v;return;}
   /* a byte goes out when WAIT is cleared, and WAIT comes back after its 8 bits; its answer can be seen one step later */
   if(x==8){iic[8]=(iic[8]&0xf1)|(iic[8]&v&0x0c)|(v&2?iic[8]&2:0);if(v&2)return;
-   if(ifull){int a=cpow();ifull=0;if(iack)iic[8]&=~4;else if(ibyte)iic[8]|=4;
+   if(mrx&&!ifull){iic[8]|=3;if((iic[4]&0xff)==0xc0)iic[8]&=~0x10;return;}
+   if(ifull){int a=cpow();ifull=0;if(ibyte==0&&(iic[0]&0xfe)==0x80)mdev=1;if(mdev){if(ibyte==1)mreg=iic[0];if(ibyte==2&&mreg<0x80)creg[mreg>>2]=iic[0];if(ibyte==1&&iic[0]>=0x80){mcmds++;if(iic[0]==0x80)mwatch=1;if(iic[0]==0x8d)mwatch=0;}iack=1;iic[8]&=~4;ibyte++;iic[8]|=2;return;}if(iack)iic[8]&=~4;else if(ibyte)iic[8]|=4;
     if(ibyte==0&&iic[0]!=0x24)a=0;if(ibyte==1)ireg=iic[0];if(ibyte==2&&a){chip[ireg]=iic[0];iwrites++;if(getenv("CHIP"))printf("chip %02X=%02X\n",ireg,iic[0]);}
     iack=a;ibyte++;iic[8]|=2;}
    else if(spk){spk=0;iic[8]&=~0x10;if(!iack)iic[8]|=4;}return;}
@@ -93,6 +101,7 @@ static void iowr(u32 x,u32 v,int n){if(n==1)v&=0xff;if(n==2)v&=0xffff;
  {int t=((x&0xff)-0x30)>>5,r=x&0x1f;r=(r-0x10)&0x1f;if(r==0){if((v&1)&&!(tmu[t].go&1))tmu[t].due=icount+(tmu[t].cnt+1)*speed/32768;tmu[t].go=v&1;}else if(r==4)tmu[t].cor=v;else if(r==8)tmu[t].cnt=v;else tmu[t].ctl=v;}}
 #define IO(x) (pn&&(((x)>>16)==0xa447||((x)>>16)==0xfe3c||((x)>>16)==0xa415||((x)>>16)==0xa408||((x)>>8)==0xa44d00||(x)==0xff000028))
 static u32 rd(u32 x,int n){
+ if(pn&&x==0xa40501fa)return mwatch&&mx>=0&&icount>=mnext&&(io[0x1011c]>>2&3)==2?0:4;
  if(IO(x))return iord(x); if(x==0xa413fedc)return 0;
  if(pn){if(x==0xa4050134)return pnx>=0?0:2; if(x==0xb8000000)return 0;
   if((x>>16)==0xa461){switch(x&0xff){case 0x8a:if(adcleft&&!--adcleft)csr&=~0x2000;return csr;case 0x88:return csr2;case 0x8c:return adcch;
@@ -198,7 +207,7 @@ static int keyname(const char*s){for(int i=0;i<17;i++)if(!strcmp(s,KN[i]))return
 /* called whenever the program looks at the keyboard: press, 1/16 s, let go, 1/16 s, next */
 static void script(void){int c,n;char w[40];unsigned long long q=speed/16;
  if(icount<kt)return;
- if(kstate){memset(down,0,sizeof down);penx=-1;kstate=0;kt=icount+q;return;}
+ if(kstate){memset(down,0,sizeof down);penx=-1;mx=-1;mreads=0;kstate=0;kt=icount+q;return;}
  memset(want,0,sizeof want);c=getchar();if(c==EOF){printf("script ended early\n");dump(frame_no++);exit(3);}
  if(c=='\n'){return;}
  if(c=='{'){for(n=0;(c=getchar())!='}'&&n<39;)w[n++]=c;w[n]=0;
@@ -206,6 +215,8 @@ static void script(void){int c,n;char w[40];unsigned long long q=speed/16;
   if(w[0]=='#')return;
   if(!strcmp(w,"T")){u32 a=strtoul(getenv("SHOWN"),0,16),b=strtoul(getenv("WAS"),0,16);int c;printf("[");for(;(c=rd(a,1));a++)putchar(c);printf("]");
    for(int y=0;y<9;y++){printf(" |");for(int x=0;(c=rd(b+y*90+x,1));x++)putchar(c<8?'~':c);}printf(" | card calls %d\n",calls);return;} if(w[0]=='.'){kt=icount+atoi(w+1)*speed/8;return;}
+  if(!strcmp(w,"U")){mx=-1;kt=icount+q;return;}
+  if(strchr("MmLD",w[0])&&w[1]==' '){if(!mwatch){printf("NOBODY WATCHES THE MAIN SCREEN\n");exit(2);}sscanf(w+2,"%d,%d",&mx,&my);mreads=0;kstate=w[0]!='D';kt=icount+(w[0]=='m'?q:w[0]=='M'?q*2:q*8);return;}
   if(w[0]=='P'&&w[1]<='9'){n=atoi(w+1);penx=n%10*24+12;peny=n/10*24+12;kstate=1;kt=icount+q*2;return;}
   if(!strncmp(w,"S-",2)){setkey(29,want);setkey(keyname(w+2),want);}else if(!strncmp(w,"H-",2)){setkey(keyname(w+2),want);q+=speed;}else setkey(keyname(w),want);
  }else if(c==' ')setkey(26,want);else if(c>='A'&&c<='Z')setkey(c-'A',want);
@@ -227,6 +238,7 @@ int main(int c,char**v){int i;penx=-1;if(getenv("KM")){FILE*k=fopen(getenv("KM")
   {static const u32 tb[16]={0,0x80099000,800,800,0,0x8009ccbe,192,192,0,0x80044524,2400,2400,1,0x8009d988,8000,8000};u32 k=getenv("TIMERS")?strtoul(getenv("TIMERS"),0,16):0x0001;
    for(i=0;i<64;i++){u32 w=i/4%4?tb[i/4]:(k>>(12-i/16*4)&15)==15?~0u:k>>(12-i/16*4)&15;ram[0xa5bc+i]=w>>(24-i%4*8);}for(i=0;i<20;i++)ram[0xa67c+i]=0xa55a5aa5u>>(24-i%4*8);memcpy(ostm,ram+0xa5bc,64);}
   io[0x1013a]=2;io[0x1013c]=0x14;ram[0x65]=3;for(i=0;i<244*99*2;i++)ram[FB+i]=i*7+(i>>8);
+  for(i=0;i<16;i++)ram[0x54+i]=mcal[i/4]>>(24-i%4*8);if(!getenv("NOMAIN"))io[0x1013a]=2;else io[0x1013a]=0;
   if(getenv("PANEL_ON")){ram[0x26953]=3;ram[0x26d32]=1;}
   {static const u32 cal[4]={90,120,947,2048};for(i=0;i<16;i++)ram[0x44+i]=cal[i/4]>>(24-i%4*8);}
  }else plant();
@@ -249,6 +261,7 @@ int main(int c,char**v){int i;penx=-1;if(getenv("KM")){FILE*k=fopen(getenv("KM")
  if(0){int x,y,on=getenv("PANEL_ON")!=0;for(i=y=0;y<99;y++)for(x=0;x<244;x++)i+=gram[y][x+6]!=ramw(FB+(y*244+x)*2);
   printf("panel: %s\n",i?"OS PICTURE NOT BACK":badpix?"PIXELS OUTSIDE":((ram[0x26953]&2)!=0)!=on||ram[0x26d32]!=on||toff!=on||ton!=on?"STATE NOT BACK":SR&0x10000000?"INTERRUPTS MASKED":"OS picture and state back");}
  if(getenv("LAST"))dump(999);
+ if(pn)printf("main screen: %d commands, chip %s, port %04x\n",mcmds,mwatch?"on":"off",io[0x1011c]<<8|io[0x1011d]);
  printf("returned %d, stack used %u bytes, %d wake calls, %d pad reads\n",(int)R[0],0x8c700000-minsp,wakes,pens);
  mkdir("card",0777);for(i=0;i<NF;i++)if(fs[i].used&&strstr(fs[i].n,"\\RPN15\\")){char o[160];sprintf(o,"card/%s",strrchr(fs[i].n,'\\')+1);f=fopen(o,"wb");fwrite(fs[i].d,1,fs[i].sz,f);fclose(f);printf("card: %s %d\n",strrchr(fs[i].n,'\\')+1,fs[i].sz);}
  return 0;}

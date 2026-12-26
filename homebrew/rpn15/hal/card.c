@@ -70,7 +70,7 @@ int card_list(char names[][MAXNAME + 1], int max)
 	for (r = sys_findfirst(DIR "*.*", &h, name, &attr); r == 0; r = sys_findnext(h, name, &attr)) {
 		len = strlen(name);
 		if ((attr & 0x10) || name[0] == '.' || name[0] == '_' || len < 5 || len > MAXNAME || n == max) continue;
-		if (order(name + len - 4, ".15C") && order(name + len - 4, ".TXT")) continue;
+		if (order(name + len - 4, m16 ? ".16C" : ".15C") && order(name + len - 4, ".TXT")) continue;
 		for (i = n; i > 0 && order(names[i - 1], name) > 0; i--) memcpy(names[i], names[i - 1], MAXNAME + 1);
 		strcpy(names[i], name);
 		n++;

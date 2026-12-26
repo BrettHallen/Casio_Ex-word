@@ -1,0 +1,29 @@
+# HP-16C program
+#T:Hex IP to dotted decimal
+#D:Set 32-bit unsigned words first: DEC, 32, f WSIZE, f UNSGN.
+#D:
+#D:HEX, type the address and GSB 9. Its four parts come up in decimal, one after the other.
+#D:
+#D:Example: C0A825C8, GSB 9 shows 192 168 37 200. The index register I is used.
+#L9:show the address in X
+
+   000 {             } 
+   001 {     43 22 9 } g LBL 9
+   002 {          24 } DEC
+   003 {           4 } 4
+   004 {       44 32 } STO I
+   005 {          33 } R↓
+   006 {     43 22 6 } g LBL 6
+   007 {           8 } 8
+   008 {        42 E } f RLn
+   009 {          36 } ENTER
+   010 {          36 } ENTER
+   011 {           2 } 2
+   012 {           5 } 5
+   013 {           5 } 5
+   014 {       42 20 } f AND
+   015 {       43 34 } g PSE
+   016 {          33 } R↓
+   017 {       43 23 } g DSZ
+   018 {        22 6 } GTO 6
+   019 {       43 21 } g RTN

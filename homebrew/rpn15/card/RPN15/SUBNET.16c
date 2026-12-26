@@ -1,0 +1,75 @@
+# HP-16C program
+#T:Subnet calculator
+#D:Set 32-bit unsigned words first: DEC, 32, f WSIZE, f UNSGN.
+#D:
+#D:Type an address, its four parts with ENTER between them, and GSB B. Then the prefix length (1 to 30) and GSB C. The network address comes up as four numbers, one after the other. R/S shows the broadcast address in the same way, and R/S again the number of usable hosts.
+#D:
+#D:Example: 192 ENTER 168 ENTER 37 ENTER 200, GSB B. 20, GSB C gives 192 168 32 0. R/S: 192 168 47 255. R/S: 4094.
+#D:Registers: 0 address, 1 mask, 2 network, 3 host mask. I counts.
+#L11:enter the address
+#L12:prefix length: network, broadcast, hosts
+#L13:show X as four decimal numbers
+
+   000 {             } 
+   001 {     43 22 B } g LBL B
+   002 {          24 } DEC
+   003 {        44 3 } STO 3
+   004 {          33 } R↓
+   005 {        44 2 } STO 2
+   006 {          33 } R↓
+   007 {        44 1 } STO 1
+   008 {          33 } R↓
+   009 {        45 1 } RCL 1
+   010 {        21 2 } GSB 2
+   011 {        45 2 } RCL 2
+   012 {        21 2 } GSB 2
+   013 {        45 3 } RCL 3
+   014 {        21 2 } GSB 2
+   015 {        44 0 } STO 0
+   016 {       43 21 } g RTN
+   017 {     43 22 2 } g LBL 2
+   018 {          34 } x⇄y
+   019 {           2 } 2
+   020 {           5 } 5
+   021 {           6 } 6
+   022 {          20 } ×
+   023 {          40 } +
+   024 {       43 21 } g RTN
+   025 {     43 22 C } g LBL C
+   026 {        42 7 } f MASKL
+   027 {        44 1 } STO 1
+   028 {        45 0 } RCL 0
+   029 {       42 20 } f AND
+   030 {        44 2 } STO 2
+   031 {        21 D } GSB D
+   032 {          31 } R/S
+   033 {        45 1 } RCL 1
+   034 {       42 30 } f NOT
+   035 {        44 3 } STO 3
+   036 {        45 2 } RCL 2
+   037 {       42 40 } f OR
+   038 {        21 D } GSB D
+   039 {          31 } R/S
+   040 {        45 3 } RCL 3
+   041 {           1 } 1
+   042 {          30 } −
+   043 {       43 21 } g RTN
+   044 {     43 22 D } g LBL D
+   045 {          24 } DEC
+   046 {           4 } 4
+   047 {       44 32 } STO I
+   048 {          33 } R↓
+   049 {     43 22 3 } g LBL 3
+   050 {           8 } 8
+   051 {        42 E } f RLn
+   052 {          36 } ENTER
+   053 {          36 } ENTER
+   054 {           2 } 2
+   055 {           5 } 5
+   056 {           5 } 5
+   057 {       42 20 } f AND
+   058 {       43 34 } g PSE
+   059 {          33 } R↓
+   060 {       43 23 } g DSZ
+   061 {        22 3 } GTO 3
+   062 {       43 21 } g RTN

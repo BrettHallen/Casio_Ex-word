@@ -1,0 +1,83 @@
+# HP-16C program
+#T:Moon Lander
+#D:GSB A starts. You are 500 ft up, falling at 50 ft/s, with 120 units of fuel.
+#D:Each turn shows the height, then the speed, and stops at the fuel. Type how much to burn, 0 to 30, and R/S.
+#D:5 units hold the speed as it is. More slows you down, less lets you fall faster.
+#D:
+#D:Landing at 5 ft/s or slower shows 600d (good), faster shows dEAd.
+#D:A perfect landing: 0 0 0 0 0 5 30 30 30.
+#D:
+#D:It uses f FLOAT and ends in HEX with 56-bit words, so set your word size again afterwards.
+#D:Registers: 0 height, 1 speed, 2 fuel, 3 burn.
+#L10:start
+
+   000 {             } 
+   001 {     43 22 A } g LBL A
+   002 {           0 } 0
+   003 {          36 } ENTER
+   004 {     42 45 1 } f FLOAT 1
+   005 {           5 } 5
+   006 {           0 } 0
+   007 {           0 } 0
+   008 {        44 0 } STO 0
+   009 {           5 } 5
+   010 {           0 } 0
+   011 {          49 } CHS
+   012 {        44 1 } STO 1
+   013 {           1 } 1
+   014 {           2 } 2
+   015 {           0 } 0
+   016 {        44 2 } STO 2
+   017 {     43 22 0 } g LBL 0
+   018 {        45 0 } RCL 0
+   019 {       43 34 } g PSE
+   020 {        45 1 } RCL 1
+   021 {       43 34 } g PSE
+   022 {        45 2 } RCL 2
+   023 {          31 } R/S
+   024 {        43 8 } g ABS
+   025 {        45 2 } RCL 2
+   026 {        43 3 } g x>y
+   027 {          34 } x⇄y
+   028 {        44 3 } STO 3
+   029 {        45 2 } RCL 2
+   030 {          34 } x⇄y
+   031 {          30 } −
+   032 {        44 2 } STO 2
+   033 {        45 3 } RCL 3
+   034 {           5 } 5
+   035 {          30 } −
+   036 {        44 3 } STO 3
+   037 {           2 } 2
+   038 {          10 } ÷
+   039 {        45 1 } RCL 1
+   040 {          40 } +
+   041 {        45 0 } RCL 0
+   042 {          40 } +
+   043 {        44 0 } STO 0
+   044 {        45 3 } RCL 3
+   045 {        45 1 } RCL 1
+   046 {          40 } +
+   047 {        44 1 } STO 1
+   048 {        45 0 } RCL 0
+   049 {       43 30 } g x>0
+   050 {        22 0 } GTO 0
+   051 {        45 1 } RCL 1
+   052 {       43 34 } g PSE
+   053 {           5 } 5
+   054 {          40 } +
+   055 {        43 2 } g x<0
+   056 {        22 1 } GTO 1
+   057 {          23 } HEX
+   058 {           6 } 6
+   059 {           0 } 0
+   060 {           0 } 0
+   061 {           D } D
+   062 {       43 21 } g RTN
+   063 {     43 22 1 } g LBL 1
+   064 {          23 } HEX
+   065 {           D } D
+   066 {           E } E
+   067 {           A } A
+   068 {           D } D
+   069 {       43 21 } g RTN

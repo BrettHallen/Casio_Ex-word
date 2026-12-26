@@ -1210,6 +1210,7 @@ int calc_press(int key)
 {
 	int r, n = C.seqn; ins i;
 	if (C.err != OK) { C.err = OK; C.seqn = 0; return PRESS_OK; }
+	if (n == 1 && key == C.seq[0] && (key == K_F || key == K_G)) { C.seqn = 0; return PRESS_OK; }         /* f f: pressed by mistake */
 	if (n == 2 && C.seq[0] == K_GTO && C.seq[1] == K_CHS) {         /* GTO CHS nnn */
 		if (key > 9) { C.seqn = 0; return key == K_BSP ? PRESS_OK : PRESS_BAD; }
 		C.line = (int16_t)(C.line * 10 + key);

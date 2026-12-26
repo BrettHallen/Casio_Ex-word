@@ -1,0 +1,34 @@
+# HP-16C program, written by RPN15 on a Casio EX-word
+#T:Greatest common divisor and least common multiple
+#D:Type two whole numbers, the first with ENTER, then GSB A for the greatest common divisor or GSB B for the least common multiple.
+#D:
+#D:Example: DEC, 1071 ENTER 462, GSB A gives 21. 21 ENTER 6, GSB B gives 42.
+#D:G appears when the multiple is too large for the word size. Registers 0, 1 and 2 are used.
+#L10:greatest common divisor of X and Y
+#L11:least common multiple of X and Y
+
+   000 {             } 
+   001 {    43 22  A } LBL A
+   002 {       43 40 } x=0
+   003 {       22  0 } GTO 0
+   004 {       44  0 } STO 0
+   005 {       42  9 } RMD
+   006 {       45  0 } RCL 0
+   007 {          34 } x≷y
+   008 {       22  A } GTO A
+   009 {    43 22  0 } LBL 0
+   010 {          34 } x≷y
+   011 {       43  8 } ABS
+   012 {       43 21 } RTN
+   013 {    43 22  B } LBL B
+   014 {       44  1 } STO 1
+   015 {          34 } x≷y
+   016 {       44  2 } STO 2
+   017 {       21  A } GSB A
+   018 {       45  1 } RCL 1
+   019 {          34 } x≷y
+   020 {          10 } ÷
+   021 {       45  2 } RCL 2
+   022 {          20 } ×
+   023 {       43  8 } ABS
+   024 {       43 21 } RTN
