@@ -58,3 +58,5 @@ as published, or as our inference. The general flow is in [`REPRODUCTION_GUIDE.m
 
 The "new-generation EX-word modding" series (新世代EX-word改造記, https://blog.soyaakinohara.net/2026/07/28/%E6%96%B0%E4%B8%96%E4%BB%A3ex-word%E6%94%B9%E9%80%A0%E8%A8%98%E3%81%9D%E3%81%AE1-%E4%BB%95%E6%A7%98%E7%B7%A8/)
 is **not relevant here**: it covers the XD-SR/SX and later ARM models (i.MX 7ULP) and says it excludes DATAPLUS.
+
+See also [`XD-U7700`](../XD-U7700/README.md), the Russian model of the same generation.
