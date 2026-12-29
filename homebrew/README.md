@@ -21,6 +21,10 @@ their source. Setup steps are in the [main README](../README.md#running-homebrew
 | [`rpn15/`](rpn15) | RPN15, a programmable RPN calculator with a mode modelled on the HP-15C and one on the HP-16C, which runs published programs for both (`.15c` and `.16c` files). Needs a key map from KEYMAP. XD-N4800 only; runs on the unit; the 16C mode and touch on the main screen are emulator-only so far |
 | [`sound/`](sound) | SNDTEST, which plays beeps and a tune to test the sound code in [`sdload/sound.h`](sdload/sound.h). XD-N4800 only, and it passed there |
 
+LEVEL9, which plays Level 9's text adventures with their pictures, is in a repository of its own:
+[`EX-word/` in our fork of the Level 9 interpreter](https://github.com/BrettHallen/Level9/tree/master/EX-word). Works on the XD-N4800. It is built with
+the shared code here (`big/`, `sdload/`, `keymap/` and `explr/`) and tested with GW-BASIC's emulator, so check it too when those change.
+
 The ready-made card has the programs from `sdload/`, `sdload/demos/` (except SCREEN) and `explr/`. The others have to be copied over; the
 [main README](../README.md#more-programs) lists what to copy.
 
