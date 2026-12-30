@@ -1,6 +1,6 @@
 # XD-SP4850 (DATAPLUS 4) workup: NOR dump and first steps
 
-Status: **NDUMP add-in bounced; Test Menu dumper built, not yet run on hardware** (2026-12-21). This follows `REPRODUCTION_GUIDE.md`, and calls out where the
+Status: **dumped. `NOR/L831_NOR.BIN` is a full 16 MB image (`CASIODICS03RL831`); add-ins run on this unit. Use [`homebrew/ndump_dp4`](../homebrew/ndump_dp4) to dump it again. The plans below are kept for reference** (2026-12-31). This follows `REPRODUCTION_GUIDE.md`, and calls out where the
 DATAPLUS 4 generation differs from the DP5 XD-A4800 (CY104) that the guide was written on.
 
 ## From the unit (Brett, 2026-12-21)
@@ -100,9 +100,15 @@ shasum -a 256 L831_NOR.BIN
 
 If it bounces straight back to the Library (読み込み中です), DP4 has the same add-in gate as our DP5/DP6 units. Go to route B.
 
+**Retry this route (2026-12-31).** The bounce on 2026-12-21 was before the libexword fix of 2026-12-22 (`_crypt()` damaged the
+`.htm` files of every add-in it installed), so it says nothing about whether add-ins run on DATAPLUS 4. In the L823 and L850
+images the descriptor names, plugin header and system-call numbers all match what stock NDUMP uses, and its code is plain SH-3.
+Run `dict remove NDUMP` before installing. Use the copy in this folder, not `homebrew/ndump` (v1.3): that one has DATAPLUS 5
+descriptors and colour-screen SH-4A code, so it can't run here.
+
 ### Route B: DP4 port of NOR_Dumper via Test Menu OS UPDATE
 
-**Route A result (2026-12-21): NDUMP bounces on the XD-SP4850**, like every add-in on our other units. So route B it is.
+Fallback if the route A retry still bounces.
 
 Built: [`NOR_Dumper_DP4/`](../NOR_Dumper_DP4) (`UPDADN2.BIN` with the `CASIO LY80x` header, linked at `0x8809FF80`,
 DP4 BIOS SD/FAT, screen and key routines found by signature). Tested offline: bit-exact dumps of the L823 and L850
@@ -118,7 +124,7 @@ reference images in the PC harness. Steps, card requirements (≤2 GB, FAT16) an
 ## What Brett needs to do on the unit
 
 1. ~~Model popup~~ and 2. ~~USB contact~~: done (see "From the unit").
-3. ~~Route A~~: NDUMP bounced.
-4. **Route B**: follow `NOR_Dumper_DP4/README.md` (check-only run first, then the dump).
+3. **Route A again**, with the fixed libexword.
+4. Route B if that bounces: follow `NOR_Dumper_DP4/README.md` (check-only run first, then the dump).
 
 Nothing here writes NOR. `dict reset` wipes installed add-ins, so check the Library first.
