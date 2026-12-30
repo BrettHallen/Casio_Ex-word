@@ -10,6 +10,9 @@ worked and waits for a key. The stock one shows nothing at all.
 file hasn't been compared with the earlier dump yet. In the emulator the dumps of the XD-N4800 and XD-A4800 flash come out
 identical to the originals. Not yet run on other models.
 
+**Not for DATAPLUS 4** (XD-SP4850, XD-SF4800): it quits straight away there. The descriptors are for DATAPLUS 5 and up, and the
+screen code uses the colour LCD controller and an SH-4A-only instruction. Use [`../ndump_dp4`](../ndump_dp4) instead.
+
 It is based on NOR Dumper v1.2 from [dictscript](https://github.com/dictscript/dictscript). The file has the same name and
 place: `<model>_NOR.BIN` (`C468_NOR.BIN` on the XD-N4800) on the storage the add-in is installed on. It only reads the flash, and
 the only file it touches is the dump, **replacing an earlier dump of the same name**. If something goes wrong it says
