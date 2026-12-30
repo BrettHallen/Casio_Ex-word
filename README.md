@@ -118,6 +118,8 @@ above (they're already on the card in [`homebrew/hbl/sdcard/HOMEBREW/`](/homebre
 How it works (where the name lives, why the passcode shows up in RAM): [`XD-A4800/NOR_findings/owner_name.md`](/XD-A4800/NOR_findings/owner_name.md).
 
 ## Casio EX-word Models
+What the letters and numbers in a model name mean: [`MODEL_NUMBERING.md`](/MODEL_NUMBERING.md).
+
 These are the models that I currently have:
 - [Dataplus 2 XD-LP4700](/XD-LP4700)
 - [Dataplus 4 XD-SF4800](/XD-SF4800)
@@ -158,7 +160,7 @@ The XD-A4800 PVOS is read from my own NOR dump (`CASIOPVOS600` boot-area signatu
 ⁴ Not in Casio's January/February 2012 XD-D launch line-up; year inferred from the XD-D generation (2012, replaced by XD-N in 2013).
 
 Years are Japanese retail release years from launch press coverage (PC Watch, ケータイ Watch, BCN) and kakaku.com listings.
-The XD-SP4850 and XD-D4850 are school-channel variants released mid-year (Aug 2008 / Aug 2012) after their XD-SP4800 / XD-D4800 retail siblings.
+The XD-SP4850 and XD-D4850 are mid-year updates (Aug 2008 / Aug 2012) of the XD-SP4800 / XD-D4800.
 
 ## BIOS Version/Test Mode
 [1] Hold [ページ▲▲] + [戻る/リスト] + [電源] for 5s when powering on.  This will show the model & BIOS versions.<br>
